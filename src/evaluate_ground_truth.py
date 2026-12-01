@@ -6,6 +6,14 @@ Two commands:
   score     compare a results file with the filled-in CSV and write
             evaluation_scores.json and evaluation_scores.md
 
+Annotation columns: the annotator writes `initial_label` without
+seeing the system's answers. The course lecturer then checks it and fills `lecturer_decision`:
+  agreed      the lecturer accepted the initial label at first check
+  resolved    they disagreed, discussed the pages and agreed on `label`
+  unresolved  they still disagreed; the lecturer's label goes in `label`
+  (blank)     not checked yet
+`label` is the final label used for scoring; when blank it is taken from `initial_label`.
+
 F1 definition (docs/week2_evaluation_criteria.md): each cell is a yes/no question,
 "is it Supported?". Every other outcome counts as "no": Not Found, Insufficient
 Evidence or a failed model output. Precision, Recall and F1 are computed per level;
@@ -24,7 +32,9 @@ from src.run_skill_audit_pipeline import version_text
 LABELS = ("Supported", "Not Found", "Insufficient Evidence")
 FAILED = "Failed output"
 LEVEL_ORDER = tuple(LEVELS.values())
-COLUMNS = ("course_code", "skill_id", "skill_name", "level", "label", "evidence_pages", "note", "lecturer_checked")
+COLUMNS = ("course_code", "skill_id", "skill_name", "level", "initial_label", "lecturer_decision", "label",
+           "evidence_pages", "note")
+DECISIONS = ("agreed", "resolved", "unresolved")
 CONFIGURATIONS = {
     "B": "Single-pass pooled baseline",
     "B+V": "Baseline with the citation verifier applied afterwards",
@@ -52,9 +62,10 @@ def write_template(path: Path, catalog: dict, skills: list[dict]) -> int:
                 if not available:
                     failed = info.get("level_status", {}).get(level) == "processing_failed"
                     note = "Documents could not be processed" if failed else "Documents missing from the course folder"
+                prefill = "" if available else "Insufficient Evidence"
                 rows.append({"course_code": course, "skill_id": skill["skill_id"], "skill_name": skill["skill_name"],
-                             "level": level, "label": "" if available else "Insufficient Evidence",
-                             "evidence_pages": "", "note": note, "lecturer_checked": "no"})
+                             "level": level, "initial_label": prefill, "lecturer_decision": "", "label": prefill,
+                             "evidence_pages": "", "note": note})
     path.parent.mkdir(parents=True, exist_ok=True)
     # utf-8-sig so Excel opens the file with the right encoding.
     with path.open("w", newline="", encoding="utf-8-sig") as handle:
@@ -80,28 +91,54 @@ def read_ground_truth(path: Path, results: dict) -> tuple[dict, list[str]]:
     truth, seen, problems = {}, set(), []
     for number, row in enumerate(rows, start=2):  # Row 1 is the header.
         key = tuple((row.get(k) or "").strip() for k in ("course_code", "skill_id", "level"))
-        label = canonical_label(row.get("label") or "")
+        initial_text = (row.get("initial_label") or "").strip()
+        initial = canonical_label(initial_text) if initial_text else ""
+        decision = (row.get("lecturer_decision") or "").strip().lower()
+        label = canonical_label((row.get("label") or "").strip() or initial_text)
         duplicate = key in seen
         seen.add(key)
         if duplicate:
             problems.append(f"row {number}: duplicate entry for {' / '.join(key)}")
         elif key not in expected:
             problems.append(f"row {number}: {' / '.join(key)} is not a cell in the results file")
+        elif initial is None:
+            problems.append(f"row {number}: initial_label {initial_text!r} must be one of {', '.join(LABELS)}")
         elif label is None:
             problems.append(f"row {number}: label {row.get('label')!r} must be one of {', '.join(LABELS)}")
+        elif decision and decision not in DECISIONS:
+            problems.append(f"row {number}: lecturer_decision {row.get('lecturer_decision')!r} must be blank or one of {', '.join(DECISIONS)}")
+        elif decision and not initial:
+            problems.append(f"row {number}: a lecturer_decision needs the annotator's initial_label")
+        elif decision == "agreed" and label != initial:
+            problems.append(f"row {number}: lecturer_decision is agreed, but label {label} differs from "
+                            f"initial_label {initial}; use resolved or unresolved")
         else:
             available = results["availability"][key[0]][key[2]]
             if (label == "Insufficient Evidence") == available:
                 problems.append(f"row {number}: {' / '.join(key)} is labelled {label}, but the run "
                                 f"{'has' if available else 'is missing'} documents for that level")
-            truth[key] = {**row, "label": label}
+            truth[key] = {**row, "initial_label": initial, "lecturer_decision": decision, "label": label}
     problems += [f"no row for {' / '.join(k)}" for k in sorted(expected - seen)]
     if problems:
         shown = problems[:20] + ([f"... and {len(problems) - 20} more"] if len(problems) > 20 else [])
         raise ValueError("Ground-truth file has problems:\n  " + "\n  ".join(shown))
     warnings = [f"{' / '.join(k)} is Supported but lists no evidence pages"
                 for k, row in sorted(truth.items()) if row["label"] == "Supported" and not (row.get("evidence_pages") or "").strip()]
+    unchecked = lecturer_check(truth, results)["not_checked"]
+    if unchecked:
+        warnings.append(f"{unchecked} labelled level(s) with documents have no lecturer_decision yet")
     return truth, warnings
+
+
+def lecturer_check(truth: dict, results: dict) -> dict:
+    """Outcome of the lecturer check over the levels that needed a human judgement
+    (levels with missing documents are pre-filled, so they are left out)."""
+    judged = [row for key, row in truth.items() if results["availability"][key[0]][key[2]]]
+    counts = {d: sum(row["lecturer_decision"] == d for row in judged) for d in DECISIONS}
+    checked = sum(counts.values())
+    return {"rows_needing_judgement": len(judged), **counts, "not_checked": len(judged) - checked,
+            "labels_changed": sum(bool(row["initial_label"]) and row["label"] != row["initial_label"] for row in judged),
+            "first_check_agreement_rate": ratio(counts["agreed"], checked)}
 
 
 def predictions(cell: dict) -> dict[str, tuple[str, bool]]:
@@ -195,11 +232,18 @@ def render(report: dict) -> str:
             lines.append("")
     lines += ["## Inputs", "", f"- Results file: `{md(ident['results_path'])}` (SHA-256 `{ident['results_sha256'][:16]}`)",
               f"- Ground truth: `{md(ident['ground_truth_path'])}` (SHA-256 `{ident['ground_truth_sha256'][:16]}`)",
-              f"- Lecturer-checked rows: {ident['lecturer_checked_rows']} of {ident['ground_truth_rows']}",
+              lecturer_line(ident["lecturer_check"]),
               f"- GPU: {md(ident['hardware'])}", f"- Code that produced the run: {md(version_text(ident['code_version']))}", f"- Benchmark fingerprint: `{ident['benchmark_fingerprint'][:16]}`"]
     if report["warnings"]:
         lines += ["", "## Warnings", ""] + [f"- {md(w)}" for w in report["warnings"]]
     return "\n".join(lines) + "\n"
+
+
+def lecturer_line(check: dict) -> str:
+    return (f"- Lecturer check ({check['rows_needing_judgement']} levels with documents): {check['agreed']} agreed at "
+            f"first check, {check['resolved']} resolved after discussion, {check['unresolved']} unresolved "
+            f"(lecturer's label kept), {check['not_checked']} not checked; {check['labels_changed']} final labels "
+            f"differ from the initial label; first-check agreement {fmt(check['first_check_agreement_rate'], True)}")
 
 
 def run_score(results_path: Path, truth_path: Path, output_dir: Path) -> dict:
@@ -210,11 +254,11 @@ def run_score(results_path: Path, truth_path: Path, output_dir: Path) -> dict:
         warnings.insert(0, "The run was produced with uncommitted code changes: " + ", ".join(version["changed_paths"]))
     elif not version:
         warnings.insert(0, "The run predates code-version recording, so its commit is unknown")
-    report = {"schema_version": 1, "scores": score(results, truth), "warnings": warnings, "inputs": {
+    report = {"schema_version": 2, "scores": score(results, truth), "warnings": warnings, "inputs": {
         "results_path": str(results_path), "results_sha256": file_sha256(results_path),
         "ground_truth_path": str(truth_path), "ground_truth_sha256": file_sha256(truth_path),
         "ground_truth_rows": len(truth),
-        "lecturer_checked_rows": sum((r.get("lecturer_checked") or "").strip().lower() in ("yes", "y", "true", "1") for r in truth.values()),
+        "lecturer_check": lecturer_check(truth, results),
         "hardware": results.get("hardware", {}).get("device", "not recorded"),
         "code_version": results.get("code_version"),
         "benchmark_fingerprint": results.get("benchmark_fingerprint", "")}}

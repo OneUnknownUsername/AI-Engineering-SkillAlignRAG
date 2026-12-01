@@ -40,9 +40,10 @@ def truth_rows(labels=None):
         for s in ("S01", "S02"):
             for l in LEVELS:
                 default = "Not Found" if AVAILABILITY[c][l] else "Insufficient Evidence"
+                label = labels.get((c, s, l), default)
                 rows.append({"course_code": c, "skill_id": s, "skill_name": "x", "level": l,
-                             "label": labels.get((c, s, l), default), "evidence_pages": "doc p1",
-                             "note": "", "lecturer_checked": "no"})
+                             "initial_label": label, "lecturer_decision": "agreed" if AVAILABILITY[c][l] else "",
+                             "label": label, "evidence_pages": "doc p1", "note": ""})
     return rows
 
 
@@ -120,7 +121,7 @@ class ScorerTest(unittest.TestCase):
         rows = truth_rows()
         cases = {"no row for": rows[1:], "duplicate": rows + rows[:1],
                  "must be one of": [{**rows[0], "label": "Yes"}] + rows[1:],
-                 "has documents": [{**rows[0], "label": "Insufficient Evidence"}] + rows[1:],
+                 "has documents": [{**rows[0], "initial_label": "Insufficient Evidence", "label": "Insufficient Evidence"}] + rows[1:],
                  "is missing documents": [r if r["course_code"] != "SAIA2113" or r["level"] != "CLO" else {**r, "label": "Not Found"} for r in rows],
                  "not a cell": rows + [{**rows[0], "skill_id": "S99"}]}
         for message, bad in cases.items():
@@ -132,6 +133,35 @@ class ScorerTest(unittest.TestCase):
         rows[0]["label"] = "  not   found "
         truth, _ = read_ground_truth(write_csv(self.tmp / "gt.csv", rows), results())
         self.assertEqual(truth[("SAIA1013", "S01", "CLO")]["label"], "Not Found")
+
+    def test_lecturer_decisions_are_checked_and_counted(self):
+        run = results()
+        rows = truth_rows()
+        rows[0].update(initial_label="Supported", lecturer_decision="resolved", label="Not Found")
+        rows[1].update(initial_label="Not Found", lecturer_decision="resolved", label="")  # Kept after discussion.
+        rows[2].update(initial_label="Not Found", lecturer_decision="Unresolved ", label="Supported")
+        rows[3].update(lecturer_decision="")
+        truth, warnings = read_ground_truth(write_csv(self.tmp / "gt.csv", rows), run)
+        self.assertEqual(truth[("SAIA1013", "S01", "Taught")]["label"], "Not Found")  # Blank label -> initial.
+        import json
+        run_path = self.tmp / "results.json"
+        run_path.write_text(json.dumps(run), encoding="utf-8")
+        check = run_score(run_path, self.tmp / "gt.csv", self.tmp / "out")["inputs"]["lecturer_check"]
+        # 12 rows minus the 2 SAIA2113 CLO rows with missing documents; 9 of the 10 were checked.
+        self.assertEqual(check, {"rows_needing_judgement": 10, "agreed": 6, "resolved": 2, "unresolved": 1,
+                                 "not_checked": 1, "labels_changed": 2, "first_check_agreement_rate": 6 / 9})
+        self.assertTrue(any("1 labelled level(s)" in w for w in warnings))
+        self.assertIn("2 resolved after discussion", (self.tmp / "out" / "evaluation_scores.md").read_text(encoding="utf-8"))
+
+    def test_bad_lecturer_columns_are_refused(self):
+        rows = truth_rows()
+        cases = {"must be blank or one of": [{**rows[0], "lecturer_decision": "maybe"}] + rows[1:],
+                 "initial_label 'Yes'": [{**rows[0], "initial_label": "Yes"}] + rows[1:],
+                 "needs the annotator": [{**rows[0], "initial_label": ""}] + rows[1:],
+                 "use resolved or unresolved": [{**rows[0], "label": "Supported"}] + rows[1:]}
+        for message, bad in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                read_ground_truth(write_csv(self.tmp / "bad.csv", bad), results())
 
     def test_supported_without_pages_is_a_warning(self):
         key = ("SAIA1013", "S01", "Taught")
@@ -160,6 +190,9 @@ class ScorerTest(unittest.TestCase):
         prefilled = [r for r in rows if r["label"]]
         self.assertEqual([(r["course_code"], r["level"], r["label"]) for r in prefilled],
                          [("SAIA2113", "CLO", "Insufficient Evidence")] * 2)
+        self.assertEqual([r["initial_label"] for r in rows if r["initial_label"]], ["Insufficient Evidence"] * 2)
+        self.assertEqual(list(rows[0]), ["course_code", "skill_id", "skill_name", "level", "initial_label",
+                                         "lecturer_decision", "label", "evidence_pages", "note"])
         self.assertEqual(rows[0]["skill_id"], "S01")
         with self.assertRaises(FileExistsError):
             write_template(path, catalog, skills)

@@ -357,8 +357,18 @@ the other courses' records; the result equals reading every course.
 `template` writes a blank 108-row CSV (one row per course, skill and level) to
 `outputs/ground_truth/ground_truth_levels.csv`. Levels whose documents are missing
 are pre-filled as Insufficient Evidence. The file never shows the system's
-answers and is never overwritten. Fill in `label` and `evidence_pages`, then run
-`score`:
+answers and is never overwritten. The annotator fills in `initial_label` and
+`evidence_pages`. The course lecturer then checks each label and the result goes in
+`lecturer_decision`:
+
+| `lecturer_decision` | Meaning | `label` |
+| :---- | :---- | :---- |
+| `agreed` | Accepted at first check | Leave blank (taken from `initial_label`) |
+| `resolved` | Disagreed, then agreed after discussing the pages | The agreed label (may equal `initial_label`) |
+| `unresolved` | Still disagreed after discussion | The lecturer's label |
+| blank | Not checked yet | Blank, or a label to score with |
+
+Then run `score`:
 
 ```bash
 .venv/bin/python -m src.evaluate_ground_truth template
@@ -368,7 +378,9 @@ answers and is never overwritten. Fill in `label` and `evidence_pages`, then run
 `score` refuses files with missing, duplicate or misspelt rows. It writes
 `outputs/evaluation_scores.json` and `.md` with per-level Precision, Recall and
 F1, Macro-F1 and its gain over the baseline, confusion tables, failed outputs
-and missing-document handling for configurations B, B+V, P and P+V. Scoring
+and missing-document handling for configurations B, B+V, P and P+V. It also
+counts the lecturer decisions, the final labels that differ from `initial_label`
+and the first-check agreement rate, and warns about levels not yet checked. Scoring
 follows the F1 definition in the [evaluation criteria](docs/week2_evaluation_criteria.md).
 The ground-truth file stays local with the other outputs.
 
