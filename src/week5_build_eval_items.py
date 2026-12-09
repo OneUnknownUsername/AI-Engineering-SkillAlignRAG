@@ -70,7 +70,10 @@ def sha(text: str) -> str:
 
 def build(results_path: Path) -> None:
     results = json.loads(results_path.read_text(encoding="utf-8"))
-    skills = {s["skill_id"]: s for s in json.loads((ROOT / "config/benchmark_skills.json").read_text(encoding="utf-8"))}
+    # The audit passes the run's own skill records to the model; freeze the same fields.
+    skills = {s["skill_id"]: s for s in results["skills"]}
+    # Never discard labels that were already applied.
+    previous = {i["id"]: i for i in json.loads(SPEC.read_text(encoding="utf-8"))} if SPEC.exists() else {}
     cells = {(c["course_code"], c["skill_id"], c["level"]): c for c in results["cells"]}
     run_ref = f"{results_path.parent.name} (commit {results['code_version']['commit'][:7]})"
 
@@ -106,7 +109,12 @@ def build(results_path: Path) -> None:
             "ground_truth": None, "ground_truth_supporting_ranks": [],
             "ground_truth_source": GROUND_TRUTH_SOURCE, "scoring_note": SCORING_NOTE, "metric": "correctness",
         })
-        passages[item_id] = {"course_code": course, "skill_id": skill_id, "level": level, "candidates": candidates}
+        old = previous.get(item_id, {})
+        if old.get("ground_truth") is not None and old.get("evidence_refs") == refs:
+            spec[-1].update({k: old[k] for k in ("ground_truth", "ground_truth_supporting_ranks",
+                                                 "ground_truth_labelled_on") if k in old})
+        passages[item_id] = {"course_code": course, "level": level, "candidates": candidates,
+                             "skill": {k: skill[k] for k in ("skill_id", "skill_name", "retrieval_query")}}
         sheet += [f"## {item_id}: {course} / {skill_id} {skill['skill_name']} / {level}", "",
                   f"Category: {category} ({risk})", "", f"Counts at {level}: {LEVEL_RULES[level]}.", "",
                   "Skill components (one is enough for Supported):", ""]

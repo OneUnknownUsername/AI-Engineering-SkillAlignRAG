@@ -1,11 +1,11 @@
 id,course_code,skill_id,level,label,supporting_ranks,note
-E01,SAIA2143,S03,CLO,,,
-E02,SAIA2113,S06,Taught,,,
-E03,SAIA2143,S01,Assessed,,,
-E04,SAIA1013,S09,CLO,,,
-E05,SAIA1013,S12,Assessed,,,
-E06,SAIA2113,S11,Taught,,,
-E07,SAIA2143,S07,CLO,,,
-E08,SAIA1013,S08,Taught,,,
-E09,SAIA2113,S10,Taught,,,
-E10,SAIA2143,S08,Assessed,,,
+E01,SAIA2143,S03,CLO,Supported,1,CLO1-CLO3 cover data visualization; passage 2 is the CI weekly content and SLT table
+E02,SAIA2113,S06,Taught,Not Found,,All three passages are the same topic overview slide listing subtopics
+E03,SAIA2143,S01,Assessed,Supported,1;2;3,Exam task and assignment requirements assess data cleaning
+E04,SAIA1013,S09,CLO,Supported,1,CLO3 covers ethical risk assessment; passage 2 is the CI weekly content and SLT table
+E05,SAIA1013,S12,Assessed,Not Found,,No MLOps task or criterion
+E06,SAIA2113,S11,Taught,Not Found,,No model API packaging taught; deployment mentioned in passing only
+E07,SAIA2143,S07,CLO,Not Found,,No outcome on overfitting or tuning
+E08,SAIA1013,S08,Taught,Not Found,,Fairness and accountability measures are named in bullets but not taught
+E09,SAIA2113,S10,Taught,Not Found,,Describes countries' privacy laws without teaching privacy or compliance methods
+E10,SAIA2143,S08,Assessed,Supported,1,Exam task requires strategies to reduce bias in a dashboard
