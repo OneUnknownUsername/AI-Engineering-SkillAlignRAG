@@ -42,6 +42,7 @@ University course lecturers and programme coordinators teaching or overseeing co
 | W2 | Requirements + eval + architecture | Requirements + evaluation criteria + v1 architecture + ADR | ✅ |
 | W3 | V1 data pipeline, lineage and workflow | [Notebook](notebooks/week3_pipeline.ipynb) + [data inventory](docs/week3_data_inventory.md) + [pipeline diagram](docs/week3_pipeline_diagram.png) + [pipeline decisions](docs/week3_pipeline_decisions.md) + [lineage manifest](data/week3_manifest.json) + [pipeline manifests](data/pipeline_v1/) | ✅ |
 | W4 | Data quality and responsible data audit | [Data Quality & Bias Report](docs/week4_data_quality_report.md) + [audit checks](src/week4_audit_checks.py) | ✅ |
+| W5 | Model selection: build, buy or fine-tune | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)) + [evaluation specification](evaluation/week5_private_eval.json) + [results](evaluation/week5_evaluation_results.csv) + [runner](src/week5_model_selection.py) | ✅ |
 
 ### Week 4 quality gate: GO WITH CONDITIONS
 
@@ -61,6 +62,42 @@ Unresolved actions:
 - Review the office-location fragments left in the Course Information staff tables (now three, including SAIA2113).
 - Confirm which SAIA1013 and SAIA2113 Course Information documents apply to the 2025/26 offering (the supplied ones state 2024/25 and 2026/27).
 - During evaluation, report Taught recall separately for the Malay module (SRC07).
+
+### Week 5 model selection: Selected Qwen2.5-14B-Instruct
+
+The [Model Selection Decision Record](docs/week5_model_selection_decision_record.md)
+(version 1.0) selects `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b`, run locally on the
+university B200 node, as the judgement LLM for integration. Three candidates were
+compared: Qwen2.5-14B-Instruct, `microsoft/phi-4` and the hosted `gemini-3.8-flash`.
+The hosted API was rejected because course text cannot leave the university node (RAI3,
+Week 4 gate condition 3).
+
+Test status: both local models were tested on 2026-12-09 on the same 10 labelled
+items, with the same passages, prompt and settings. Qwen2.5-14B scored 6/10, with
+valid output on every item and a p90 of 2.20 s per call. phi-4 scored 0/10 because it
+wrapped every answer in a markdown code fence, so none matched the JSON output
+contract; stripped of the fence, its decisions would score 7/10 (post-hoc diagnostic
+only). Both fit the GPU slice beside the NLI verifier (peak 31.2 GB of 47.5 GB). The
+specification and results hold labels, counts and timings only; the passage text and
+raw outputs stay in the gitignored `evaluation/local/`.
+
+```bash
+# Freeze the 10 items from the reference run (writes evaluation/local/ for labelling).
+python -m src.week5_build_eval_items build
+# After filling evaluation/week5_labels.csv, apply the labels before any model run.
+python -m src.week5_build_eval_items apply-labels
+# Run both candidates on the B200 slice from their pinned snapshots.
+python -m src.week5_model_selection --snapshot A=<Qwen2.5-14B snapshot> \
+  --snapshot B=<phi-4 snapshot> --nli-snapshot <DeBERTa NLI snapshot>
+# Post-hoc check of unparseable outputs (diagnosis only).
+python -m src.week5_format_diagnostic
+```
+
+Unresolved actions:
+
+- Topic 6: number the passages in the prompt, state the table-of-contents rule more firmly and enforce structured output; then re-run the 10 items for both models.
+- Review why repeated topic overview slides filled all three retrieved slots for one item (E02).
+- NFR1 latency and NFR2 correctness are system-level and are still to be evaluated.
 
 ## Current implementation and planned V1
 

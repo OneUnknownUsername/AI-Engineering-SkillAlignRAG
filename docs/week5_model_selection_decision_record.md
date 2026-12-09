@@ -1,6 +1,6 @@
 # Week 5 Model Selection Decision Record (MSDR): SkillAlign-RAG
 
-Version 0.2 (draft: Parts A and B complete; Part C pending) | Date: 2026-12-09 | Owner: project author (jr-teoh)
+Version 1.0 | Date: 2026-12-10 | Owner: project author (jr-teoh) | Decision: **Selected** Qwen/Qwen2.5-14B-Instruct for integration
 
 Labels: **Observed**, **Inferred risk**, **N.V.** (Not Verified), **Not Tested**, **Pending evaluation**. Evidence IDs (EV01–EV11) are listed in [Section 3](#3-candidate-evidence).
 
@@ -142,8 +142,24 @@ Keep A's weights unchanged. The next interventions are prompt and context change
 
 ## 9. Revisit / Swap Triggers
 
-*Part C.*
+| Trigger | Action |
+| :--- | :--- |
+| Topic 6 changes the prompt or output format (numbered passages, structured output) | Re-run this test set for A and B under the same conditions; swap to B if it meets H1–H4 and scores higher |
+| Any unparseable output from A, or fewer than 6/10 correct on this test set after a change | Investigate before integration; compare the alternative |
+| Model-call p90 reaches 3,000 ms on the slice, or the system-level NFR1 test fails | Re-measure; evaluate a smaller eligible model |
+| A new model revision, or a licence or terms change for A or B | Re-check H3, pin the new revision and re-run |
+| The GPU allocation changes size | Re-check H3 (weights plus NLI must fit without offload) |
+| The Topic 4 gate is re-opened (source hash change, new or replaced CI, redaction change) | Confirm the permitted scope, rebuild the passages and re-run |
+| UTM authorises an external provider in writing for this data | Re-assess Candidate C against H1 |
+| Later system evaluation shows NFR2 below 0.80 because of the judgement step | Compare a stronger eligible candidate; consider adaptation only with a separate governed training set |
 
 ## 10. Decision Version
 
-*Part C.*
+| Field | Value |
+| :--- | :--- |
+| MSDR version | 1.0 (0.1 Part A, 2026-12-09; 0.2 Part B, 2026-12-09; 1.0 Part C, 2026-12-10) |
+| Owner | Project author (jr-teoh) |
+| Models tested | A `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b`; B `microsoft/phi-4` @ `2db69c1` (run 2026-12-09, code commit `72efd1e`) |
+| Test set | `evaluation/week5_private_eval.json`, 10 items, SHA-256 `0d1a84eef907…` |
+| Evidence | EV01–EV11 (Section 3) |
+| Reviewer | None yet |
