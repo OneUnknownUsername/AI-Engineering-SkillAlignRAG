@@ -1,8 +1,8 @@
 # Week 5 Model Selection Decision Record (MSDR): SkillAlign-RAG
 
-Version 0.1 (draft: Part A complete; Parts B and C pending) | Date: 2026-12-09 | Owner: project author (jr-teoh)
+Version 0.2 (draft: Parts A and B complete; Part C pending) | Date: 2026-12-09 | Owner: project author (jr-teoh)
 
-Labels: **Observed**, **Inferred risk**, **N.V.** (Not Verified), **Not Tested**, **Pending evaluation**. Evidence IDs (EV01–EV09) are listed in [Section 3](#3-candidate-evidence).
+Labels: **Observed**, **Inferred risk**, **N.V.** (Not Verified), **Not Tested**, **Pending evaluation**. Evidence IDs (EV01–EV11) are listed in [Section 3](#3-candidate-evidence).
 
 ## 1. Decision Context and Traceability
 
@@ -35,7 +35,7 @@ Capability: JSON classification with verbatim quoting. Access/hosting: local inf
 | Access path / runtime / provider | Local `transformers`, BF16, on the B200 MIG `2g.45gb` slice | Local `transformers`, BF16, same slice | Gemini API (Google AI Studio), hosted |
 | Licence and service terms | Apache-2.0; not gated | MIT; not gated | Proprietary; Gemini API Additional Terms |
 | Official source / evidence ID / date checked | EV01, 2026-12-09 | EV02, 2026-12-09 | EV03–EV05, 2026-12-09 |
-| Test status | Planned (Part B) | Planned (Part B) | Not Tested: rejected at H1 |
+| Test status | Tested 2026-12-09 (EV10) | Tested 2026-12-09 (EV10) | Not Tested: rejected at H1 |
 
 | ID | Evidence source | Purpose |
 | :--- | :--- | :--- |
@@ -48,6 +48,8 @@ Capability: JSON classification with verbatim quoting. Access/hosting: local inf
 | EV07 | Reference run `outputs/reference_run_2026-11-21_8faf0bc` (local; counts and timings only) | Observed behaviour of A |
 | EV08 | [`src/llm_judgement_service.py`](../src/llm_judgement_service.py) | Local-only model client |
 | EV09 | `nvidia-smi -L` on `ai-gpu-01`, 2026-12-09: B200 MIG `2g.45gb`, 47.5 GB (EV07 hardware record) | Compute limit |
+| EV10 | Part B run, 2026-12-09: [`week5_evaluation_results.csv`](../evaluation/week5_evaluation_results.csv), [`week5_summary.json`](../evaluation/week5_summary.json), [`week5_run_config.json`](../evaluation/week5_run_config.json); runner [`src/week5_model_selection.py`](../src/week5_model_selection.py) | Quality, latency, cost, errors |
+| EV11 | Post-hoc format diagnostic: [`week5_format_diagnostic.json`](../evaluation/week5_format_diagnostic.json) ([`src/week5_format_diagnostic.py`](../src/week5_format_diagnostic.py)) | Failure analysis only |
 
 ## 4. Seven-Axis Comparison
 
@@ -55,8 +57,8 @@ Capability: JSON classification with verbatim quoting. Access/hosting: local inf
 | :--- | :--- | :--- | :--- |
 | Data privacy / provider handling | Runs on the node; the client accepts localhost endpoints only (EV08). | Same as A (EV08). | Prompts go to Google. Free tier: content used to improve Google products and may be read by human reviewers; the terms say not to submit confidential information. Paid tier: prompts logged for a limited period (EV04). |
 | Lineage / transparency / licence | Apache-2.0; revision pinned; training data described only generally (N.V.) (EV01). | MIT; revision pinned; card lists training-data categories (EV02). | Proprietary; weights and training data not disclosed; version alias set by the provider (EV03). |
-| Performance evidence | **Observed (EV07):** 108 cells, 0 generation errors, p90 1,016 ms per cell including retrieval and verification. Accuracy N.V. (ground truth in progress). No comparable public benchmark exists for this task. | General benchmarks in the card only, not comparable to this task. Not Tested yet. | Not Tested (rejected). |
-| Functionality required by architecture | Chat template with system role; structured JSON output stated in card (EV01) and Observed in EV07; 32,768-token context. | Chat format with system role; 16,384-token context (EV02); JSON compliance Pending evaluation. | Meets the capability on paper (1M-token context, EV03), but H1 fails. |
+| Performance evidence | **Observed (EV07):** 108 cells, 0 generation errors, p90 1,016 ms per cell including retrieval and verification. **Observed (EV10):** 6/10 on the private evaluation (Section 6). No comparable public benchmark exists for this task. | General benchmarks in the card only, not comparable to this task. **Observed (EV10):** 0/10, every output unparseable (Section 6). | Not Tested (rejected). |
+| Functionality required by architecture | Chat template with system role; structured JSON output stated in card (EV01) and Observed in EV07 and EV10; 32,768-token context. | Chat format with system role; 16,384-token context (EV02). **Observed (EV10):** wraps every answer in a markdown code fence, so the JSON output contract is not met. | Meets the capability on paper (1M-token context, EV03), but H1 fails. |
 | Control / deployment flexibility | Full: pinned weights, offline, fixed decoding. | Full, as A. | Provider controls the version, limits and availability. |
 | Cost / TCO evidence | API charge US\$0.00; cost is B200 allocation time (rate N.V.). Observed tokens: 181,093 prompt and 1,410 completion for 108 cells (EV07). | API charge US\$0.00; B200 time measured in Part B. | Free tier at no charge; paid US\$0.75 input and US\$3.75 output per 1M tokens until 2026-12-31 (EV05). |
 | Engineering / operational effort | Lowest: already integrated and cached. | Low: same code path; one download (about 29 GB). | High: needs a new external client and removal of the localhost-only control. |
@@ -78,23 +80,65 @@ Capability: JSON classification with verbatim quoting. Access/hosting: local inf
 
 | Candidate | Hard checks (IDs + evidence) | Outcome | Reason / next action |
 | :--- | :--- | :--- | :--- |
-| A | H1 PASS (EV08); H2 PASS (EV01, EV07); H3 PASS (Apache-2.0, about 29.5 GB, Observed running on the slice in EV07); H4 Pending evaluation | **Eligible** | Run in Part B. |
-| B | H1 PASS (EV08); H2 PASS on documents (EV02), JSON output Pending evaluation; H3 PASS (MIT, about 29.3 GB; EV02, EV09); H4 Pending evaluation | **Eligible** | Download, smoke-test on one input, then run in Part B. |
+| A | H1 PASS (EV08); H2 PASS (EV01, EV07; valid JSON on 10/10 in EV10); H3 PASS (Apache-2.0; Observed peak 31.2 GB with the NLI model, no CPU offload; EV09, EV10); H4 PASS (Observed p90 2.20 s; EV10) | **Eligible → accepted** | Selected (Section 7). |
+| B | H1 PASS (EV08); H2 PASS on documents (EV02) but **FAIL when run**: smoke test and 10/10 items not in the JSON contract (EV10); H3 PASS (MIT; Observed peak 31.1 GB, no CPU offload; EV09, EV10); H4 PASS (Observed p90 2.69 s; EV10) | **Eligible → fails H2** | Not selected; re-test after an output-format fix (Section 8). |
 | C | H1 FAIL (EV04, EV06); H2 PASS (EV03); H3 and H4 not assessed | **Reject** | Course text cannot be sent to an external API; fine-tuning cannot fix this. |
 
-Pre-evaluation eligibility: A and B pass every documentary constraint (H1–H3). H4 stays **Pending evaluation** until Part B.
+Pre-evaluation eligibility: A and B passed every documentary constraint (H1–H3), with H4 Pending evaluation. After Part B, A passes H1–H4; B fails H2 (output contract).
 
 ## 6. Private Mini Evaluation
 
-*Part B.*
+**Test set.** [`evaluation/week5_private_eval.json`](../evaluation/week5_private_eval.json) (10 items, SHA-256 `0d1a84eef907…`): all three courses and levels, in three categories: expected coverage (4), curriculum-gap probe (3) and risk case (3; a Malay-module page, or a skill whose primary course is another one). Items were chosen by course, level and each skill's preset `expected_primary_courses`, not by model output. Ground truth (4 Supported, 6 Not Found, with supporting passage ranks) was labelled by the project author from the fixed passages before any model run, using a per-level rule: CLO needs an outcome or synopsis statement, Taught needs teaching content (a table of contents, heading or passing mention does not count), and Assessed needs an assessed task or criterion. The passage text stays local.
+
+**Conditions (EV10).** Both models received the same 3 fixed passages per item (reference run `8faf0bc`), through the audit's own `judge()` call with the same system prompt, BF16 weights, greedy decoding and a 128-token budget. Each was loaded offline from its pinned snapshot, alone, on the B200 MIG `2g.45gb` slice, with the NLI verifier loaded beside it. One untimed warm-up call per model used a cell outside the test set. Latency covers one `judge()` call (prompt, tokenisation, generation, decoding); it excludes loading, retrieval and verification.
+
+**Rubric (fixed before the run).** 1 if the classification matches the ground truth and, for Supported, the chosen rank is a supporting rank and the quote is an exact substring of that passage; otherwise 0. Unparseable output scores 0.
+
+| Evaluation measure | A: Qwen2.5-14B-Instruct | B: phi-4 |
+| :--- | :--- | :--- |
+| Planned / attempted / completed / scored | 10 / 10 / 10 / 10 | 10 / 10 / 10 / 10 |
+| Execution errors / unparseable outputs | 0 / 0 | 0 / 10 |
+| Correct (successes / planned) | **6 / 10** | **0 / 10** |
+| By category: expected / gap probe / risk | 2/4, 3/3, 1/3 | 0/4, 0/3, 0/3 |
+| Median / p90 latency per item | 1.51 s / 2.20 s | 2.06 s / 2.69 s |
+| Tokens in / out (10 items) | 16,006 / 206 | 15,628 / 393 |
+| GPU generation time (10 items) | 15.6 s | 20.6 s |
+| Peak VRAM with NLI; offload | 31.2 GB of 47.5 GB; none | 31.1 GB of 47.5 GB; none |
+| Cost | API US\$0.00; B200 allocation time only (hourly rate N.V.) | API US\$0.00; B200 allocation time only (hourly rate N.V.) |
+| H4 (p90 < 3,000 ms) | Pass | Pass |
+| Post-evaluation acceptance | **Pass** (H1–H4) | **Fail** (H2 output contract) |
+
+| Item (ground truth) | A | B |
+| :--- | :--- | :--- |
+| E01 (Supported) | 1 | 0, unparseable |
+| E02 (Not Found) | 0, Supported from a table-of-contents slide | 0, unparseable |
+| E03 (Supported) | 1 | 0, unparseable |
+| E04 (Supported, rank 1) | 0, chose rank 3; quote in none of the passages | 0, unparseable |
+| E05–E07 (Not Found) | 1, 1, 1 | 0, unparseable |
+| E08 (Not Found) | 0, Supported from the Malay framework slide | 0, unparseable |
+| E09 (Not Found) | 1 | 0, unparseable |
+| E10 (Supported) | 0, Not Found | 0, unparseable |
+
+**Failure analysis**
+
+| Observed failure | Type | Smallest next intervention |
+| :--- | :--- | :--- |
+| B wrapped all 10 answers (and the smoke test) in a markdown code fence despite "no markdown" in the prompt. Post-hoc, with the fence stripped, its decisions would score 7/10 (EV11; diagnosis only, not the result). | Instruction / format gap | Topic 6 structured output or a parsing guardrail, then re-test B on the same items |
+| E02: A marked Supported from a topic overview slide; the same slide filled all three retrieved slots. | Instruction gap, plus an input issue | Topic 6: state the table-of-contents rule more firmly. Review the Topic 3/4 evidence: repeated overview slides are not de-duplicated |
+| E04: A chose rank 3 and quoted text found in no passage; B (post-hoc) also chose rank 3 for passage 2's text. | Context / format gap (passages carry no rank numbers) | Topic 6: number the passages in the prompt. The citation verifier already rejects a quote that is not in the cited page |
+| E08 and E10: A disagreed with labels that were judgement calls (a named framework; bias in a dashboard rather than in an algorithm). | Label boundary | Keep the rule and the notes; record these as borderline cases, not model capability gaps |
+
+**Limitations.** Ten items are selection evidence, not proof of generalisation; one person labelled them. The prompt was developed with A, so its format conventions may favour A. Latency depends on the environment: A's token counts matched the reference run exactly for all 10 items, but the same calls took about 1.5–3× longer than in that run. Both models ran back to back in the same session. NFR1 and NFR2 are system-level and are not established by this evaluation.
 
 ## 7. Selected Model and Trade-offs
 
-*Part B.*
+**Selected (for integration at this stage):** Candidate A, `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b`, run locally through `hf_local` on the university B200 node. It is the only candidate that met every hard constraint after evaluation: valid output on 10/10 items, p90 2.20 s, and it fits the slice beside the NLI model. It was also faster and used fewer output tokens than B.
+
+Trade-offs accepted: 6/10 correct at model level. The misses are mostly prompt, context or label issues that B shared (E02, E04, E08), and the citation verifier stays in place behind the model. B is kept as the **alternative**: it fails the output contract as configured, but the post-hoc diagnostic suggests that a format fix could make it competitive (7/10), so it should be re-tested after Topic 6. C stays rejected (H1). "Selected" does not mean production-ready; NFR1 and NFR2 are evaluated at system level later.
 
 ## 8. Adaptation / Intervention Decision
 
-*Part B.*
+Keep A's weights unchanged. The next interventions are prompt and context changes (Topic 6): number the passages explicitly, state the table-of-contents rule more firmly, and enforce structured output; then re-run this test set for A and B. Repeated overview slides in the retrieved passages are an input issue to review against the Topic 3/4 evidence. Retrieval (RAG) is already part of the architecture, so no change is needed there now. Fine-tuning/PEFT is not warranted: both models made the same mistakes, which points to the prompt, context and labels rather than to a persistent capability gap, and there is no separate governed training set.
 
 ## 9. Revisit / Swap Triggers
 
