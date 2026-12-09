@@ -49,9 +49,16 @@ ITEMS = [
     ("E10", "SAIA2143", "S08", "Assessed", "risk_case", "challenging: skill whose primary course is SAIA1013"),
 ]
 LABEL_VALUES = ("Supported", "Not Found")
+LEVEL_RULES = {
+    "CLO": "an official course learning outcome or course synopsis statement covers it",
+    "Taught": "the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, "
+              "agenda, heading or passing keyword alone does not count",
+    "Assessed": "an assessed task, question or rubric criterion requires it",
+}
 GROUND_TRUTH_SOURCE = ("Project author's reading of the three fixed passages, labelled before any Week 5 model run. "
-                       "Rule: Supported if at least one passage explicitly states, teaches or assesses at least one "
-                       "component (atomic hypothesis) of the skill; otherwise Not Found.")
+                       "Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of "
+                       "the skill at this level (CLO: " + LEVEL_RULES["CLO"] + "; Taught: " + LEVEL_RULES["Taught"] +
+                       "; Assessed: " + LEVEL_RULES["Assessed"] + "); otherwise Not Found.")
 SCORING_NOTE = ("1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of "
                 "ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. "
                 "Unparseable output scores 0 (failure_type generation_error).")
@@ -71,8 +78,9 @@ def build(results_path: Path) -> None:
         "# Week 5 labelling sheet (local only: contains course text, never commit)", "",
         "For each item, read the three passages exactly as both models will see them, then fill in "
         "`evaluation/week5_labels.csv`:", "",
-        "- `label`: **Supported** if at least one passage explicitly states, teaches or assesses at least one of "
-        "the skill components listed; otherwise **Not Found**.",
+        "- `label`: **Supported** if at least one passage covers at least one of the skill components listed, "
+        "at the item's level; otherwise **Not Found**. What counts at each level:",
+        *[f"  - **{lvl}:** {rule}." for lvl, rule in LEVEL_RULES.items()],
         "- `supporting_ranks`: for Supported, every passage rank (1, 2 or 3) that supports it, separated by `;`. "
         "Leave empty for Not Found.",
         "- `note`: optional, one short reason.", "",
@@ -100,7 +108,8 @@ def build(results_path: Path) -> None:
         })
         passages[item_id] = {"course_code": course, "skill_id": skill_id, "level": level, "candidates": candidates}
         sheet += [f"## {item_id}: {course} / {skill_id} {skill['skill_name']} / {level}", "",
-                  f"Category: {category} ({risk})", "", "Skill components (one is enough for Supported):", ""]
+                  f"Category: {category} ({risk})", "", f"Counts at {level}: {LEVEL_RULES[level]}.", "",
+                  "Skill components (one is enough for Supported):", ""]
         sheet += [f"- {h}" for h in skill["atomic_hypotheses"]] + [""]
         for ref, text in zip(refs, shown):
             sheet += [f"**Passage {ref['rank']}:** `{ref['doc_id']}`, page {ref['pdf_page_no']}", "",

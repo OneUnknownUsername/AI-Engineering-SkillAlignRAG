@@ -37,7 +37,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E01",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -79,7 +79,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E02",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -121,7 +121,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E03",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -163,7 +163,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E04",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -205,7 +205,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E05",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -247,7 +247,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E06",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -289,7 +289,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E07",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -331,7 +331,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E08",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -373,7 +373,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E09",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   },
@@ -415,7 +415,7 @@
     "input_reference": "evaluation/local/week5_item_passages.json#E10",
     "ground_truth": null,
     "ground_truth_supporting_ranks": [],
-    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage covers at least one component (atomic hypothesis) of the skill at this level (CLO: an official course learning outcome or course synopsis statement covers it; Taught: the passage teaches it (concepts, methods, steps, algorithms or techniques); a table of contents, agenda, heading or passing keyword alone does not count; Assessed: an assessed task, question or rubric criterion requires it); otherwise Not Found.",
     "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
     "metric": "correctness"
   }
