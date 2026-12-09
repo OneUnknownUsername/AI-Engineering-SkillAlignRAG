@@ -22,3 +22,6 @@ data/pipeline_v1/course_documents/prepared_text.jsonl
 # Dashboard front end: installed packages and the build are recreated with npm ci && npm run build.
 dashboard/node_modules/
 dashboard/dist/
+
+# Week 5 evaluation passages and labelling sheet contain course text.
+evaluation/local/

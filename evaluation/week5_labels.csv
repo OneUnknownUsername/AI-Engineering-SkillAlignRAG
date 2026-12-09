@@ -1,0 +1,11 @@
+id,course_code,skill_id,level,label,supporting_ranks,note
+E01,SAIA2143,S03,CLO,,,
+E02,SAIA2113,S06,Taught,,,
+E03,SAIA2143,S01,Assessed,,,
+E04,SAIA1013,S09,CLO,,,
+E05,SAIA1013,S12,Assessed,,,
+E06,SAIA2113,S11,Taught,,,
+E07,SAIA2143,S07,CLO,,,
+E08,SAIA1013,S08,Taught,,,
+E09,SAIA2113,S10,Taught,,,
+E10,SAIA2143,S08,Assessed,,,

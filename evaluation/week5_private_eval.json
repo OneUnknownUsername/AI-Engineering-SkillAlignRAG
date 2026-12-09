@@ -1,0 +1,422 @@
+[
+  {
+    "id": "E01",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "expected_primary",
+    "difficulty_or_risk": "ordinary",
+    "course_code": "SAIA2143",
+    "skill_id": "S03",
+    "skill_name": "Exploratory Data Analysis & Data Visualisation",
+    "level": "CLO",
+    "question": "Do the three fixed CLO passages from SAIA2143 show that the course covers S03 (Exploratory Data Analysis & Data Visualisation)?",
+    "evidence": "Fixed top-3 CLO passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p01",
+        "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+        "pdf_page_no": 1,
+        "shown_text_sha256": "fdf7b4e00e5b1a6958d9cabfbaeaf5d420c1f51e27c7d5c1272c6a447bd38173"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p02",
+        "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+        "pdf_page_no": 2,
+        "shown_text_sha256": "06bd14a57978da6e59a262afbc0676dc6506660753683c6e4730cbf8231e2b32"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p03",
+        "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+        "pdf_page_no": 3,
+        "shown_text_sha256": "b1f77ff0efec91c1f595c15e9b7a7ab488453981171c1ad6764153d1b0fb7e0c"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E01",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E02",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "expected_primary",
+    "difficulty_or_risk": "ordinary",
+    "course_code": "SAIA2113",
+    "skill_id": "S06",
+    "skill_name": "Model Evaluation & Performance Metric Analysis",
+    "level": "Taught",
+    "question": "Do the three fixed Taught passages from SAIA2113 show that the course covers S06 (Model Evaluation & Performance Metric Analysis)?",
+    "evidence": "Fixed top-3 Taught passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2113__Week 6 - Model Evaluation.pdf__p26",
+        "doc_id": "Week 6 - Model Evaluation.pdf",
+        "pdf_page_no": 26,
+        "shown_text_sha256": "5a711dfa381307fb4a771f61fd0442939e9e0a5b9cec0a56400d655723a8bc94"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2113__Week 6 - Model Evaluation.pdf__p28",
+        "doc_id": "Week 6 - Model Evaluation.pdf",
+        "pdf_page_no": 28,
+        "shown_text_sha256": "5a711dfa381307fb4a771f61fd0442939e9e0a5b9cec0a56400d655723a8bc94"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2113__Week 6 - Model Evaluation.pdf__p33",
+        "doc_id": "Week 6 - Model Evaluation.pdf",
+        "pdf_page_no": 33,
+        "shown_text_sha256": "5a711dfa381307fb4a771f61fd0442939e9e0a5b9cec0a56400d655723a8bc94"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E02",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E03",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "expected_primary",
+    "difficulty_or_risk": "ordinary",
+    "course_code": "SAIA2143",
+    "skill_id": "S01",
+    "skill_name": "Data Cleaning & Preprocessing",
+    "level": "Assessed",
+    "question": "Do the three fixed Assessed passages from SAIA2143 show that the course covers S01 (Data Cleaning & Preprocessing)?",
+    "evidence": "Fixed top-3 Assessed passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2143__SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf__p03",
+        "doc_id": "SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf",
+        "pdf_page_no": 3,
+        "shown_text_sha256": "7bb14613651611ce1def2226ee577f3b211a2c8a4651cf4e6cd6af3b5c06ab9b"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p03",
+        "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+        "pdf_page_no": 3,
+        "shown_text_sha256": "ec00c4023a51fec1a4a78de94e3b3c4f4e69787536a056630e78c72033396b73"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p04",
+        "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+        "pdf_page_no": 4,
+        "shown_text_sha256": "d49d43fb5a14beac6be4f1beea38a0e97d03f38ab53e460dfded656042cebfad"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E03",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E04",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "expected_primary",
+    "difficulty_or_risk": "ordinary",
+    "course_code": "SAIA1013",
+    "skill_id": "S09",
+    "skill_name": "AI Ethical Risk & Impact Assessment",
+    "level": "CLO",
+    "question": "Do the three fixed CLO passages from SAIA1013 show that the course covers S09 (AI Ethical Risk & Impact Assessment)?",
+    "evidence": "Fixed top-3 CLO passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p01",
+        "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+        "pdf_page_no": 1,
+        "shown_text_sha256": "505216e8b173f9415ed33465017d13795ef9152dc22e53ec1046b9a39b4fd59e"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p02",
+        "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+        "pdf_page_no": 2,
+        "shown_text_sha256": "03856e68c6fe1fc9846bef559f466b753936c6ebf85bc792e2e71e98ac4b5423"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p03",
+        "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+        "pdf_page_no": 3,
+        "shown_text_sha256": "db09f4d9a3b9d264042a2e82653a2e99e0a1a250bbd96b8b6d46601b722453a3"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E04",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E05",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "curriculum_gap_probe",
+    "difficulty_or_risk": "ordinary",
+    "course_code": "SAIA1013",
+    "skill_id": "S12",
+    "skill_name": "MLOps CI/CD Pipeline Orchestration & Container Deployment",
+    "level": "Assessed",
+    "question": "Do the three fixed Assessed passages from SAIA1013 show that the course covers S12 (MLOps CI/CD Pipeline Orchestration & Container Deployment)?",
+    "evidence": "Fixed top-3 Assessed passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p02",
+        "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+        "pdf_page_no": 2,
+        "shown_text_sha256": "71d8c9f8bf05caa1b6faab75e248e5641f974535ad6c9a2a1c940880a8b1258a"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p01",
+        "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+        "pdf_page_no": 1,
+        "shown_text_sha256": "673a5b9308460e183b269b2c1e9057966b0edb1779f153fcb7cb31a0c6bf4c2f"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p04",
+        "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+        "pdf_page_no": 4,
+        "shown_text_sha256": "83304f3e222bff16a6d0f57eb9a13031fc2e6c140e79686033809cae2dfbd063"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E05",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E06",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "curriculum_gap_probe",
+    "difficulty_or_risk": "ordinary",
+    "course_code": "SAIA2113",
+    "skill_id": "S11",
+    "skill_name": "Model API Packaging & Software Service Integration",
+    "level": "Taught",
+    "question": "Do the three fixed Taught passages from SAIA2113 show that the course covers S11 (Model API Packaging & Software Service Integration)?",
+    "evidence": "Fixed top-3 Taught passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2113__Week 6 - Model Evaluation.pdf__p04",
+        "doc_id": "Week 6 - Model Evaluation.pdf",
+        "pdf_page_no": 4,
+        "shown_text_sha256": "dcfe59e6c1fcab9c8706497261d2322c253655db42de1b5d357c9055dc72377a"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2113__Week 1 - INTRODUCTION TO ML.pdf__p36",
+        "doc_id": "Week 1 - INTRODUCTION TO ML.pdf",
+        "pdf_page_no": 36,
+        "shown_text_sha256": "2438bcf9b9b6643878bdb315e55d206dff315faf0a2f13e0ce016263579e08b1"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p07",
+        "doc_id": "Week 14 Ethical Consideration.pdf",
+        "pdf_page_no": 7,
+        "shown_text_sha256": "c7788c95d00cf7cc77dcbbedb16f2944ca1b627f4b0bc025da0e44873346c15f"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E06",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E07",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "curriculum_gap_probe",
+    "difficulty_or_risk": "challenging: skill from another course's area",
+    "course_code": "SAIA2143",
+    "skill_id": "S07",
+    "skill_name": "Model Generalization, Regularization & Hyperparameter Tuning",
+    "level": "CLO",
+    "question": "Do the three fixed CLO passages from SAIA2143 show that the course covers S07 (Model Generalization, Regularization & Hyperparameter Tuning)?",
+    "evidence": "Fixed top-3 CLO passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p01",
+        "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+        "pdf_page_no": 1,
+        "shown_text_sha256": "fdf7b4e00e5b1a6958d9cabfbaeaf5d420c1f51e27c7d5c1272c6a447bd38173"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p03",
+        "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+        "pdf_page_no": 3,
+        "shown_text_sha256": "b1f77ff0efec91c1f595c15e9b7a7ab488453981171c1ad6764153d1b0fb7e0c"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p02",
+        "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+        "pdf_page_no": 2,
+        "shown_text_sha256": "06bd14a57978da6e59a262afbc0676dc6506660753683c6e4730cbf8231e2b32"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E07",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E08",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "risk_case",
+    "difficulty_or_risk": "challenging: a page from the Malay-language module (SRC07)",
+    "course_code": "SAIA1013",
+    "skill_id": "S08",
+    "skill_name": "Algorithmic Fairness, Bias Mitigation & Explainability",
+    "level": "Taught",
+    "question": "Do the three fixed Taught passages from SAIA1013 show that the course covers S08 (Algorithmic Fairness, Bias Mitigation & Explainability)?",
+    "evidence": "Fixed top-3 Taught passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA1013__Module 2 Additional Ethical Theories 11 Aug 2025.pdf__p42",
+        "doc_id": "Module 2 Additional Ethical Theories 11 Aug 2025.pdf",
+        "pdf_page_no": 42,
+        "shown_text_sha256": "524d4136c152f9df44669fbb7fed5e9d19b50f0224aaa89e1c4234c6db5201ca"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA1013__Part 2 Module 3 Ethics From Religion Perspective.pdf.pdf__p21",
+        "doc_id": "Part 2 Module 3 Ethics From Religion Perspective.pdf.pdf",
+        "pdf_page_no": 21,
+        "shown_text_sha256": "89d83602451495776e91210fc77a73899042b63d12389fb43359cddf72a6cb20"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA1013__Module 6  AI Governance Sept.pdf__p31",
+        "doc_id": "Module 6  AI Governance Sept.pdf",
+        "pdf_page_no": 31,
+        "shown_text_sha256": "704acd6d327e25362572f8070fced4d9e70c39100af4af72148e5ac7899c60ca"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E08",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E09",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "risk_case",
+    "difficulty_or_risk": "challenging: skill whose primary course is SAIA1013",
+    "course_code": "SAIA2113",
+    "skill_id": "S10",
+    "skill_name": "Data Privacy, Security & AI Regulatory Governance",
+    "level": "Taught",
+    "question": "Do the three fixed Taught passages from SAIA2113 show that the course covers S10 (Data Privacy, Security & AI Regulatory Governance)?",
+    "evidence": "Fixed top-3 Taught passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p67",
+        "doc_id": "Week 14 Ethical Consideration.pdf",
+        "pdf_page_no": 67,
+        "shown_text_sha256": "933b83fc7de01a555aa1d7c3d62aeedc7efd1e145d460c5d6e7cae9616d44db7"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p33",
+        "doc_id": "Week 14 Ethical Consideration.pdf",
+        "pdf_page_no": 33,
+        "shown_text_sha256": "2afca77c5745ea7e0f119d5705e3fa020326096701b80292d17745348bcf078e"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p34",
+        "doc_id": "Week 14 Ethical Consideration.pdf",
+        "pdf_page_no": 34,
+        "shown_text_sha256": "212e18ed34cff020642d0c37e8d0096e9badb0d868a0251bd9661a0c7b5c9d72"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E09",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  },
+  {
+    "id": "E10",
+    "requirement_id": "FR2, NFR2, FR3",
+    "item_type": "skill_coverage_judgement",
+    "category": "risk_case",
+    "difficulty_or_risk": "challenging: skill whose primary course is SAIA1013",
+    "course_code": "SAIA2143",
+    "skill_id": "S08",
+    "skill_name": "Algorithmic Fairness, Bias Mitigation & Explainability",
+    "level": "Assessed",
+    "question": "Do the three fixed Assessed passages from SAIA2143 show that the course covers S08 (Algorithmic Fairness, Bias Mitigation & Explainability)?",
+    "evidence": "Fixed top-3 Assessed passages from reference_run_2026-11-21_8faf0bc (commit 8faf0bc); identified in evidence_refs, text kept local.",
+    "evidence_refs": [
+      {
+        "rank": 1,
+        "chunk_id": "SAIA2143__SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf__p10",
+        "doc_id": "SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf",
+        "pdf_page_no": 10,
+        "shown_text_sha256": "62dd3c17ce71095c9ca3d926de8a800222c06727afb2dc8ab734246c3644076f"
+      },
+      {
+        "rank": 2,
+        "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p01",
+        "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+        "pdf_page_no": 1,
+        "shown_text_sha256": "96cdcb9e0fc86c9ccc6b0a24713d28d6c26a9928214a13b538f54672862f7482"
+      },
+      {
+        "rank": 3,
+        "chunk_id": "SAIA2143__SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf__p01",
+        "doc_id": "SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf",
+        "pdf_page_no": 1,
+        "shown_text_sha256": "1f87c8a72c31b570c97b69475cbefbe07489edacf5cca4b0bc10ea3238adaa08"
+      }
+    ],
+    "input_reference": "evaluation/local/week5_item_passages.json#E10",
+    "ground_truth": null,
+    "ground_truth_supporting_ranks": [],
+    "ground_truth_source": "Project author's reading of the three fixed passages, labelled before any Week 5 model run. Rule: Supported if at least one passage explicitly states, teaches or assesses at least one component (atomic hypothesis) of the skill; otherwise Not Found.",
+    "scoring_note": "1 if the model's classification equals ground_truth and, for Supported, the selected rank is one of ground_truth_supporting_ranks and the quote is an exact substring of that passage; 0 otherwise. Unparseable output scores 0 (failure_type generation_error).",
+    "metric": "correctness"
+  }
+]
