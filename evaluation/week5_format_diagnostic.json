@@ -1,0 +1,103 @@
+{
+  "note": "Post-hoc diagnosis only; not the evaluation result.",
+  "totals": {
+    "B": {
+      "diagnosed": 10,
+      "fenced": 10,
+      "parsed_after_strip": 10,
+      "correct": 7
+    }
+  },
+  "items": [
+    {
+      "candidate_id": "B",
+      "item_id": "E01",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Supported; rank 1; quote 320 characters, exact",
+      "score": 1,
+      "failure_type": ""
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E02",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Supported; rank 1; quote 34 characters, exact",
+      "score": 0,
+      "failure_type": "false_supported"
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E03",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Supported; rank 1; quote 189 characters, exact",
+      "score": 1,
+      "failure_type": ""
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E04",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Supported; rank 3; quote 96 characters, not exact",
+      "score": 0,
+      "failure_type": "unsupported_rank"
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E05",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Not Found",
+      "score": 1,
+      "failure_type": ""
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E06",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Not Found",
+      "score": 1,
+      "failure_type": ""
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E07",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Not Found",
+      "score": 1,
+      "failure_type": ""
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E08",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Supported; rank 2; quote 144 characters, exact",
+      "score": 0,
+      "failure_type": "false_supported"
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E09",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Not Found",
+      "score": 1,
+      "failure_type": ""
+    },
+    {
+      "candidate_id": "B",
+      "item_id": "E10",
+      "fenced": true,
+      "parsed_after_strip": true,
+      "output": "Supported; rank 1; quote 94 characters, exact",
+      "score": 1,
+      "failure_type": ""
+    }
+  ]
+}

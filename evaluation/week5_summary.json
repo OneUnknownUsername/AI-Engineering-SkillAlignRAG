@@ -1,0 +1,96 @@
+{
+  "A": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "planned": 10,
+    "attempted": 10,
+    "completed": 10,
+    "scored": 10,
+    "execution_errors": 0,
+    "generation_errors": 0,
+    "correct": 6,
+    "successes_over_planned": 0.6,
+    "scored_quality": 0.6,
+    "by_category": {
+      "expected_primary": {
+        "items": 4,
+        "correct": 2
+      },
+      "curriculum_gap_probe": {
+        "items": 3,
+        "correct": 3
+      },
+      "risk_case": {
+        "items": 3,
+        "correct": 1
+      }
+    },
+    "failures": {
+      "false_not_found": 1,
+      "false_supported": 2,
+      "unsupported_rank": 1
+    },
+    "median_latency_seconds": 1.51,
+    "p90_latency_seconds": 2.197,
+    "max_latency_seconds": 2.361,
+    "generation_seconds_total": 15.64,
+    "input_tokens_total": 16006,
+    "output_tokens_total": 206,
+    "api_charge_usd": 0.0,
+    "load_seconds": 1315.65,
+    "free_vram_bytes_before_load": 47296086016,
+    "slice_total_vram_bytes": 47513075712,
+    "peak_vram_bytes_llm_plus_nli": 31180583424,
+    "cpu_or_disk_offload": false,
+    "smoke_test": {
+      "cell": "SAIA2113/S05/Taught",
+      "parsed": true,
+      "latency_seconds": 15.824
+    }
+  },
+  "B": {
+    "model_id": "microsoft/phi-4",
+    "planned": 10,
+    "attempted": 10,
+    "completed": 10,
+    "scored": 10,
+    "execution_errors": 0,
+    "generation_errors": 10,
+    "correct": 0,
+    "successes_over_planned": 0.0,
+    "scored_quality": 0.0,
+    "by_category": {
+      "expected_primary": {
+        "items": 4,
+        "correct": 0
+      },
+      "curriculum_gap_probe": {
+        "items": 3,
+        "correct": 0
+      },
+      "risk_case": {
+        "items": 3,
+        "correct": 0
+      }
+    },
+    "failures": {
+      "generation_error": 10
+    },
+    "median_latency_seconds": 2.058,
+    "p90_latency_seconds": 2.688,
+    "max_latency_seconds": 2.939,
+    "generation_seconds_total": 20.58,
+    "input_tokens_total": 15628,
+    "output_tokens_total": 393,
+    "api_charge_usd": 0.0,
+    "load_seconds": 19.55,
+    "free_vram_bytes_before_load": 47155576832,
+    "slice_total_vram_bytes": 47513075712,
+    "peak_vram_bytes_llm_plus_nli": 31092493824,
+    "cpu_or_disk_offload": false,
+    "smoke_test": {
+      "cell": "SAIA2113/S05/Taught",
+      "parsed": false,
+      "latency_seconds": 1.523
+    }
+  }
+}

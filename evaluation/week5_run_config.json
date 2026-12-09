@@ -1,0 +1,50 @@
+{
+  "run_at_utc": "2026-12-09T15:56:31+00:00",
+  "git_commit": "72efd1ea8c38ba2083d40153a19bae2525c6d7f1",
+  "gate": "GO WITH CONDITIONS",
+  "scope": "Week 4 gate: audited course-document output used locally on the university B200 node only; prepared course text stays local (condition 3).",
+  "practice_only": false,
+  "test_set": {
+    "file": "evaluation/week5_private_eval.json",
+    "sha256": "0d1a84eef9074477f297887783480dfe7ca3f6c75a028d7920bdcc85f9122175",
+    "items": 10
+  },
+  "candidates": {
+    "A": {
+      "model_id": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "evidence_ref": "EV01",
+      "eligibility": "PASS (H1-H3); H4 measured here",
+      "access_path": "local transformers on the university B200 node, offline from the pinned snapshot"
+    },
+    "B": {
+      "model_id": "microsoft/phi-4",
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "evidence_ref": "EV02",
+      "eligibility": "PASS (H1-H3); H4 measured here",
+      "access_path": "local transformers on the university B200 node, offline from the pinned snapshot"
+    }
+  },
+  "nli_verifier_loaded_for_memory_check": {
+    "model_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+  },
+  "settings": {
+    "dtype": "bfloat16",
+    "decoding": "greedy",
+    "max_new_tokens": 128,
+    "max_input_tokens": 12000,
+    "passages_per_item": 3,
+    "system_prompt": "src/llm_judgement_service.py SYSTEM_PROMPT (routed, one level per call)",
+    "warm_up": "one untimed, unscored call per model on SAIA2113/S05/Taught (not an evaluation item)",
+    "latency_boundary": "one judge() call: prompt build, tokenisation, generation and decoding on the GPU; excludes model loading, retrieval and citation verification",
+    "order": "candidate A then B, items E01-E10 in order, each model loaded alone"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.0",
+    "device": "NVIDIA B200 MIG 2g.45gb"
+  }
+}
