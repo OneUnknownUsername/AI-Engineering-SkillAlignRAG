@@ -42,7 +42,7 @@ University course lecturers and programme coordinators teaching or overseeing co
 | W2 | Requirements + eval + architecture | Requirements + evaluation criteria + v1 architecture + ADR | ✅ |
 | W3 | V1 data pipeline, lineage and workflow | [Notebook](notebooks/week3_pipeline.ipynb) + [data inventory](docs/week3_data_inventory.md) + [pipeline diagram](docs/week3_pipeline_diagram.png) + [pipeline decisions](docs/week3_pipeline_decisions.md) + [lineage manifest](data/week3_manifest.json) + [pipeline manifests](data/pipeline_v1/) | ✅ |
 | W4 | Data quality and responsible data audit | [Data Quality & Bias Report](docs/week4_data_quality_report.md) + [audit checks](src/week4_audit_checks.py) | ✅ |
-| W5 | Model selection: build, buy or fine-tune | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md) ([PDF](docs/week5_model_selection_decision_record.pdf)) + [evaluation specification](evaluation/week5_private_eval.json) + [results](evaluation/week5_evaluation_results.csv) + [runner](src/week5_model_selection.py) | ✅ |
+| W5 | Model selection: build, buy or fine-tune | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md) + [evaluation specification](evaluation/week5_private_eval.json) + [results](evaluation/week5_evaluation_results.csv) + [runner](src/week5_model_selection.py) | ✅ |
 
 ### Week 4 quality gate: GO WITH CONDITIONS
 
