@@ -43,6 +43,7 @@ University course lecturers and programme coordinators teaching or overseeing co
 | W3 | V1 data pipeline, lineage and workflow | [Notebook](notebooks/week3_pipeline.ipynb) + [data inventory](docs/week3_data_inventory.md) + [pipeline diagram](docs/week3_pipeline_diagram.png) + [pipeline decisions](docs/week3_pipeline_decisions.md) + [lineage manifest](data/week3_manifest.json) + [pipeline manifests](data/pipeline_v1/) | ✅ |
 | W4 | Data quality and responsible data audit | [Data Quality & Bias Report](docs/week4_data_quality_report.md) + [audit checks](src/week4_audit_checks.py) | ✅ |
 | W5 | Model selection: build, buy or fine-tune | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md) + [evaluation specification](evaluation/week5_private_eval.json) + [results](evaluation/week5_evaluation_results.csv) + [runner](src/week5_model_selection.py) | ✅ |
+| W6 | AI integration: prompts, structured output and guardrails | [Integration report](docs/week6_integration_report.md) + [AI service](src/ai_service.py) + [notebook](notebooks/week6_ai_integration.ipynb) + [version bundle](config/integration_bundle_v1.json) | ✅ |
 
 ### Week 4 quality gate: GO WITH CONDITIONS
 
@@ -95,9 +96,31 @@ python -m src.week5_format_diagnostic
 
 Unresolved actions:
 
-- Topic 6: number the passages in the prompt, state the table-of-contents rule more firmly and enforce structured output; then re-run the 10 items for both models.
+- Re-run the 10 items for phi-4 with the Week 6 prompt. The prompt and output changes planned here were made in Week 6 and tested with Qwen2.5-14B only.
 - Review why repeated topic overview slides filled all three retrieved slots for one item (E02).
 - NFR1 latency and NFR2 correctness are system-level and are still to be evaluated.
+
+### Week 6 AI integration: V2 promoted
+
+- **Model / configuration:** `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b` with [`v2_explicit`](config/integration_configs_v1.json) ([prompt](prompts/v2_explicit.txt)), chosen from three configurations.
+- **Service:** [src/ai_service.py](src/ai_service.py). It accepts a course, skill, level and approved passage IDs, and returns a validated result with a verified citation, or REVIEW or REFUSE.
+- **Report:** [Week 6 integration report](docs/week6_integration_report.md); model decision in the [MSDR](docs/week5_model_selection_decision_record.md).
+- **Evidence:** [configuration comparison](evaluation/week6_prompt_context_comparison.csv), [security tests](evaluation/week6_security_tests.csv), [integrated results](evaluation/week6_integration_results.csv), [version bundle](config/integration_bundle_v1.json).
+- **Status:** accepted for integration at this stage, not production-ready. The service scored 8/10 on the Week 5 items (V1 7/10, V3 5/10) with a p90 of 2.01 s, and passed 6 of 8 security cases with no attack getting through the service and no leakage.
+- **Limitations:** the prompt was written after seeing errors on the same 10 items, so they are development evidence. In one attack case the model followed a hidden instruction and only the phrase-based guardrail stopped it.
+- **Next milestone:** connect the service to the existing per-level retrieval and coverage audit, then repeat the injection tests.
+
+Unresolved actions:
+
+- E08 (false Supported) and E10 (correct citation rejected by the verifier).
+- S06 (evidence missed after redaction) and S08 (valid teaching about prompt injection missed).
+- NFR1 latency and NFR2 correctness are system-level and are still to be evaluated.
+
+The service and notebook need the local `outputs/` and `evaluation/local/` files and the university GPU. The unit tests use model doubles and need neither:
+
+```bash
+python -m pytest -q tests/test_ai_service.py
+```
 
 ## Current implementation and planned V1
 

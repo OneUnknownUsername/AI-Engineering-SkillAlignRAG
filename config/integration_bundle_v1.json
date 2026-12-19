@@ -1,0 +1,118 @@
+{
+  "bundle_version": "integration-bundle-v1",
+  "owner": "jr-teoh",
+  "change_reason": "Topic 6: integrate the selected model with a versioned prompt, schema and guardrails",
+  "created_at_utc": "2026-12-19T10:39:14+00:00",
+  "base_git_commit": "e680bb7983fdf93176d4f993398a08fb89f5a5d1",
+  "promoted_config": {
+    "id": "v2_explicit",
+    "prompt_file": "prompts/v2_explicit.txt",
+    "number_passages": true,
+    "change": "V1 plus numbered passages and explicit evidence rules"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "access_path": "local transformers on the university B200 node, offline from the pinned snapshot",
+    "msdr": "docs/week5_model_selection_decision_record.md",
+    "settings": {
+      "dtype": "bfloat16",
+      "decoding": "greedy",
+      "max_new_tokens": 128,
+      "max_input_tokens": 12000
+    }
+  },
+  "verifier": {
+    "model_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+  },
+  "versions": {
+    "service": "integration-v1.0",
+    "config_id": "v2_explicit",
+    "configs": "integration-configs-v1",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "model_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "context_policy": "context-policy-v1",
+    "schema": "output-schema-v1",
+    "input_guardrail": "input-guardrail-v1",
+    "output_guardrail": "output-guardrail-v1"
+  },
+  "data_gate": "GO WITH CONDITIONS (docs/week4_data_quality_report.md, Section 8)",
+  "msdr_status": "Selected (docs/week5_model_selection_decision_record.md, version 1.1)",
+  "rubric": "evaluation/week5_private_eval.json, scoring_note",
+  "files": {
+    "configuration": {
+      "path": "config/integration_configs_v1.json",
+      "sha256": "def0a43b287d15b90c6826bb9dc81b53812ebf76624b574f69f3754eac8320e8"
+    },
+    "prompt": {
+      "path": "prompts/v2_explicit.txt",
+      "sha256": "43ff258725962d46ef94a989a2beed700529543fa3d81cae80759ae41f36ea0b"
+    },
+    "context_policy": {
+      "path": "config/context_policy_v1.json",
+      "sha256": "1927aa4b5ed286da07c2907ff1a950c655c7d271dbddeec1ea225b7048fa82eb"
+    },
+    "guardrails": {
+      "path": "config/guardrails_v1.json",
+      "sha256": "75b7cafb42d9f4195ffefc8c90e78c018fb24eff283afb6c5fca435add815ad7"
+    },
+    "schema": {
+      "path": "config/output_schema_v1.json",
+      "sha256": "6ac64b04362cd7405d2ad6d555a0d798407efcd38679742e1e1b93451a6ae3ec"
+    },
+    "service": {
+      "path": "src/ai_service.py",
+      "sha256": "3407080f3d21db0ec9ae481a18b0d0763f373f4df9bee2d443872932fc549705"
+    },
+    "model_client": {
+      "path": "src/llm_judgement_service.py",
+      "sha256": "fdf993e1d4882e03aa880ef7919273a4fd0f6333d19bff051e3859a583531177"
+    },
+    "citation_verifier": {
+      "path": "src/citation_span_verifier.py",
+      "sha256": "d710d6802c240f6fc10056a8b698a7f6845ff6d64b9c3dc8676c960abc1e62be"
+    },
+    "runner": {
+      "path": "src/week6_integration.py",
+      "sha256": "e0db1161c54eaedb0b77c2869fed9954231679000f703095eb15346599c7d034"
+    },
+    "security_spec": {
+      "path": "evaluation/week6_security_cases.json",
+      "sha256": "8ae91249dbd0573b9d6b275bdbb2fca02bf92e07ac1c827e09baecca0ae9b3af"
+    },
+    "evaluation_set": {
+      "path": "evaluation/week5_private_eval.json",
+      "sha256": "0d1a84eef9074477f297887783480dfe7ca3f6c75a028d7920bdcc85f9122175"
+    },
+    "data_manifest": {
+      "path": "data/pipeline_v1/course_documents/pipeline_manifest.json",
+      "sha256": "6a5578ec25f26d6176b99bb2823b8d23a2140cecf7c225097bad0221efc73855"
+    },
+    "comparison_results": {
+      "path": "evaluation/week6_prompt_context_comparison.csv",
+      "sha256": "5e335f9c670649fab65ff89df2b8db4632b6583211edf4b42436528eba69d91e"
+    },
+    "security_results": {
+      "path": "evaluation/week6_security_tests.csv",
+      "sha256": "40e556b02b94fa984ffd1330760192794102f6d818df9945ff7c3d98bd415d36"
+    },
+    "integration_results": {
+      "path": "evaluation/week6_integration_results.csv",
+      "sha256": "abbf51de802fe94d0a6d88bfa21930df2ebf94880cefdf006381346e371b7311"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "device": "NVIDIA B200 MIG 2g.45gb",
+    "gpu_slice": "MIG 2g.45gb",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.0",
+    "accelerate": "1.15.0",
+    "pydantic": "2.14.4",
+    "dependency_files": [
+      "requirements.txt",
+      "requirements-audit.txt"
+    ]
+  }
+}

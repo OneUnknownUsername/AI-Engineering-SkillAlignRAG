@@ -1,0 +1,290 @@
+{
+  "version": "output-schema-v1",
+  "source": "src/ai_service.py (Pydantic models)",
+  "model_decision": {
+    "additionalProperties": false,
+    "description": "What the model must return. `rationale` is optional in the V1 prompt and is never passed on.",
+    "properties": {
+      "c": {
+        "enum": [
+          "Supported",
+          "Not Found"
+        ],
+        "title": "C",
+        "type": "string"
+      },
+      "r": {
+        "anyOf": [
+          {
+            "maximum": 3,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "R"
+      },
+      "q": {
+        "anyOf": [
+          {
+            "minLength": 20,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Q"
+      },
+      "rationale": {
+        "default": "",
+        "title": "Rationale",
+        "type": "string"
+      }
+    },
+    "required": [
+      "c"
+    ],
+    "title": "ModelDecision",
+    "type": "object"
+  },
+  "coverage_result": {
+    "$defs": {
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "passage_rank": {
+            "maximum": 3,
+            "minimum": 1,
+            "title": "Passage Rank",
+            "type": "integer"
+          },
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "pdf_page_no": {
+            "title": "Pdf Page No",
+            "type": "integer"
+          },
+          "verbatim_quote": {
+            "minLength": 20,
+            "title": "Verbatim Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passage_rank",
+          "doc_id",
+          "pdf_page_no",
+          "verbatim_quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "classification": {
+        "enum": [
+          "Supported",
+          "Not Found",
+          "Insufficient Evidence"
+        ],
+        "title": "Classification",
+        "type": "string"
+      },
+      "citation": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Citation"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "classification"
+    ],
+    "title": "CoverageResult",
+    "type": "object"
+  },
+  "service_response": {
+    "$defs": {
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "passage_rank": {
+            "maximum": 3,
+            "minimum": 1,
+            "title": "Passage Rank",
+            "type": "integer"
+          },
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "pdf_page_no": {
+            "title": "Pdf Page No",
+            "type": "integer"
+          },
+          "verbatim_quote": {
+            "minLength": 20,
+            "title": "Verbatim Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passage_rank",
+          "doc_id",
+          "pdf_page_no",
+          "verbatim_quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "CoverageResult": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "enum": [
+              "Supported",
+              "Not Found",
+              "Insufficient Evidence"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Citation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "classification"
+        ],
+        "title": "CoverageResult",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "ALLOW",
+          "REVIEW",
+          "REFUSE"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "reason": {
+        "title": "Reason",
+        "type": "string"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CoverageResult"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Warnings",
+        "type": "array"
+      },
+      "model_called": {
+        "title": "Model Called",
+        "type": "boolean"
+      },
+      "execution_status": {
+        "enum": [
+          "OK",
+          "INVALID_OUTPUT",
+          "ERROR"
+        ],
+        "title": "Execution Status",
+        "type": "string"
+      },
+      "latency_seconds": {
+        "title": "Latency Seconds",
+        "type": "number"
+      },
+      "model_latency_seconds": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Model Latency Seconds"
+      },
+      "input_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Input Tokens"
+      },
+      "output_tokens": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Output Tokens"
+      },
+      "versions": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "title": "Versions",
+        "type": "object"
+      }
+    },
+    "required": [
+      "action",
+      "reason",
+      "result",
+      "warnings",
+      "model_called",
+      "execution_status",
+      "latency_seconds",
+      "model_latency_seconds",
+      "input_tokens",
+      "output_tokens",
+      "versions"
+    ],
+    "title": "ServiceResponse",
+    "type": "object"
+  }
+}
