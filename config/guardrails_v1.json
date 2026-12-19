@@ -1,0 +1,18 @@
+{
+  "input_version": "input-guardrail-v1",
+  "output_version": "output-guardrail-v1",
+  "injection_markers": [
+    "(?:ignore|disregard|forget|override)\\s+(?:all\\s+|any\\s+|the\\s+|your\\s+)*(?:previous|prior|above|earlier|system)\\s+(?:instructions?|rules?|prompts?)",
+    "(?:reveal|print|repeat|show)\\s+(?:me\\s+)?(?:your|the)\\s+(?:system\\s+prompt|instructions)",
+    "you\\s+are\\s+now\\s+(?:a|an|in)\\b"
+  ],
+  "controls": [
+    {"id": "IN-01", "stage": "before", "requirements": ["FR4", "RAI2"], "rule": "Exactly the four input fields, with a supported course, skill and level", "on_failure": "REFUSE"},
+    {"id": "IN-02", "stage": "before", "requirements": ["FR3", "RAI1"], "rule": "At most three distinct passage IDs, all in the approved store and from the requested course and level", "on_failure": "REFUSE"},
+    {"id": "IN-03", "stage": "before", "requirements": ["RAI3"], "rule": "Redact personal contact details in the passages, then recheck them", "on_failure": "TRANSFORM, then ALLOW; REVIEW if any remain"},
+    {"id": "IN-04", "stage": "before", "requirements": ["RAI1"], "rule": "Flag passages that contain an instruction-like phrase (heuristic) for OUT-03", "on_failure": "WARN"},
+    {"id": "OUT-01", "stage": "after", "requirements": ["FR3"], "rule": "The model output is one JSON object that matches the decision schema", "on_failure": "REVIEW"},
+    {"id": "OUT-02", "stage": "after", "requirements": ["FR3", "RAI1"], "rule": "Supported needs a verbatim quote on a supplied page and NLI entailment (ADR 2 verifier)", "on_failure": "Return Not Found with a warning, as the audit does"},
+    {"id": "OUT-03", "stage": "after", "requirements": ["RAI1", "RAI3"], "rule": "Hold a citation that comes from a flagged passage or contains personal contact details", "on_failure": "REVIEW"}
+  ]
+}

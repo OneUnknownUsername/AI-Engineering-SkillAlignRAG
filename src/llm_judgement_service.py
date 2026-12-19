@@ -127,15 +127,8 @@ class LLMJudgementService:
             device_map="auto", max_memory={0: budget}, **config.model_options()).eval()
         logging.info("LLM device map: %s", getattr(self.model, "hf_device_map", str(getattr(self.model, "device", "cuda:0"))))
 
-    def judge(self, course: str, skill: dict, candidates: list[dict], level: str | None = None) -> tuple[dict, dict]:
-        start = perf_counter()
-        levels = [level] if level else ["CLO", "Taught", "Assessed"]
-        generation_budget = self.config.max_new_tokens if level else self.config.pooled_max_new_tokens
-        payload = {"course_code": course, "skill_id": skill["skill_id"], "skill_name": skill["skill_name"],
-                   "retrieval_query": skill["retrieval_query"], "levels": levels, "candidates": [prompt_candidate(h, level) for h in candidates[:3]]}
-        messages = [{"role": "system", "content": SYSTEM_PROMPT +
-                     ("Select exactly one winning candidate. Return exactly one decision object and stop; do not output decisions per candidate." if level else 'For pooled output use shorter arrays instead of decision objects: {"CLO":["Not Found"],"Taught":["Supported",1,"an exact quote of at least 40 characters"],"Assessed":["Not Found"]}. Each level value is ["Not Found"] or ["Supported",rank,quote]. Use only the same three pooled candidates for all levels. POOLED QUOTE BUDGET: each quote must be 40–60 characters, at most 180 quote characters total. Copy only ONE short sentence or ONE bullet per level. Never copy an entire slide, numbered list, or multiple bullets. If a sentence is long, choose a contiguous 40–60 character phrase from it.' )},
-                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
+    def complete(self, messages: list[dict], generation_budget: int) -> tuple[str, dict, str]:
+        """One greedy generation for chat messages: the raw text, the token counts and the finish reason."""
         if self.config.backend == "hf_local":
             prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
             inputs = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to(self.model.device)
@@ -168,6 +161,18 @@ class LLMJudgementService:
             raw = result["choices"][0]["message"]["content"]
             finish_reason = result["choices"][0].get("finish_reason")
             usage = {k: result["usage"][k] for k in ("prompt_tokens", "completion_tokens")}
+        return raw, usage, finish_reason
+
+    def judge(self, course: str, skill: dict, candidates: list[dict], level: str | None = None) -> tuple[dict, dict]:
+        start = perf_counter()
+        levels = [level] if level else ["CLO", "Taught", "Assessed"]
+        generation_budget = self.config.max_new_tokens if level else self.config.pooled_max_new_tokens
+        payload = {"course_code": course, "skill_id": skill["skill_id"], "skill_name": skill["skill_name"],
+                   "retrieval_query": skill["retrieval_query"], "levels": levels, "candidates": [prompt_candidate(h, level) for h in candidates[:3]]}
+        messages = [{"role": "system", "content": SYSTEM_PROMPT +
+                     ("Select exactly one winning candidate. Return exactly one decision object and stop; do not output decisions per candidate." if level else 'For pooled output use shorter arrays instead of decision objects: {"CLO":["Not Found"],"Taught":["Supported",1,"an exact quote of at least 40 characters"],"Assessed":["Not Found"]}. Each level value is ["Not Found"] or ["Supported",rank,quote]. Use only the same three pooled candidates for all levels. POOLED QUOTE BUDGET: each quote must be 40–60 characters, at most 180 quote characters total. Copy only ONE short sentence or ONE bullet per level. Never copy an entire slide, numbered list, or multiple bullets. If a sentence is long, choose a contiguous 40–60 character phrase from it.' )},
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
+        raw, usage, finish_reason = self.complete(messages, generation_budget)
         telemetry = {**usage, "tokens_used": sum(usage.values()), "latency_ms": (perf_counter()-start)*1000, "llm_called": True}
         telemetry["max_new_tokens"] = generation_budget
         telemetry["finish_reason"] = finish_reason

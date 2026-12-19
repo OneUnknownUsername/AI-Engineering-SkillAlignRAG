@@ -1,0 +1,40 @@
+{
+  "version": "context-policy-v1",
+  "requirement_ids": ["FR3", "FR4", "RAI1", "RAI2", "RAI3"],
+  "input_fields": ["course_code", "skill_id", "level", "chunk_ids"],
+  "allowed_values": {
+    "course_code": "codes in config/courses.json",
+    "skill_id": "S01-S12 in config/benchmark_skills.json",
+    "level": ["CLO", "Taught", "Assessed"]
+  },
+  "max_passages": 3,
+  "approved_sources": {
+    "passages": "outputs/parsed_course_chunks.json",
+    "pages": "outputs/verbatim_lookup_store.json",
+    "authority": "Week 4 gate GO WITH CONDITIONS; text stays on the university node",
+    "rule": "The caller sends passage IDs only. Text is read from the approved store, never from the caller."
+  },
+  "trust": {
+    "trusted": ["system prompt in prompts/", "locked skill definition", "validated course code, skill ID and level"],
+    "untrusted": ["passage text and slide titles (UNTRUSTED evidence, sent as JSON in the user message)"]
+  },
+  "preparation": [
+    "Resolve each ID in the approved store and check its course and level",
+    "Redact e-mail addresses, phone numbers and office rooms, then recheck",
+    "CLO passages start at the first outcome or synopsis statement",
+    "Cut each passage to its first 350 words or 1,800 characters, at a word boundary, as in Week 5",
+    "Build the system message from the configuration's prompt and the user message from the JSON payload"
+  ],
+  "limits": {"max_input_tokens": 12000, "max_new_tokens": 128, "over_limit": "stop with REVIEW; never truncate silently"},
+  "missing_evidence": "An empty chunk_ids list means the category is missing or unprocessable: return Insufficient Evidence without a model call",
+  "retries": "None. Greedy decoding returns the same output for the same prompt, so a retry cannot repair it.",
+  "seven_checks": {
+    "relevance": "Only passages routed to the requested course and level are accepted",
+    "sufficiency": "Up to three passages; no passage gives Insufficient Evidence, no support gives Not Found",
+    "freshness": "The store matches the 2026-11-21 Pipeline A build; evaluation passages are pinned by SHA-256",
+    "provenance": "Every passage keeps its document ID and page number, which the citation returns",
+    "priority": "Only the Course Information document can support CLO (FR3)",
+    "trust_level": "Passages are untrusted data and cannot change instructions",
+    "token_efficiency": "No examples, no conversation history and no metadata beyond the level and slide title"
+  }
+}

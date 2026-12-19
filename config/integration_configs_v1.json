@@ -1,0 +1,21 @@
+{
+  "version": "integration-configs-v1",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-14B-Instruct",
+    "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "access_path": "local transformers on the university B200 node, offline from the pinned snapshot",
+    "msdr": "docs/week5_model_selection_decision_record.md",
+    "settings": {"dtype": "bfloat16", "decoding": "greedy", "max_new_tokens": 128, "max_input_tokens": 12000}
+  },
+  "verifier": {
+    "model_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+  },
+  "configs": [
+    {"id": "v1_baseline", "prompt_file": "prompts/v1_baseline.txt", "number_passages": false, "change": "None: the Week 5 prompt and context format"},
+    {"id": "v2_explicit", "prompt_file": "prompts/v2_explicit.txt", "number_passages": true, "change": "V1 plus numbered passages and explicit evidence rules"},
+    {"id": "v3_decomposed", "prompt_file": "prompts/v3_decomposed.txt", "number_passages": true, "change": "V2's rules written as five ordered checks"}
+  ],
+  "selection_rule": "Set before the run. Mandatory: no execution error, every output matches the schema, every Supported has a verified citation, service p90 below 3,000 ms and task score not below the Week 5 baseline (6/10). Among those that pass, take the highest task score, then the highest model score, then the simplest (V1, V2, V3). If none passes, record HOLD.",
+  "promoted_config": null
+}
