@@ -237,6 +237,12 @@ finds `opt/libreoffice*/program/soffice` there automatically:
 tar -xzf LibreOffice_<version>_Linux_x86-64_deb.tar.gz
 for deb in LibreOffice_*_deb/DEBS/*.deb; do dpkg-deb -x "$deb" outputs/tools/libreoffice_linux; done
 ```
+
+If the project sits on a slow network disk, unpack the archive on a faster disk instead,
+such as your scratch folder, and set `soffice_path` in `outputs/tools/libreoffice_runtime.json`
+to its `program/soffice`. That copy is used first, and the one in `outputs/tools/` is the
+fallback. On the GPU node this cut a one-page conversion from about 100 seconds to 3.
+
 Converted PDFs are cached under `outputs/normalized_pdf/`; source materials are
 never modified. Pipeline A also runs normalization automatically. A failed or
 stale conversion is logged and excluded, rather than treated as an empty folder.

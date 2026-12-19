@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 import os
 import hashlib
 from dataclasses import asdict
@@ -270,6 +271,22 @@ FLAT_PRESENTATION = """<?xml version="1.0" encoding="UTF-8"?>
   <draw:frame svg:x="2cm" svg:y="2cm" svg:width="20cm" svg:height="4cm"><draw:text-box>
    <text:p>{text}</text:p></draw:text-box></draw:frame>
  </draw:page></office:presentation></office:body></office:document>"""
+
+
+def test_configured_libreoffice_is_preferred_and_the_bundled_copy_is_the_fallback(tmp_path, monkeypatch):
+    from src import step0_normalize_formats as step0
+    bundled = tmp_path / "outputs/tools/libreoffice_linux/opt/libreoffice1.0/program/soffice"
+    configured = tmp_path / "fast_disk/soffice"
+    for path in (bundled, configured):
+        path.parent.mkdir(parents=True)
+        path.touch(mode=0o755)
+    (tmp_path / "outputs/tools/libreoffice_runtime.json").write_text(json.dumps({"soffice_path": str(configured)}))
+    monkeypatch.setattr(step0, "ROOT", tmp_path)
+    monkeypatch.setattr(step0.shutil, "which", lambda name: None)
+    assert step0.find_soffice() == str(configured)
+    configured.unlink()
+    if os.name != "nt":
+        assert step0.find_soffice() == str(bundled)
 
 
 def test_real_office_files_convert_with_installed_libreoffice(tmp_path):

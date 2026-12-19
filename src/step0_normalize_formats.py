@@ -37,15 +37,16 @@ def find_soffice() -> str | None:
         candidate = Path(root) / "LibreOffice/program/soffice.exe"
         if candidate.is_file():
             return console_launcher(candidate)
-    # Linux build unpacked into the project without admin rights (see README).
-    for candidate in sorted((ROOT / "outputs/tools/libreoffice_linux/opt").glob("libreoffice*/program/soffice")):
-        if os.name != "nt" and os.access(candidate, os.X_OK):
-            return str(candidate)
+    # A configured copy comes first: it can sit on a faster disk than the project (see README).
     runtime = ROOT / "outputs/tools/libreoffice_runtime.json"
     if runtime.is_file():
         candidate = Path(read_json(runtime)["soffice_path"])
         if candidate.is_file():
             return console_launcher(candidate)
+    # Linux build unpacked into the project without admin rights (see README).
+    for candidate in sorted((ROOT / "outputs/tools/libreoffice_linux/opt").glob("libreoffice*/program/soffice")):
+        if os.name != "nt" and os.access(candidate, os.X_OK):
+            return str(candidate)
     return None
 
 
@@ -102,13 +103,14 @@ def normalize_formats(data_dir: Path, output_dir: Path) -> list[dict]:
             elif not valid_pdf(pdf) or pdf.stat().st_mtime_ns < source.stat().st_mtime_ns:
                 pdf.parent.mkdir(parents=True, exist_ok=True)
                 try:
-                    with tempfile.TemporaryDirectory(dir=pdf.parent) as temporary:
+                    # The LibreOffice profile holds many small files, so it stays in the system's temporary folder.
+                    with (tempfile.TemporaryDirectory(dir=pdf.parent) as temporary,
+                          tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile):
                         temporary = Path(temporary)
                         generated = temporary / (source.stem + ".pdf")
                         if converter:
-                            profile = temporary / "profile"
                             result = subprocess.run(
-                                [converter, f"-env:UserInstallation={profile.resolve().as_uri()}", "--headless",
+                                [converter, f"-env:UserInstallation={Path(profile).resolve().as_uri()}", "--headless",
                                  "--convert-to", "pdf", "--outdir", str(temporary.resolve()), str(source.resolve())],
                                 capture_output=True, text=True, timeout=CONVERSION_TIMEOUT, check=False,
                             )
