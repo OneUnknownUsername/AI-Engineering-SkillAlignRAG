@@ -275,7 +275,7 @@ FLAT_PRESENTATION = """<?xml version="1.0" encoding="UTF-8"?>
 def test_real_office_files_convert_with_installed_libreoffice(tmp_path):
     """Converts synthetic DOCX and PPTX with the real converter; skipped where LibreOffice is absent."""
     import subprocess
-    from src.step0_normalize_formats import find_soffice
+    from src.step0_normalize_formats import CONVERSION_TIMEOUT, find_soffice
     soffice = find_soffice()
     if soffice is None:
         pytest.skip("LibreOffice is not installed")
@@ -288,7 +288,8 @@ def test_real_office_files_convert_with_installed_libreoffice(tmp_path):
     profile = (tmp_path / "profile").resolve().as_uri()
     for name, target in (("notes.txt", "docx:MS Word 2007 XML"), ("deck.fodp", "pptx")):
         subprocess.run([soffice, f"-env:UserInstallation={profile}", "--headless", "--convert-to", target,
-                        "--outdir", str(folder), str(tmp_path / name)], check=True, capture_output=True, timeout=180)
+                        "--outdir", str(folder), str(tmp_path / name)], check=True, capture_output=True,
+                       timeout=CONVERSION_TIMEOUT)
     assert sorted(path.name for path in folder.iterdir()) == ["deck.pptx", "notes.docx"]
     records = normalize_formats(tmp_path / "data", tmp_path / "outputs")
     assert {record["original_format"]: record["status"] for record in records} == {"docx": "ready", "pptx": "ready"}

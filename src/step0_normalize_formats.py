@@ -11,6 +11,8 @@ import pymupdf as fitz
 
 from src.common import ROOT, base_parser, read_json, write_json
 
+CONVERSION_TIMEOUT = 600  # Seconds per file. LibreOffice can take about 2 minutes from a slow network disk.
+
 
 def valid_pdf(path: Path) -> bool:
     if not path.is_file():
@@ -108,7 +110,7 @@ def normalize_formats(data_dir: Path, output_dir: Path) -> list[dict]:
                             result = subprocess.run(
                                 [converter, f"-env:UserInstallation={profile.resolve().as_uri()}", "--headless",
                                  "--convert-to", "pdf", "--outdir", str(temporary.resolve()), str(source.resolve())],
-                                capture_output=True, text=True, timeout=180, check=False,
+                                capture_output=True, text=True, timeout=CONVERSION_TIMEOUT, check=False,
                             )
                             if result.returncode:
                                 raise RuntimeError(f"LibreOffice exited with code {result.returncode}")

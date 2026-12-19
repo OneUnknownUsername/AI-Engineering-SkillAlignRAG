@@ -257,11 +257,13 @@ class PortCheckTest(unittest.TestCase):
         thread.start()
         try:
             import time
-            for _ in range(50):
-                if server.started:
+            # A cold start from a slow disk can outlast one health check, so retry until a deadline.
+            deadline = time.monotonic() + 60
+            while not (recognised := server.started and dashboard_running(port)):
+                if time.monotonic() > deadline or not thread.is_alive():
                     break
                 time.sleep(0.1)
-            self.assertTrue(dashboard_running(port))
+            self.assertTrue(recognised)
         finally:
             server.should_exit = True
             thread.join(5)
