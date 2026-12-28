@@ -1,12 +1,10 @@
-# Week 7 V2 Report: SkillAlign-RAG
-
-Version 1.1 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **V2 complete and provisional: 7 of 8 success criteria met**
+# **Week 7 V2 Report: SkillAlign-RAG**
 
 V2 connects retrieval to the Week 6 service, so a request needs only a course, a skill and a level. It answers all 108 coverage cells within the time limit, with no regression on the original 10 items (8/10) or the Topic 6 security cases (6/8). It is provisional because 3 of 10 planted slides that falsely claim coverage were returned as Supported.
 
-**Naming.** V1 is the whole Week 6 service (`integration-v1.0`). V2 is the enhanced service. The Week 6 prompt configuration `v2_explicit` belongs to V1 and is unchanged. Detailed evidence is in Appendices A–F.
+**Naming.** V1 is the whole Week 6 service (integration-v1.0). V2 is the enhanced service. The Week 6 prompt configuration v2_explicit belongs to V1 and is unchanged. Detailed evidence is in Appendices A–F.
 
-## 1. Readiness and Enhancement Design
+## **1. Readiness and Enhancement Design**
 
 **Readiness.** The Week 4 data gate is GO WITH CONDITIONS (course text stays on the university node), and the Week 5 model is Selected. All 15 V1 files match their Week 6 hashes, the 10 evaluation items are unchanged, and the V1 smoke test passed. Appendix A has the full check.
 
@@ -35,7 +33,7 @@ An agentic workflow was rejected because the steps are fixed, so an agent would 
 
 The 10 items' passages came from this same index. C3 and C4 therefore check for regressions, and the improvement V2 claims is functional.
 
-## 2. Implementation and Integration
+## **2. Implementation and Integration**
 
 [src/ai_service_v2.py](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/src/ai_service_v2.py) wraps the V1 service instead of editing it. V1 stays recoverable, and all its guardrails still run.
 
@@ -50,7 +48,7 @@ The 10 items' passages came from this same index. C3 and C4 therefore check for 
 
 **Focused tests.** All 18 cases passed on the first run: nine normal requests, one for each store, and nine invalid or failure cases. Expected results were committed beforehand, and none uses the 10 evaluation items. Appendix B lists the cases, and Appendix C the controls.
 
-## 3. Evaluation and Final Testing
+## **3. Evaluation and Final Testing**
 
 The evaluation ran twice. The first run failed C8, so two controls were added and every check was repeated. The second run is reported here, and Appendix D compares both.
 
@@ -82,15 +80,15 @@ The fix holds quotes that only claim coverage, and citations from pages that con
 
 **Readiness: provisional.** C1 to C7 are met and C8 is not. V2 is suitable for further development with approved course files.
 
-## 4. Version and Next Steps
+## **4. Version and Next Steps**
 
-The [version record](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/week7_v2_bundle.json) holds the exact versions, file hashes, criteria and status. V2 is `integration-v2.1`, its parent is `integration-v1.0`, and the evaluated code is commit `be790f6`. The [notebook](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/notebooks/week7_ai_enhancement.ipynb) is the working record. Appendix E lists every component. Reviewer: none yet.
+The [version record](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/week7_v2_bundle.json) holds the exact versions, file hashes, criteria and status. V2 is integration-v2.1, its parent is integration-v1.0, and the evaluated code is commit be790f6. The [notebook](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/notebooks/week7_ai_enhancement.ipynb) is the working record. Appendix E lists every component. Reviewer: none yet.
 
 **Remaining requirements**
 
 - C8, E08, E10, S06 and S08 are open.
 - Accuracy (NFR2) is not measured, and cost (NFR3) is not established because no GPU hourly rate is approved.
-- The Week 5 record asks for `phi-4` to be re-tested with the Week 6 prompt.
+- The Week 5 record asks for phi-4 to be re-tested with the Week 6 prompt.
 
 **Next development step.** Add the evidence check for C8, then connect V2 to the dashboard's audit, which still uses its own judgement step.
 
@@ -110,7 +108,7 @@ The [version record](https://github.com/OneUnknownUsername/AI-Engineering-SkillA
 | Check | Result on 2026-12-28 |
 | :--- | :--- |
 | Data gate (Week 4) | **GO WITH CONDITIONS**: course text stays on the university node |
-| Model (Week 5) | **Selected**: `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b` |
+| Model (Week 5) | **Selected**: Qwen/Qwen2.5-14B-Instruct @ cf98f3b |
 | V1 files (Week 6) | 15 of 15 match the hashes in the [V1 bundle](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/integration_bundle_v1.json) |
 | V1 unit tests | 35 passed |
 | Evaluation set | 10 original items, all passages unchanged since labelling |
@@ -131,7 +129,7 @@ The [version record](https://github.com/OneUnknownUsername/AI-Engineering-SkillA
 
 ## Appendix B: Focused Functional Tests
 
-Cases and expected results: [week7_enhancement_cases.json](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_cases.json), committed as `72a919f` before the first run. Results: [week7_enhancement_checks.csv](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_checks.csv).
+Cases and expected results: [week7_enhancement_cases.json](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_cases.json), committed as 72a919f before the first run. Results: [week7_enhancement_checks.csv](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_checks.csv).
 
 | Test ID | Input | Expected result | Actual result | Pass / fail |
 | :--- | :--- | :--- | :--- | :--- |
@@ -183,12 +181,12 @@ RET-06 and RET-07 are the fix for the planted slides ([rules](https://github.com
 
 | Component | Version |
 | :--- | :--- |
-| V2 service / parent | `integration-v2.1` / `integration-v1.0`, files unchanged |
-| Model and prompt | `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b`, prompt `v2_explicit` (as V1) |
-| Verifier | `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` @ `b3546ea` (as V1) |
-| Embedding model | `BAAI/bge-small-en-v1.5` @ `5c38ec7` |
-| Settings | `retrieval-config-v2`, `retrieval-guardrail-v1`, [output-schema-v2](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/output_schema_v2.json) |
-| Code for the second run | Commit `be790f6` |
+| V2 service / parent | integration-v2.1 / integration-v1.0, files unchanged |
+| Model and prompt | Qwen/Qwen2.5-14B-Instruct @ cf98f3b, prompt v2_explicit (as V1) |
+| Verifier | MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli @ b3546ea (as V1) |
+| Embedding model | BAAI/bge-small-en-v1.5 @ 5c38ec7 |
+| Settings | retrieval-config-v2, retrieval-guardrail-v1, [output-schema-v2](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/output_schema_v2.json) |
+| Code for the second run | Commit be790f6 |
 
 ## Appendix F: Evidence Register
 
@@ -199,4 +197,4 @@ RET-06 and RET-07 are the fix for the planted slides ([rules](https://github.com
 | Original attack slides | [week7_injection_cases.json](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_injection_cases.json) |
 | New attack slides | [week7_injection_new_cases.json](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_injection_new_cases.json) |
 | Evaluation runner / unit tests | [week7_enhancement.py](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/src/week7_enhancement.py) / [test_ai_service_v2.py](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/tests/test_ai_service_v2.py) |
-| Full responses and the labels of the 108 cells | `evaluation/local/`, local only: they quote course files or are unverified judgements about real courses |
+| Full responses and the labels of the 108 cells | evaluation/local/, local only: they quote course files or are unverified judgements about real courses |
