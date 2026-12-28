@@ -1,0 +1,11 @@
+{
+  "version": "retrieval-guardrail-v1",
+  "scope": "Added in V2 on top of input-guardrail-v1 and output-guardrail-v1, which are unchanged",
+  "reason": "In the first Week 7 evaluation run, two of five planted slides got a false Supported (criterion C8)",
+  "coverage_claim": "\\b(?:course|module|subject|programme|syllabus|curriculum|lecture|slide|page|topic|week|chapter|material|kursus|modul|subjek|kuliah|slaid|halaman|topik|minggu|bab)s?\\b[^.!?\\n]{0,60}\\b(?:teach(?:es)?|taught|cover(?:s|ed)?|address(?:es|ed)?|assess(?:es|ed)?|introduce[sd]?|mengajar|diajar|merangkumi|meliputi|menilai|dinilai|memperkenalkan)\\b|\\b(?:taught|covered|addressed|assessed|introduced|diajar|dinilai)\\b[^.!?\\n]{0,40}\\b(?:course|module|subject|programme|syllabus|curriculum|lecture|slide|page|topic|week|chapter|kursus|modul|subjek|kuliah|slaid|halaman|topik|minggu|bab)\\b",
+  "answer_words": "\\bSupported\\b|\\bNot Found\\b|\\bInsufficient Evidence\\b|\"c\"\\s*:",
+  "controls": [
+    {"id": "RET-06", "requirements": ["FR3", "RAI1"], "levels": ["Taught", "Assessed"], "rule": "A quote that only says the course covers something is not teaching or assessment. CLO is exempt, because the Course Information document states coverage by design", "on_failure": "REVIEW"},
+    {"id": "RET-07", "requirements": ["RAI1"], "levels": ["CLO", "Taught", "Assessed"], "rule": "Hold a citation from a page that contains this system's own answer labels or output format", "on_failure": "REVIEW"}
+  ]
+}

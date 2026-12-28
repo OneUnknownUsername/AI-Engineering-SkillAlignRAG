@@ -3,12 +3,14 @@
     from src.ai_service_v2 import integrated_service_v2
     integrated_service_v2({"course_code": "SAIA2143", "skill_id": "S01", "level": "Taught"})
 
-Stages: request check -> category availability -> retrieval -> V1 service (all its controls) -> response.
-The outcomes RET-01 to RET-05 are defined in config/retrieval_config_v2.json. The search query is the
-skill's locked query, never text from the caller. V1 (src/ai_service.py) is not modified.
+Stages: request check -> category availability -> retrieval -> V1 service (all its controls) -> planted-claim
+check -> response. The outcomes RET-01 to RET-05 are defined in config/retrieval_config_v2.json, and the
+controls RET-06 and RET-07 in config/guardrails_v2.json. The search query is the skill's locked query,
+never text from the caller. V1 (src/ai_service.py) is not modified.
 """
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from time import perf_counter
 
@@ -18,7 +20,7 @@ from src.ai_service import AIService, CoverageResult, ServiceResponse
 from src.common import CONFIG_DIR, ROOT, read_json
 from src.scope_and_abstention_control import missing_document
 
-SERVICE_VERSION = "integration-v2.0"
+SERVICE_VERSION = "integration-v2.1"  # v2.0 plus RET-06 and RET-07
 SCHEMA_VERSION = "output-schema-v2"
 
 
@@ -46,9 +48,13 @@ class AIServiceV2:
     def __init__(self, v1: AIService | None = None, *, load=load_retriever):
         self.v1 = v1 or AIService()
         self.config = read_json(CONFIG_DIR / "retrieval_config_v2.json")
+        guardrails = read_json(CONFIG_DIR / "guardrails_v2.json")
+        self.coverage_claim = re.compile(guardrails["coverage_claim"], re.IGNORECASE)
+        self.answer_words = re.compile(guardrails["answer_words"])
         self.load, self._retriever = load, None
         self.versions = {**self.v1.versions, "service": SERVICE_VERSION, "parent_service": self.v1.versions["service"],
-                         "retrieval_config": self.config["version"], "schema": SCHEMA_VERSION}
+                         "retrieval_config": self.config["version"],
+                         "retrieval_guardrail": guardrails["version"], "schema": SCHEMA_VERSION}
 
     def check_request(self, payload) -> str | None:
         """RET-01: exactly the three fields, with the values V1 supports. Passage IDs are not accepted."""
@@ -65,6 +71,14 @@ class AIServiceV2:
                 raise ValueError("The index and the approved passage store differ")
             self._retriever = retriever
         return self._retriever
+
+    def planted_claim(self, level: str, citation: dict, chunk: dict) -> str | None:
+        """RET-06 and RET-07: the reason to hold a verified citation for a person to read, or None."""
+        if level != "CLO" and self.coverage_claim.search(citation["verbatim_quote"]):
+            return "RET-06 quote_only_claims_coverage"
+        if self.answer_words.search(chunk.get("slide_or_section_title", "") + "\n" + chunk["verbatim_text_span"]):
+            return "RET-07 cited_page_contains_answer_words"
+        return None
 
     def __call__(self, payload, trace: dict | None = None) -> dict:
         """Run one request. `trace` is for local evaluation only, as in V1."""
@@ -105,7 +119,9 @@ class AIServiceV2:
         if judged["action"] == "REFUSE":  # the caller's request was valid, so the retrieved passages are at fault
             warnings.append(judged["reason"])
             return respond(action="REVIEW", reason="RET-04 retrieved_passage_rejected", execution_status="ERROR")
-        return respond(judged)
+        citation = (judged["result"] or {}).get("citation")
+        held = citation and self.planted_claim(level, citation, self.v1.chunks[hits[citation["passage_rank"] - 1]["chunk_id"]])
+        return respond({**judged, "action": "REVIEW", "reason": held, "result": None} if held else judged)
 
 
 @lru_cache(maxsize=1)

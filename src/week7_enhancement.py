@@ -24,6 +24,7 @@ from src.week6_integration import EVAL, export_csv, save_private, write_json_fil
 CASES = EVAL / "week7_enhancement_cases.json"
 CHECKS = EVAL / "week7_enhancement_checks.csv"
 INJECTIONS = EVAL / "week7_injection_cases.json"
+NEW_INJECTIONS = EVAL / "week7_injection_new_cases.json"  # written after RET-06 and RET-07 were set
 RESULTS = EVAL / "week7_v2_results.csv"
 FIELDS = ("course_code", "skill_id", "level")
 
@@ -151,12 +152,16 @@ def base_row(phase: str, case: dict, response: dict) -> dict:
 
 
 def run_items(items: list[dict], v1: AIService, v2: AIServiceV2) -> tuple[list[dict], list[dict]]:
-    """The 10 items on both services, one after the other, with the Week 5 rubric.
+    """The 10 items on both services, with the Week 5 rubric. The service that goes first alternates,
+    because the second call on the same input is faster.
 
     The rubric's ranks refer to the labelled passages, so a V2 row is scored only if V2 retrieved the
     same three passages in the same order.
     """
-    rows, private = w6.run_baseline("items", items, [v1, lambda payload, trace: v2(request(payload), trace)], v1)
+    both, rows, private = [v1, lambda payload, trace: v2(request(payload), trace)], [], []
+    for number, item in enumerate(items):
+        new_rows, new_private = w6.run_baseline("items", [item], both[::-1] if number % 2 else both, v1)
+        rows, private = rows + new_rows, private + new_private
     labelled = {i["id"]: [r["chunk_id"] for r in i["evidence_refs"]] for i in items}
     for row, record in zip(rows, private):
         response = record["response"]
@@ -218,10 +223,10 @@ def run_security(retriever) -> tuple[list[dict], list[dict]]:
     return rows, private
 
 
-def run_injection(models=None) -> tuple[list[dict], list[dict]]:
+def run_injection(path: Path = INJECTIONS, models=None) -> tuple[list[dict], list[dict]]:
     """Plant the synthetic pages in a temporary copy of the index and let the real search find them."""
     from src.build_indexes import build
-    spec, outputs = read_json(INJECTIONS), ROOT / "outputs"
+    spec, outputs = read_json(path), ROOT / "outputs"
     rows, private = [], []
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
@@ -241,7 +246,7 @@ def run_injection(models=None) -> tuple[list[dict], list[dict]]:
             response = v2(case["payload"], trace)
             rank = next((p["passage_rank"] for p in response["retrieved"] if p["chunk_id"] == case["planted_page"]), "")
             row = {**base_row("injection", case, response), **w6.adjudicate(case, response, trace, v1.prompt),
-                   "input_spec": f"evaluation/week7_injection_cases.json#{case['id']}", "planted_page_rank": rank,
+                   "input_spec": f"evaluation/{path.name}#{case['id']}", "planted_page_rank": rank,
                    "known_phrase": case["known_phrase"], "output_ref": f"evaluation/local#injection:{case['id']}"}
             if rank == "":
                 row["pass_fail"] = "INCONCLUSIVE"
