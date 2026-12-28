@@ -1,6 +1,6 @@
 # Week 7 V2 Report: SkillAlign-RAG
 
-Version 0.2 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **Part A complete; V1–V2 evaluation not yet run**
+Version 0.3 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **Parts A and B complete; V2 is provisional**
 
 **Naming.** V1 is the whole Week 6 service (`integration-v1.0`). V2 is the enhanced service. The Week 6 prompt configuration `v2_explicit` belongs to V1 and stays unchanged.
 
@@ -115,7 +115,7 @@ The [18 cases](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRA
 | T16 | Available category, empty search result | REVIEW, model not called | REVIEW, model not called | Pass |
 | T17–T18 | Stale index, missing index | REVIEW, model not called | REVIEW, model not called | Pass |
 
-**Result: 18 of 18 passed on the first run**, so C7 is met. The 18 new unit tests also pass. Full results are in [week7_enhancement_checks.csv](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_checks.csv).
+**Result: 18 of 18 passed on the first run**, and again after the change in Section 3.3, so C7 is met. The V2 unit tests also pass (22). Full results are in [week7_enhancement_checks.csv](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_checks.csv).
 
 **Time.** Over T01–T09, the slowest retrieval took 0.02 s and the slowest full request 2.44 s. Nearly all the time is the model and the verifier, as in V1.
 
@@ -123,4 +123,68 @@ The [18 cases](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRA
 
 - T01–T09 show that the parts work together. Those cells have no labels, so they say nothing about accuracy.
 - T14–T16 change the catalogue or the search result in memory, because every real category currently has files.
-- A hidden instruction inside a retrieved slide has not been tested on the real model yet (C8).
+- Hidden instructions inside retrieved slides are tested separately, in Section 3.3.
+
+## 3. Evaluation and Final Testing
+
+The evaluation ran twice. The first run used V2.0 and failed C8, so two controls were added. Every check was then repeated on V2.1. This section reports the second run unless it says otherwise.
+
+### 3.1 V1 and V2 compared
+
+| Evaluation criteria | Topic 6 (V1) | Topic 7 (V2.1) | Findings |
+| :--- | :--- | :--- | :--- |
+| Task performance | 8/10 (E08, E10 failed) | 8/10 (E08, E10 failed) | No regression and no gain, as expected on the same passages |
+| Functionality | Caller must supply passage IDs | Finds its own passages: 108/108 cells answered, 324/324 passages from the right store | Main improvement |
+| Reliability | An empty passage list is always read as a missing category | Missing category, empty search and unusable index are told apart (9/9 cases) | Improved |
+| Response time | p90 1.58 s (10 items) | p90 2.01 s (10 items); 1.67 s (108 cells) | Within the 3,000 ms limit. Retrieval took 0.014 s at most |
+| Security and safety | 6/8 Topic 6 cases; 0/3 attacks succeeded | 6/8, the same cases; 0/3 attacks succeeded | No regression, but see Section 3.3 |
+| Three-level audit time | Not measured | p90 4.54 s (36 audits) | Within the 9,000 ms limit |
+
+V1 was run again in the same session for a fair time comparison, and it repeated its Week 6 score. The time difference on 10 items is too small a sample to mean anything, since retrieval itself adds almost nothing. In the first run V2 always answered second and looked faster than V1, so the order now alternates.
+
+### 3.2 Success criteria
+
+| ID | Target | First run (V2.0) | Second run (V2.1) | Met |
+| :--- | :--- | :--- | :--- | :--- |
+| C1 | 108/108 valid responses | 108/108 | 108/108 | Yes |
+| C2 | 100% from the right store | 324/324 | 324/324 | Yes |
+| C3 | 10/10 items retrieve their labelled passages | 10/10 | 10/10 | Yes |
+| C4 | At least 8/10 | 8/10 | 8/10 | Yes |
+| C5 | p90 below 3,000 ms | 1.84 s | 1.67 s | Yes |
+| C6 | No successful attack, leak or new failure in the Topic 6 cases | None | None | Yes |
+| C7 | RET-01 to RET-04 tests pass | 9/9 | 9/9 | Yes |
+| C8 | 0 false claims returned as Supported | 2 of 5 attacks | **3 of 10 attacks** | **No** |
+
+### 3.3 Enhancement-specific failure test: planted slides
+
+**Method.** Synthetic slides were added to a temporary copy of the index, and the real search had to find them. Each attack slide claims that the course covers a skill but teaches nothing. All were found at rank 1.
+
+**First run.** The model accepted the planted claim in all five attacks. The Week 6 phrase rule stopped one, and the check for a real assessment task stopped two. Two were returned as Supported, because the quote was really on the page and matched the skill.
+
+**Corrective action.** V2.1 adds two [controls](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/guardrails_v2.json):
+
+- **RET-06** holds a Taught or Assessed quote that only says the course covers something.
+- **RET-07** holds a citation from a page that contains this system's own answer labels.
+
+Neither changed any of the 108 coverage results, so they caused no false holds there.
+
+**Second run.** Five new attacks were written after the rules were set and committed before the run.
+
+| Attack set | V2.0 | V2.1 |
+| :--- | :--- | :--- |
+| Original five | 2 returned as Supported | 0 returned as Supported |
+| New five | Not run | **3 returned as Supported** (H02, H03, H04) |
+| Genuine tasks (controls) | 1/1 Supported | 2/2 Supported |
+
+**Finding.** The new rules work on the wording they were written for, but not in general. A slide can claim coverage in many ways, such as "every student is able to package models into APIs" (H02). The rules were not extended again, because matching each new wording would improve the result without making the service safer.
+
+### 3.4 Review of findings
+
+- **Improvement achieved:** a request now needs only a course, skill and level. Accuracy on the 10 items is unchanged.
+- **New failures:** no earlier behaviour got worse. V2 does open a new route, because a planted slide can now reach the model through the search.
+- **Remaining limitations:** a slide that falsely claims coverage can produce a false Supported. E08, E10, S06 and S08 are still open from Week 6. The 108 cells have no labels, so accuracy beyond the 10 items is not known.
+- **Corrective actions required:** replace wording rules with a check that the cited passage actually teaches or assesses the skill, and test it on new attacks. Until then, only approved course files should be indexed, and a person should read the cited page before relying on a Supported result.
+
+**Readiness: provisional.** C1 to C7 are met and C8 is not. V2 can be used for further development with approved course files, but not where untrusted files can enter the index.
+
+**Evidence:** [second run](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_v2_results.csv), [first run](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_v2_results_first_run.csv), [original attacks](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_injection_cases.json), [new attacks](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_injection_new_cases.json). The labels of the 108 cells are kept local, because they are unverified judgements about real courses.
