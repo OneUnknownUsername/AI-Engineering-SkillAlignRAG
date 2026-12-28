@@ -243,6 +243,16 @@ such as your scratch folder, and set `soffice_path` in `outputs/tools/libreoffic
 to its `program/soffice`. That copy is used first, and the one in `outputs/tools/` is the
 fallback. On the GPU node this cut a one-page conversion from about 100 seconds to 3.
 
+If LibreOffice stops with exit code 127, the environment lacks system libraries it needs, as
+the Jupyter container on the GPU node does. Without admin rights, fetch the packages, unpack
+them beside LibreOffice, and set `soffice_path` to a small script that adds their folder to
+`LD_LIBRARY_PATH` and then starts `program/soffice`:
+
+```bash
+apt-get download libxinerama1 libxrandr2 libx11-xcb1 libnss3 libnspr4 libdbus-1-3 libcups2t64 libavahi-client3 libavahi-common3
+for deb in *.deb; do dpkg-deb -x "$deb" /path/to/libreoffice/system_libraries; done
+```
+
 Converted PDFs are cached under `outputs/normalized_pdf/`; source materials are
 never modified. Pipeline A also runs normalization automatically. A failed or
 stale conversion is logged and excluded, rather than treated as an empty folder.
