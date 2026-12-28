@@ -305,3 +305,61 @@ def audit_seconds(cells: list[dict]) -> list[float]:
     for r in cells:
         totals[r["test_id"].rsplit("/", 1)[0]] += r["service_latency_seconds"]
     return list(totals.values())
+
+
+# Part C: version record
+
+def write_bundle(owner: str, change_reason: str) -> dict:
+    """Record the V2 versions, file hashes and evaluation outcome, with V1 as the parent."""
+    parent = read_json(CONFIG_DIR / "integration_bundle_v1.json")
+    config = read_json(CONFIG_DIR / "retrieval_config_v2.json")
+    index = read_json(ROOT / "outputs/indexes/manifest.json")
+    embedding = ROOT / "outputs/models" / f"models--{index['model'].replace('/', '--')}" / "snapshots"
+    with RESULTS.open(encoding="utf-8") as f:
+        rows = [{k: _number(v) for k, v in r.items()} for r in csv.DictReader(f)]
+    criteria = evaluate(rows)
+    files = {"service": "src/ai_service_v2.py", "retriever": "src/build_indexes.py",
+             "availability_check": "src/scope_and_abstention_control.py", "retrieval_config": "config/retrieval_config_v2.json",
+             "guardrails": "config/guardrails_v2.json", "schema": "config/output_schema_v2.json",
+             "runner": "src/week7_enhancement.py", "unit_tests": "tests/test_ai_service_v2.py",
+             "focused_cases": "evaluation/week7_enhancement_cases.json", "attack_cases": "evaluation/week7_injection_cases.json",
+             "new_attack_cases": "evaluation/week7_injection_new_cases.json", "focused_results": "evaluation/week7_enhancement_checks.csv",
+             "first_run_results": "evaluation/week7_v2_results_first_run.csv", "evaluation_results": "evaluation/week7_v2_results.csv"}
+    bundle = {
+        "bundle_version": "week7-v2-bundle", "owner": owner, "change_reason": change_reason,
+        "created_at_utc": w6.datetime.now(w6.timezone.utc).isoformat(timespec="seconds"), "base_git_commit": w6.git_commit(),
+        "parent_version": {
+            "bundle": "config/integration_bundle_v1.json", "sha256": w6.sha256(CONFIG_DIR / "integration_bundle_v1.json"),
+            "service": parent["versions"]["service"], "prompt_config": parent["promoted_config"]["id"],
+            "files_unchanged": all(w6.sha256(ROOT / f["path"]) == f["sha256"] for f in parent["files"].values())},
+        "model_and_runtime": {
+            "model": parent["model"], "verifier": parent["verifier"],
+            "embedding_model": {"model_id": index["model"], "revision": sorted(p.name for p in embedding.iterdir()), "device": "cpu"},
+            "environment": {**parent["environment"], **{p: w6.metadata.version(p) for p in
+                            ("torch", "transformers", "accelerate", "pydantic", "sentence-transformers", "rank-bm25")}}},
+        "enhancement": {
+            "name": "Retrieval connected to the V1 service", "settings": config["retrieval"], "outcomes": config["outcomes"],
+            "index": {k: index[k] for k in ("mode", "routing_policy", "chunk_count", "source_fingerprint", "index_fingerprint")}},
+        "implementation_and_controls": {
+            "versions": AIServiceV2(AIService(chunks={}, pages={})).versions,
+            "added_controls": read_json(CONFIG_DIR / "guardrails_v2.json")["controls"],
+            "files": {name: {"path": path, "sha256": w6.sha256(ROOT / path)} for name, path in files.items()}},
+        "evaluation_and_readiness": {
+            "criteria": {name: {"met": bool(met), "result": detail} for name, (met, detail) in criteria.items()},
+            "status": readiness(criteria), "report": "docs/week7_v2_report.md",
+            "remaining_limitations": [
+                "A planted slide that claims coverage can return a false Supported (3 of 10 attacks)",
+                "E08 and E10 fail on the 10 items, and S06 and S08 fail in the Topic 6 cases",
+                "Accuracy beyond the 10 development items is not known, because the 108 cells have no labels"],
+            "permitted_use": "Local development on the university node, with approved course files only"},
+    }
+    write_json_file(CONFIG_DIR / "week7_v2_bundle.json", bundle)
+    return bundle
+
+
+def _number(value: str):
+    """CSV text back to a number, where it is one."""
+    try:
+        return float(value) if "." in value else int(value)
+    except ValueError:
+        return value
