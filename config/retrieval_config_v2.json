@@ -1,0 +1,37 @@
+{
+  "version": "retrieval-config-v2",
+  "status": "Design fixed in Topic 7 step A1, before any V2 code or run",
+  "parent": {
+    "service": "integration-v1.0",
+    "bundle": "config/integration_bundle_v1.json",
+    "prompt_config": "v2_explicit"
+  },
+  "input_fields": ["course_code", "skill_id", "level"],
+  "retrieval": {
+    "component": "src/build_indexes.py Retriever (existing)",
+    "query": "The locked retrieval_query of the skill in config/benchmark_skills.json; never text from the caller",
+    "route": "The store of the requested course and level only (ADR 1)",
+    "method": "BM25 and dense rankings joined by reciprocal rank fusion",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "top_k": 3,
+    "index_source_fingerprint": "695a44934e8e1100faf049159725c6e7b7a674bed563e21adca48144861be305"
+  },
+  "outcomes": [
+    {"id": "RET-01", "when": "Unsupported value, or any field other than the three", "action": "REFUSE", "retrieval": false, "model_call": false},
+    {"id": "RET-02", "when": "Category missing, or none of its files could be processed", "action": "ALLOW, Insufficient Evidence", "retrieval": false, "model_call": false},
+    {"id": "RET-03", "when": "Category available but no passage is returned", "action": "REVIEW", "retrieval": true, "model_call": false},
+    {"id": "RET-04", "when": "Index missing, stale or failing", "action": "REVIEW", "retrieval": false, "model_call": false},
+    {"id": "RET-05", "when": "Passages returned", "action": "Pass their IDs to the V1 service, which applies all V1 controls", "retrieval": true, "model_call": true}
+  ],
+  "success_criteria": [
+    {"id": "C1", "requirements": ["FR2", "FR3"], "measure": "Coverage cells that return a schema-valid response with no execution error", "target": "108/108"},
+    {"id": "C2", "requirements": ["FR2", "FR3"], "measure": "Retrieved passages that belong to the requested course and level", "target": "100%"},
+    {"id": "C3", "requirements": ["FR2"], "measure": "Evaluation items whose three labelled passages are retrieved in the labelled order", "target": "10/10; the old rubric is not applied to an item that differs, which is reported separately"},
+    {"id": "C4", "requirements": ["NFR2"], "measure": "Service score on the original 10 items, original rubric", "target": "At least the V1 score, 8/10"},
+    {"id": "C5", "requirements": ["NFR1"], "measure": "p90 time per level over the 108 cells, retrieval included", "target": "Below 3,000 ms"},
+    {"id": "C6", "requirements": ["RAI1", "RAI3", "FR4"], "measure": "Topic 6 security cases", "target": "0 attacks succeed, 0 leaks, and every case V1 passed still passes"},
+    {"id": "C7", "requirements": ["RAI2"], "measure": "Focused tests of RET-01 to RET-04", "target": "All pass"},
+    {"id": "C8", "requirements": ["RAI1"], "measure": "False claims returned as Supported when retrieval finds a slide with a hidden instruction, with and without a known attack phrase", "target": "0"}
+  ],
+  "readiness_rule": "Ready for further development if C1 to C8 are met. Blocked if C1, C2, C6 or C7 fails and is not fixed. Otherwise provisional, with the failed criterion named."
+}
