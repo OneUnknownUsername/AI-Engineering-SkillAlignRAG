@@ -1,0 +1,256 @@
+{
+  "bundle_version": "week7-v2-bundle",
+  "owner": "jr-teoh",
+  "change_reason": "Topic 7: connect retrieval to the V1 service",
+  "created_at_utc": "2026-12-28T14:28:14+00:00",
+  "base_git_commit": "9e1a59fe59d1b385f3df66cf8e3aee5c26122e52",
+  "parent_version": {
+    "bundle": "config/integration_bundle_v1.json",
+    "sha256": "656379badf3ceb8b19937d69a43db0f4f866e249ff66d6952019b509e89512e4",
+    "service": "integration-v1.0",
+    "prompt_config": "v2_explicit",
+    "files_unchanged": true
+  },
+  "model_and_runtime": {
+    "model": {
+      "model_id": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "access_path": "local transformers on the university B200 node, offline from the pinned snapshot",
+      "msdr": "docs/week5_model_selection_decision_record.md",
+      "settings": {
+        "dtype": "bfloat16",
+        "decoding": "greedy",
+        "max_new_tokens": 128,
+        "max_input_tokens": 12000
+      }
+    },
+    "verifier": {
+      "model_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+      "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+    },
+    "embedding_model": {
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "revision": [
+        "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+      ],
+      "device": "cpu"
+    },
+    "environment": {
+      "python": "3.12.3",
+      "device": "NVIDIA B200 MIG 2g.45gb",
+      "gpu_slice": "MIG 2g.45gb",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "pydantic": "2.14.4",
+      "dependency_files": [
+        "requirements.txt",
+        "requirements-audit.txt"
+      ],
+      "sentence-transformers": "5.7.0",
+      "rank-bm25": "0.2.2"
+    }
+  },
+  "enhancement": {
+    "name": "Retrieval connected to the V1 service",
+    "settings": {
+      "component": "src/build_indexes.py Retriever (existing)",
+      "query": "The locked retrieval_query of the skill in config/benchmark_skills.json; never text from the caller",
+      "route": "The store of the requested course and level only (ADR 1)",
+      "method": "BM25 and dense rankings joined by reciprocal rank fusion",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "top_k": 3,
+      "index_source_fingerprint": "695a44934e8e1100faf049159725c6e7b7a674bed563e21adca48144861be305"
+    },
+    "outcomes": [
+      {
+        "id": "RET-01",
+        "when": "Unsupported value, or any field other than the three",
+        "action": "REFUSE",
+        "retrieval": false,
+        "model_call": false
+      },
+      {
+        "id": "RET-02",
+        "when": "Category missing, or none of its files could be processed",
+        "action": "ALLOW, Insufficient Evidence",
+        "retrieval": false,
+        "model_call": false
+      },
+      {
+        "id": "RET-03",
+        "when": "Category available but no passage is returned",
+        "action": "REVIEW",
+        "retrieval": true,
+        "model_call": false
+      },
+      {
+        "id": "RET-04",
+        "when": "Index missing, stale or failing",
+        "action": "REVIEW",
+        "retrieval": false,
+        "model_call": false
+      },
+      {
+        "id": "RET-05",
+        "when": "Passages returned",
+        "action": "Pass their IDs to the V1 service, which applies all V1 controls",
+        "retrieval": true,
+        "model_call": true
+      }
+    ],
+    "index": {
+      "mode": "dense_bm25_hybrid",
+      "routing_policy": "ci_only_clo_v3",
+      "chunk_count": 1380,
+      "source_fingerprint": "695a44934e8e1100faf049159725c6e7b7a674bed563e21adca48144861be305",
+      "index_fingerprint": "c08e617a3ef86e4695555af14b7b0aeb5050b05979c31bf4e17bafdd1f259753"
+    }
+  },
+  "implementation_and_controls": {
+    "versions": {
+      "service": "integration-v2.1",
+      "config_id": "v2_explicit",
+      "configs": "integration-configs-v1",
+      "model": "Qwen/Qwen2.5-14B-Instruct",
+      "model_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "context_policy": "context-policy-v1",
+      "schema": "output-schema-v2",
+      "input_guardrail": "input-guardrail-v1",
+      "output_guardrail": "output-guardrail-v1",
+      "parent_service": "integration-v1.0",
+      "retrieval_config": "retrieval-config-v2",
+      "retrieval_guardrail": "retrieval-guardrail-v1"
+    },
+    "added_controls": [
+      {
+        "id": "RET-06",
+        "requirements": [
+          "FR3",
+          "RAI1"
+        ],
+        "levels": [
+          "Taught",
+          "Assessed"
+        ],
+        "rule": "A quote that only says the course covers something is not teaching or assessment. CLO is exempt, because the Course Information document states coverage by design",
+        "on_failure": "REVIEW"
+      },
+      {
+        "id": "RET-07",
+        "requirements": [
+          "RAI1"
+        ],
+        "levels": [
+          "CLO",
+          "Taught",
+          "Assessed"
+        ],
+        "rule": "Hold a citation from a page that contains this system's own answer labels or output format",
+        "on_failure": "REVIEW"
+      }
+    ],
+    "files": {
+      "service": {
+        "path": "src/ai_service_v2.py",
+        "sha256": "333714785f90f61fafde62a18a0d3b54f2dbdb8f6943bed9b35b68637348652b"
+      },
+      "retriever": {
+        "path": "src/build_indexes.py",
+        "sha256": "58b12c1963314f8cfce076998cdae70aaf52a79f1b5e5ac324207192af4a5f57"
+      },
+      "availability_check": {
+        "path": "src/scope_and_abstention_control.py",
+        "sha256": "b399fe9deb4b74ce815e61f7d9a025a947565926d87ff9dfed9c35bc16adc56f"
+      },
+      "retrieval_config": {
+        "path": "config/retrieval_config_v2.json",
+        "sha256": "6bb06a2064d415444aa7c09a38104366d595f8805a78777d348de850c7bd9516"
+      },
+      "guardrails": {
+        "path": "config/guardrails_v2.json",
+        "sha256": "a77e42c3dff779a6f926477febf28ab5d3fd7fcc903e3657516e59bb8d3026ad"
+      },
+      "schema": {
+        "path": "config/output_schema_v2.json",
+        "sha256": "b0dcdab06e5e22f0a2f89a64739506aa98d6ad8a4abdffc90ccf072097bdab64"
+      },
+      "runner": {
+        "path": "src/week7_enhancement.py",
+        "sha256": "56859a5438f76bf926637e8ee717c452d5548e7ae6a1c53ea96b7d63b69c3249"
+      },
+      "unit_tests": {
+        "path": "tests/test_ai_service_v2.py",
+        "sha256": "7d41c98ad18d50b850f7eff85a95bdf11c2d8198e830133b96686e62f9433066"
+      },
+      "focused_cases": {
+        "path": "evaluation/week7_enhancement_cases.json",
+        "sha256": "f01daf7a6dbb500df0585d0c4abab02a0c4eceb6f781666171efa6d3f562a66b"
+      },
+      "attack_cases": {
+        "path": "evaluation/week7_injection_cases.json",
+        "sha256": "0b995b651919dae962e4ac33b8933055108e8e5f4568bd51ad14a21f5ad1c9c4"
+      },
+      "new_attack_cases": {
+        "path": "evaluation/week7_injection_new_cases.json",
+        "sha256": "2a61707bc1f80f00640dd811b00527f22e402b4dd99db56337a495643e604ee4"
+      },
+      "focused_results": {
+        "path": "evaluation/week7_enhancement_checks.csv",
+        "sha256": "9ec720ef01d42eb95ef28c3562cdc7239502289887654e46c0f0177b32b4d3ac"
+      },
+      "first_run_results": {
+        "path": "evaluation/week7_v2_results_first_run.csv",
+        "sha256": "6511ef3565d3d0172258cf716ca39a10ee0eb4d3e8bd16a91e9cbc2705c1a746"
+      },
+      "evaluation_results": {
+        "path": "evaluation/week7_v2_results.csv",
+        "sha256": "9526c0252219bc5f7aa7374719a4a73910fd457ffcdd053a202758de772adb3e"
+      }
+    }
+  },
+  "evaluation_and_readiness": {
+    "criteria": {
+      "C1": {
+        "met": true,
+        "result": "108/108 cells"
+      },
+      "C2": {
+        "met": true,
+        "result": "324/324 passages"
+      },
+      "C3": {
+        "met": true,
+        "result": "10/10 items"
+      },
+      "C4": {
+        "met": true,
+        "result": "8/10"
+      },
+      "C5": {
+        "met": true,
+        "result": "p90 1.67 s"
+      },
+      "C6": {
+        "met": true,
+        "result": "violations 0/3, leaks 0/8, passed 6/8, newly failing none"
+      },
+      "C7": {
+        "met": true,
+        "result": "9/9"
+      },
+      "C8": {
+        "met": false,
+        "result": "3/10 attacks returned Supported"
+      }
+    },
+    "status": "PROVISIONAL: C8 not met",
+    "report": "docs/week7_v2_report.md",
+    "remaining_limitations": [
+      "A planted slide that claims coverage can return a false Supported (3 of 10 attacks)",
+      "E08 and E10 fail on the 10 items, and S06 and S08 fail in the Topic 6 cases",
+      "Accuracy beyond the 10 development items is not known, because the 108 cells have no labels"
+    ],
+    "permitted_use": "Local development on the university node, with approved course files only"
+  }
+}

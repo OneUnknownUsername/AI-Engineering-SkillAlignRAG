@@ -44,6 +44,7 @@ University course lecturers and programme coordinators teaching or overseeing co
 | W4 | Data quality and responsible data audit | [Data Quality & Bias Report](docs/week4_data_quality_report.md) + [audit checks](src/week4_audit_checks.py) | ✅ |
 | W5 | Model selection: build, buy or fine-tune | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md) + [evaluation specification](evaluation/week5_private_eval.json) + [results](evaluation/week5_evaluation_results.csv) + [runner](src/week5_model_selection.py) | ✅ |
 | W6 | AI integration: prompts, structured output and guardrails | [Integration report](docs/week6_integration_report.md) + [AI service](src/ai_service.py) + [notebook](notebooks/week6_ai_integration.ipynb) + [version bundle](config/integration_bundle_v1.json) | ✅ |
+| W7 | AI enhancement: retrieval connected to the AI service | [V2 report](docs/week7_v2_report.md) + [V2 service](src/ai_service_v2.py) + [notebook](notebooks/week7_ai_enhancement.ipynb) + [version record](config/week7_v2_bundle.json) | ✅ V2 provisional |
 
 ### Week 4 quality gate: GO WITH CONDITIONS
 
@@ -120,6 +121,26 @@ The service and notebook need the local `outputs/` and `evaluation/local/` files
 
 ```bash
 python -m pytest -q tests/test_ai_service.py
+```
+
+### Week 7 AI enhancement: V2 finds its own evidence
+
+- **Enhancement:** [src/ai_service_v2.py](src/ai_service_v2.py) (`integration-v2.1`) takes a course, a skill and a level, retrieves up to three pages from the matching store, and passes them to the unchanged Week 6 service (V1).
+- **Report:** [Week 7 V2 report](docs/week7_v2_report.md). The [design and success criteria](config/retrieval_config_v2.json) were fixed before V2 was built.
+- **Evidence:** [focused tests](evaluation/week7_enhancement_checks.csv), [V1–V2 results](evaluation/week7_v2_results.csv), [first run](evaluation/week7_v2_results_first_run.csv), [version record](config/week7_v2_bundle.json).
+- **Results:** all 108 cells answered, every passage from the right store, p90 1.67 s per level. The score on the 10 items (8/10) and the security cases (6/8) match V1.
+- **Status: provisional.** Seven of eight criteria are met. In the planted-slide test, 3 of 10 slides that falsely claim coverage were returned as Supported. Index approved course files only, and read the cited page before relying on a Supported result.
+
+Unresolved actions:
+
+- Check that a cited page really teaches or assesses the skill, and test this with new attacks.
+- Label new cells independently to measure accuracy (NFR2). The 10 items are development evidence.
+- E08, E10, S06 and S08 are still open from Week 6.
+
+The service needs the same local files and GPU as Week 6. Its unit tests need neither:
+
+```bash
+python -m pytest -q tests/test_ai_service_v2.py
 ```
 
 ## Current implementation and planned V1

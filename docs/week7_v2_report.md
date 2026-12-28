@@ -1,6 +1,8 @@
 # Week 7 V2 Report: SkillAlign-RAG
 
-Version 0.3 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **Parts A and B complete; V2 is provisional**
+Version 1.0 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **V2 complete and provisional: 7 of 8 success criteria met**
+
+V2 connects retrieval to the Week 6 service, so a request needs only a course, a skill and a level. It answers all 108 coverage cells within the time limit, with no regression on the original 10 items (8/10) or the Topic 6 security cases (6/8). It is provisional because 3 of 10 planted slides that falsely claim coverage were returned as Supported.
 
 **Naming.** V1 is the whole Week 6 service (`integration-v1.0`). V2 is the enhanced service. The Week 6 prompt configuration `v2_explicit` belongs to V1 and stays unchanged.
 
@@ -188,3 +190,51 @@ Neither changed any of the 108 coverage results, so they caused no false holds t
 **Readiness: provisional.** C1 to C7 are met and C8 is not. V2 can be used for further development with approved course files, but not where untrusted files can enter the index.
 
 **Evidence:** [second run](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_v2_results.csv), [first run](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_v2_results_first_run.csv), [original attacks](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_injection_cases.json), [new attacks](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_injection_new_cases.json). The labels of the 108 cells are kept local, because they are unverified judgements about real courses.
+
+### 3.5 Final re-test
+
+A clean Python process imported the saved service. It refused an unsupported course before loading any model, returned REVIEW when the index was missing, and answered a normal request with a verified citation. The full test suite passed (249 tests). V2 has not changed since the second run, so the evaluation was not repeated again.
+
+## 4. Version and Next Steps
+
+### 4.1 Version record
+
+[config/week7_v2_bundle.json](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/week7_v2_bundle.json) records the exact versions, the SHA-256 of 14 files, the eight criteria and the readiness status.
+
+| Element | Version |
+| :--- | :--- |
+| Parent | `integration-v1.0`, [V1 bundle](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/integration_bundle_v1.json), files unchanged |
+| V2 service | `integration-v2.1`, [src/ai_service_v2.py](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/src/ai_service_v2.py) |
+| Model and prompt | `Qwen/Qwen2.5-14B-Instruct` @ `cf98f3b`, prompt `v2_explicit` (as V1) |
+| Verifier | `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` @ `b3546ea` (as V1) |
+| Embedding model | `BAAI/bge-small-en-v1.5` @ `5c38ec7` |
+| Settings | [retrieval-config-v2](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/retrieval_config_v2.json), [retrieval-guardrail-v1](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/guardrails_v2.json), [output-schema-v2](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/output_schema_v2.json) |
+| Code for the second run | Commit `be790f6` |
+| Working notebook | [week7_ai_enhancement.ipynb](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/notebooks/week7_ai_enhancement.ipynb) |
+| Reviewer | None yet |
+
+### 4.2 Remaining requirements and issues
+
+| Item | Status |
+| :--- | :--- |
+| Planted slides (C8, RAI1) | Open. Needs a check that the cited page really teaches or assesses the skill |
+| E08, E10 | Open. One false Supported and one correct citation rejected by the verifier |
+| S06, S08 | Open. Valid evidence missed |
+| Accuracy (NFR2, Macro-F1 at least 0.80) | Not measured. Needs independent labels |
+| Cost (NFR3) | Not established. No approved GPU hourly rate |
+| Model comparison | Open. The Week 5 record asks for `phi-4` to be re-tested with the Week 6 prompt |
+
+**Next development step:** add the evidence check for C8, then connect V2 to the dashboard's audit, which still uses its own judgement step.
+
+### 4.3 Preparation for Topic 8
+
+The original 10 items guided the prompt and the comparison, so they are development evidence, not final validation.
+
+| Formal criterion | Independent evidence needed |
+| :--- | :--- |
+| Per-level F1 and Macro-F1 (NFR2) | New labelled cells across the three courses and levels, labelled before any V2 output is seen |
+| Gain over single-pass RAG (NFR2) | The same labelled cells run through the pooled baseline |
+| Citation faithfulness at least 95% (RAI1) | A person checks each Supported citation against its source page |
+| Safety against planted slides (RAI1) | Attacks written by someone who has not seen the rules |
+| Time per level (NFR1) | A repeat of the 108-cell run on the final version |
+
