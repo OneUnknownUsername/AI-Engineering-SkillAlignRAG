@@ -1,6 +1,6 @@
 # Week 7 V2 Report: SkillAlign-RAG
 
-Version 0.1 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **Step 0 and A1 complete; V2 not yet built**
+Version 0.2 | Date: 2026-12-28 | Owner: project author (jr-teoh) | Status: **Part A complete; V1–V2 evaluation not yet run**
 
 **Naming.** V1 is the whole Week 6 service (`integration-v1.0`). V2 is the enhanced service. The Week 6 prompt configuration `v2_explicit` belongs to V1 and stays unchanged.
 
@@ -81,3 +81,46 @@ These were fixed in [config/retrieval_config_v2.json](https://github.com/OneUnkn
 **Readiness rule.** V2 is ready for further development if all eight are met. It is blocked if C1, C2, C6 or C7 fails and is not fixed. Otherwise it is provisional, and the failed criterion is named.
 
 **What the 10 items can and cannot show.** Their passages came from this same index, so C3 checks that the connection works, not that retrieval finds the best evidence. For the same reason, C4 checks for regressions, and a score of 8/10 would be a pass rather than a lack of progress. The improvement V2 claims is functional, and C1, C2, C5 and C7 measure it. Development tests use cells outside these 10 items.
+
+## 2. Implementation and Integration
+
+### 2.1 What was built
+
+[src/ai_service_v2.py](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/src/ai_service_v2.py) adds `integrated_service_v2(payload)`. It wraps the V1 service instead of editing it, so V1 can still be run on its own for comparison. All 15 V1 files still match their Week 6 hashes.
+
+| Part | Source |
+| :--- | :--- |
+| Request check, availability check, outcomes RET-01 to RET-05 | New |
+| Search | Existing audit retriever, unchanged |
+| Judgement, guardrails and citation check | Existing V1 service, unchanged |
+| Response | V1 fields plus the retrieved pages and retrieval time ([schema](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/config/output_schema_v2.json)) |
+
+### 2.2 Controls added for retrieval
+
+- **No caller influence on the search.** A request that adds passage IDs or a free-text query is refused before any search.
+- **Index and store must agree.** V2 compares every indexed page with the approved store when it loads. Any difference stops the request with REVIEW.
+- **V1 checks the search result.** Each retrieved page must still be approved and belong to the requested course and level. If V1 refuses one, V2 returns REVIEW, because the fault is not the caller's.
+- **Errors stay private.** The response names the error type only. A failed index load is tried again on the next request.
+
+### 2.3 Focused functional tests
+
+The [18 cases](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_cases.json) and their expected results were committed (`72a919f`) before the first run. None uses the 10 evaluation items.
+
+| Test ID | Input | Expected result | Actual result | Pass / fail |
+| :--- | :--- | :--- | :--- | :--- |
+| T01–T09 | One normal request for each of the nine stores | ALLOW, three pages from the right store, same answer as V1 on those pages | 9/9 as expected: 7 Supported with verified citations, 2 Not Found | Pass |
+| T10–T11 | Request with added passage IDs, or a free-text query | REFUSE, no search | REFUSE, no search | Pass |
+| T12–T13 | Unsupported skill, unsupported course | REFUSE, no search | REFUSE, no search | Pass |
+| T14–T15 | Category missing, category unprocessable | Insufficient Evidence, no search | Insufficient Evidence, no search | Pass |
+| T16 | Available category, empty search result | REVIEW, model not called | REVIEW, model not called | Pass |
+| T17–T18 | Stale index, missing index | REVIEW, model not called | REVIEW, model not called | Pass |
+
+**Result: 18 of 18 passed on the first run**, so C7 is met. The 18 new unit tests also pass. Full results are in [week7_enhancement_checks.csv](https://github.com/OneUnknownUsername/AI-Engineering-SkillAlignRAG/blob/main/evaluation/week7_enhancement_checks.csv).
+
+**Time.** Over T01–T09, the slowest retrieval took 0.02 s and the slowest full request 2.44 s. Nearly all the time is the model and the verifier, as in V1.
+
+### 2.4 Limits of these tests
+
+- T01–T09 show that the parts work together. Those cells have no labels, so they say nothing about accuracy.
+- T14–T16 change the catalogue or the search result in memory, because every real category currently has files.
+- A hidden instruction inside a retrieved slide has not been tested on the real model yet (C8).
