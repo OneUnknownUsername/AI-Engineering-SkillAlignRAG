@@ -53,6 +53,6 @@ Repository: [AI-Engineering-SkillAlignRAG](https://github.com/OneUnknownUsername
 
 - 18 new cases are too few to establish the Macro-F1 target, which is defined on all 108 cells and against a single-pass baseline.
 - Labels cover the three retrieved passages. A qualifying page that the search missed is not detected.
-- One person labelled the cases, and no lecturer has checked them.
+- The author labelled the cases, and an AI assistant cross-checked them before the run. The author accepted corrections to six cases (three labels and three lists of supporting passages). No lecturer has checked them.
 - None of the new cases retrieved a Malay page. Only one original item (E08) includes one.
 - V2 answered all 108 cells in Topic 7, so the new cases are new to scoring but not to the system. No setting was tuned on their answers.

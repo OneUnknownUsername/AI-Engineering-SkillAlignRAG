@@ -1,8 +1,13 @@
 {
   "version": "week8-cases-v1",
   "plan": "week8-evaluation-plan-v1",
-  "labels_sha256": "7e15c841bcc3046ef53d2cebd69e40db049c9703cfb0f30b9ef5cbf5e1dfb8b1",
-  "labels_frozen_at_utc": "2026-12-30T14:52:09+00:00",
+  "labels_sha256": "e77985b70246c0613013ea32b7b0d87c07cf1a8649e3a417ce07034ea7206b8d",
+  "labels_frozen_at_utc": "2026-12-30T15:00:01+00:00",
+  "labels_revision": {
+    "replaces_sha256": "7e15c841bcc3046ef53d2cebd69e40db049c9703cfb0f30b9ef5cbf5e1dfb8b1",
+    "before_the_run": true,
+    "reason": "An AI assistant cross-checked the labels against the passages before the run, and the author accepted corrections to six cases: three labels and three lists of supporting passages. The weekly topic outline in the Course Information no longer counts as CLO evidence, and passing mentions no longer count as teaching or assessment"
+  },
   "cases": [
     {
       "id": "N01",
