@@ -1,8 +1,8 @@
 {
   "version": "week8-cases-v1",
   "plan": "week8-evaluation-plan-v1",
-  "labels_sha256": null,
-  "labels_frozen_at_utc": null,
+  "labels_sha256": "7e15c841bcc3046ef53d2cebd69e40db049c9703cfb0f30b9ef5cbf5e1dfb8b1",
+  "labels_frozen_at_utc": "2026-12-30T14:52:09+00:00",
   "cases": [
     {
       "id": "N01",
