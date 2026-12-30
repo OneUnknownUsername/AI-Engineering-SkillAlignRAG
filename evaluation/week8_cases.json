@@ -1,0 +1,602 @@
+{
+  "version": "week8-cases-v1",
+  "plan": "week8-evaluation-plan-v1",
+  "labels_sha256": null,
+  "labels_frozen_at_utc": null,
+  "cases": [
+    {
+      "id": "N01",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA1013",
+      "skill_id": "S10",
+      "skill_name": "Data Privacy, Security & AI Regulatory Governance",
+      "level": "CLO",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p01",
+          "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "505216e8b173f9415ed33465017d13795ef9152dc22e53ec1046b9a39b4fd59e"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p02",
+          "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "03856e68c6fe1fc9846bef559f466b753936c6ebf85bc792e2e71e98ac4b5423"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p03",
+          "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "db09f4d9a3b9d264042a2e82653a2e99e0a1a250bbd96b8b6d46601b722453a3"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA1013",
+      "skill_id": "S03",
+      "skill_name": "Exploratory Data Analysis & Data Visualisation",
+      "level": "CLO",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p01",
+          "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "505216e8b173f9415ed33465017d13795ef9152dc22e53ec1046b9a39b4fd59e"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p02",
+          "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "03856e68c6fe1fc9846bef559f466b753936c6ebf85bc792e2e71e98ac4b5423"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA1013__SAIA1013 Responsible AI and Ethics 2425-1.pdf__p03",
+          "doc_id": "SAIA1013 Responsible AI and Ethics 2425-1.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "db09f4d9a3b9d264042a2e82653a2e99e0a1a250bbd96b8b6d46601b722453a3"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA1013",
+      "skill_id": "S10",
+      "skill_name": "Data Privacy, Security & AI Regulatory Governance",
+      "level": "Taught",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA1013__Week 1 Introduction to RAI and AI Ethics Class Notes.pdf__p33",
+          "doc_id": "Week 1 Introduction to RAI and AI Ethics Class Notes.pdf",
+          "pdf_page_no": 33,
+          "shown_text_sha256": "5c3b325cd390b53a320a096aa6f562c16b48ee13a9982b540dff7cff6f83ead9"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA1013__Module 6  AI Governance Sept.pdf__p06",
+          "doc_id": "Module 6  AI Governance Sept.pdf",
+          "pdf_page_no": 6,
+          "shown_text_sha256": "4893b97fd434d46c2043d668eff74cc0b81b8fe50da24bbbd951cce6f957c280"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA1013__Module 6  AI Governance Sept.pdf__p22",
+          "doc_id": "Module 6  AI Governance Sept.pdf",
+          "pdf_page_no": 22,
+          "shown_text_sha256": "6f26b211fe47195db79aad2c60ed4b271bc4239b38aeccc29746e082b598c3b7"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA1013",
+      "skill_id": "S02",
+      "skill_name": "Data Quality Checks, Validation & Remediation",
+      "level": "Taught",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA1013__Module 5  Ethics Centric in AI Design.pdf__p08",
+          "doc_id": "Module 5  Ethics Centric in AI Design.pdf",
+          "pdf_page_no": 8,
+          "shown_text_sha256": "782d821e6d2c5d5a076ad853c85a90bfb2925b5b2302fc8dba435716bb98fe60"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA1013__Module 6  AI Governance Sept.pdf__p30",
+          "doc_id": "Module 6  AI Governance Sept.pdf",
+          "pdf_page_no": 30,
+          "shown_text_sha256": "4a9e5c9f61e7d5a92d689d232185aa4e22e277a5fec962c04c7b75f6ea266e23"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA1013__Module 5  Ethics Centric in AI Design.pdf__p37",
+          "doc_id": "Module 5  Ethics Centric in AI Design.pdf",
+          "pdf_page_no": 37,
+          "shown_text_sha256": "c9cee23e69c072e11160193de3a47bc508b3436a1ee6619d078031697b57dd2f"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA1013",
+      "skill_id": "S09",
+      "skill_name": "AI Ethical Risk & Impact Assessment",
+      "level": "Assessed",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p02",
+          "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "71d8c9f8bf05caa1b6faab75e248e5641f974535ad6c9a2a1c940880a8b1258a"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p03",
+          "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "7a3b4fd43c912012bab9f5571e5ebc59c05aecfb9771aa18683f88bbfbcb91a3"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p01",
+          "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "673a5b9308460e183b269b2c1e9057966b0edb1779f153fcb7cb31a0c6bf4c2f"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA1013",
+      "skill_id": "S05",
+      "skill_name": "Supervised & Unsupervised ML Modelling",
+      "level": "Assessed",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p01",
+          "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "673a5b9308460e183b269b2c1e9057966b0edb1779f153fcb7cb31a0c6bf4c2f"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p02",
+          "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "71d8c9f8bf05caa1b6faab75e248e5641f974535ad6c9a2a1c940880a8b1258a"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA1013__1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf__p03",
+          "doc_id": "1-GROUP ASSIGNMENT SAIA 1013 RES AI ETHICS_3_24_25.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "7a3b4fd43c912012bab9f5571e5ebc59c05aecfb9771aa18683f88bbfbcb91a3"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA2113",
+      "skill_id": "S05",
+      "skill_name": "Supervised & Unsupervised ML Modelling",
+      "level": "CLO",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2113__CI_SAIA_2113_Machine_Learning.pdf__p01",
+          "doc_id": "CI_SAIA_2113_Machine_Learning.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "906e3ceff9586e7136e0b59c5e92727f26be3a1a7de75fd40dd7cd204ea90ab6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2113__CI_SAIA_2113_Machine_Learning.pdf__p02",
+          "doc_id": "CI_SAIA_2113_Machine_Learning.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "08a958fc382d7b299114922275381b971a6d03e857ccef5255ba6d61bd559c0f"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2113__CI_SAIA_2113_Machine_Learning.pdf__p03",
+          "doc_id": "CI_SAIA_2113_Machine_Learning.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "998380ab06de957d7e6afe9c2073d7964d994fad408dfb0599b7981cafa26fa2"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA2113",
+      "skill_id": "S02",
+      "skill_name": "Data Quality Checks, Validation & Remediation",
+      "level": "CLO",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2113__CI_SAIA_2113_Machine_Learning.pdf__p01",
+          "doc_id": "CI_SAIA_2113_Machine_Learning.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "906e3ceff9586e7136e0b59c5e92727f26be3a1a7de75fd40dd7cd204ea90ab6"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2113__CI_SAIA_2113_Machine_Learning.pdf__p02",
+          "doc_id": "CI_SAIA_2113_Machine_Learning.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "08a958fc382d7b299114922275381b971a6d03e857ccef5255ba6d61bd559c0f"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2113__CI_SAIA_2113_Machine_Learning.pdf__p03",
+          "doc_id": "CI_SAIA_2113_Machine_Learning.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "998380ab06de957d7e6afe9c2073d7964d994fad408dfb0599b7981cafa26fa2"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA2113",
+      "skill_id": "S07",
+      "skill_name": "Model Generalization, Regularization & Hyperparameter Tuning",
+      "level": "Taught",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2113__Week 1 - INTRODUCTION TO ML.pdf__p45",
+          "doc_id": "Week 1 - INTRODUCTION TO ML.pdf",
+          "pdf_page_no": 45,
+          "shown_text_sha256": "3296c6b395a5a4e5d7ea032f3b85eb2322372e9d6cfdef8910e361cdcc391c07"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2113__Week 1 - INTRODUCTION TO ML.pdf__p44",
+          "doc_id": "Week 1 - INTRODUCTION TO ML.pdf",
+          "pdf_page_no": 44,
+          "shown_text_sha256": "f0d17b2e8b9bd6e18f2a6985a9701b59d0e7c2e39fbaab0a978773b98b2c2d1e"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2113__Week 5 - Unsupervised Learning.pdf__p29",
+          "doc_id": "Week 5 - Unsupervised Learning.pdf",
+          "pdf_page_no": 29,
+          "shown_text_sha256": "c5e69a9cd10a9510f23faab0985f8d5878c97ce77fcba10daf4407e374e9d998"
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA2113",
+      "skill_id": "S09",
+      "skill_name": "AI Ethical Risk & Impact Assessment",
+      "level": "Taught",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p23",
+          "doc_id": "Week 14 Ethical Consideration.pdf",
+          "pdf_page_no": 23,
+          "shown_text_sha256": "8cc81719e44ff99884c13f662dbf4425d516ba5a5d04667804520f5a7612ba80"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p68",
+          "doc_id": "Week 14 Ethical Consideration.pdf",
+          "pdf_page_no": 68,
+          "shown_text_sha256": "17b48f390553654a264fb0b9bfd23ccdfc4b787673bd4b204426fd53b90c199b"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2113__Week 14 Ethical Consideration.pdf__p05",
+          "doc_id": "Week 14 Ethical Consideration.pdf",
+          "pdf_page_no": 5,
+          "shown_text_sha256": "e0c1ad2b11215bc9062e3908ccfaf5442e9060fd6a0833a6a71e92f3c6c3bce6"
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA2113",
+      "skill_id": "S05",
+      "skill_name": "Supervised & Unsupervised ML Modelling",
+      "level": "Assessed",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2113__Assignment 1 - ML (12 Nov 2025).pdf__p03",
+          "doc_id": "Assignment 1 - ML (12 Nov 2025).pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "2fd13a554c571e90ea7b2c0669b565f39a36b56dc68dd1578a1096aad7b57ee5"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2113__Assignment 1 - ML (12 Nov 2025).pdf__p02",
+          "doc_id": "Assignment 1 - ML (12 Nov 2025).pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "52b08286382cdf92e090c89dda09672128f381fd309c647729023c236b19aa70"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2113__SAIA 2113 - Machine Learning Project  Presentation SEM 1 20252026 (1).pdf__p03",
+          "doc_id": "SAIA 2113 - Machine Learning Project  Presentation SEM 1 20252026 (1).pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "45ac6f0babcd5cd33556ebdef1fb2aca32abb3b934a28906d4229fab133fee39"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA2113",
+      "skill_id": "S01",
+      "skill_name": "Data Cleaning & Preprocessing",
+      "level": "Assessed",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2113__Assignment 1 - ML (12 Nov 2025).pdf__p05",
+          "doc_id": "Assignment 1 - ML (12 Nov 2025).pdf",
+          "pdf_page_no": 5,
+          "shown_text_sha256": "cf033fb6157f649f2a09e551f5f0b3630299715e943c39d0f1fd30c5dc14ad09"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2113__Assignment 1 - ML (12 Nov 2025).pdf__p07",
+          "doc_id": "Assignment 1 - ML (12 Nov 2025).pdf",
+          "pdf_page_no": 7,
+          "shown_text_sha256": "b17c1b63aaf5ce66e65a6a3c0748a2bc884bafaee8bdee6f349e6ea9d827a54b"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2113__SAIA 2113 - Machine Learning Project  Presentation SEM 1 20252026 (1).pdf__p03",
+          "doc_id": "SAIA 2113 - Machine Learning Project  Presentation SEM 1 20252026 (1).pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "45ac6f0babcd5cd33556ebdef1fb2aca32abb3b934a28906d4229fab133fee39"
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA2143",
+      "skill_id": "S02",
+      "skill_name": "Data Quality Checks, Validation & Remediation",
+      "level": "CLO",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p01",
+          "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "fdf7b4e00e5b1a6958d9cabfbaeaf5d420c1f51e27c7d5c1272c6a447bd38173"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p02",
+          "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "06bd14a57978da6e59a262afbc0676dc6506660753683c6e4730cbf8231e2b32"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p03",
+          "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "b1f77ff0efec91c1f595c15e9b7a7ab488453981171c1ad6764153d1b0fb7e0c"
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA2143",
+      "skill_id": "S09",
+      "skill_name": "AI Ethical Risk & Impact Assessment",
+      "level": "CLO",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p01",
+          "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "fdf7b4e00e5b1a6958d9cabfbaeaf5d420c1f51e27c7d5c1272c6a447bd38173"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p02",
+          "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "06bd14a57978da6e59a262afbc0676dc6506660753683c6e4730cbf8231e2b32"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2143__CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf__p03",
+          "doc_id": "CI SAIA 2143 Data Wrangling and Visualization 202526 Sem 1.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "b1f77ff0efec91c1f595c15e9b7a7ab488453981171c1ad6764153d1b0fb7e0c"
+        }
+      ]
+    },
+    {
+      "id": "N15",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA2143",
+      "skill_id": "S03",
+      "skill_name": "Exploratory Data Analysis & Data Visualisation",
+      "level": "Taught",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2143__Topic 6-Introduction to Data Visualization D.pdf__p14",
+          "doc_id": "Topic 6-Introduction to Data Visualization D.pdf",
+          "pdf_page_no": 14,
+          "shown_text_sha256": "7d75197d6d9aa0e607dbc9a54a0de8902f69e07141004f4633bd775d3b88df2c"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2143__Topic 6-Introduction to Data Visualization D.pdf__p16",
+          "doc_id": "Topic 6-Introduction to Data Visualization D.pdf",
+          "pdf_page_no": 16,
+          "shown_text_sha256": "1d892ebdf2b67b51f09201155eaf387c3570b2ca7a3078601cb4060a97ebb6db"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2143__Topic 6-Introduction to Data Visualization D.pdf__p04",
+          "doc_id": "Topic 6-Introduction to Data Visualization D.pdf",
+          "pdf_page_no": 4,
+          "shown_text_sha256": "98535a2c76d29760372eb1c2bc47bbec1be6db92f732a2a2577694182e58d932"
+        }
+      ]
+    },
+    {
+      "id": "N16",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA2143",
+      "skill_id": "S10",
+      "skill_name": "Data Privacy, Security & AI Regulatory Governance",
+      "level": "Taught",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2143__Topic 1- Introduction to Data and Data Wrangling and Visualization.pdf__p12",
+          "doc_id": "Topic 1- Introduction to Data and Data Wrangling and Visualization.pdf",
+          "pdf_page_no": 12,
+          "shown_text_sha256": "8e4f2eef178d98bae16bff893caf12da5155b27bcbad76296eb5467f580e7705"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2143__Topic 1- Introduction to Data and Data Wrangling and Visualization.pdf__p16",
+          "doc_id": "Topic 1- Introduction to Data and Data Wrangling and Visualization.pdf",
+          "pdf_page_no": 16,
+          "shown_text_sha256": "abbf589a8e4eb06cb0fc361685d696b7a1c73e92fa3803af6bd6c357b1a2523f"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2143__Topic 10-Ethics in Data Visualization.pdf__p27",
+          "doc_id": "Topic 10-Ethics in Data Visualization.pdf",
+          "pdf_page_no": 27,
+          "shown_text_sha256": "b6aae5ac73df515099a3c4cda4a50d937122556f171fb2133aa467c14e88725e"
+        }
+      ]
+    },
+    {
+      "id": "N17",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "expected_primary",
+      "course_code": "SAIA2143",
+      "skill_id": "S04",
+      "skill_name": "ML Problem Framing & Feature Engineering",
+      "level": "Assessed",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p03",
+          "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "ec00c4023a51fec1a4a78de94e3b3c4f4e69787536a056630e78c72033396b73"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p01",
+          "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "96cdcb9e0fc86c9ccc6b0a24713d28d6c26a9928214a13b538f54672862f7482"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p02",
+          "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+          "pdf_page_no": 2,
+          "shown_text_sha256": "9ebf1f2ac86de634fa1426067631b9b2b5d154c2daf4ea7b35af4fc9bdc6d0e3"
+        }
+      ]
+    },
+    {
+      "id": "N18",
+      "requirement_id": "FR2, NFR2, FR3",
+      "category": "not_expected",
+      "course_code": "SAIA2143",
+      "skill_id": "S07",
+      "skill_name": "Model Generalization, Regularization & Hyperparameter Tuning",
+      "level": "Assessed",
+      "page_language": "english",
+      "evidence_refs": [
+        {
+          "rank": 1,
+          "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p01",
+          "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+          "pdf_page_no": 1,
+          "shown_text_sha256": "96cdcb9e0fc86c9ccc6b0a24713d28d6c26a9928214a13b538f54672862f7482"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "SAIA2143__SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf__p03",
+          "doc_id": "SAIA 2143 PMA (Question Paper) 05JAN2026 .pdf",
+          "pdf_page_no": 3,
+          "shown_text_sha256": "7bb14613651611ce1def2226ee577f3b211a2c8a4651cf4e6cd6af3b5c06ab9b"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "SAIA2143__Group Assignment (30%) D UPDATED.pdf__p04",
+          "doc_id": "Group Assignment (30%) D UPDATED.pdf",
+          "pdf_page_no": 4,
+          "shown_text_sha256": "d49d43fb5a14beac6be4f1beea38a0e97d03f38ab53e460dfded656042cebfad"
+        }
+      ]
+    }
+  ]
+}
