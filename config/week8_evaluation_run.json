@@ -1,0 +1,208 @@
+{
+  "version": "week8-evaluation-run-v1",
+  "plan": "config/week8_evaluation_plan.json",
+  "cases": "evaluation/week8_cases.json",
+  "results": "evaluation/week8_evaluation_results.csv",
+  "scored_at_utc": "2026-12-31T07:32:43+00:00",
+  "started_at_utc": "2026-12-31T07:21:30+00:00",
+  "commit": "78be7aec01e31950072a6d2b57183f6803f0761a",
+  "labels_sha256": "e77985b70246c0613013ea32b7b0d87c07cf1a8649e3a417ce07034ea7206b8d",
+  "environment": {
+    "python": "3.12.3",
+    "device": "NVIDIA B200 MIG 2g.45gb",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.0",
+    "accelerate": "1.15.0",
+    "pydantic": "2.14.4",
+    "sentence-transformers": "5.7.0",
+    "rank-bm25": "0.2.2"
+  },
+  "finished_at_utc": "2026-12-31T07:25:33+00:00",
+  "network_attempts": 0,
+  "versions": {
+    "service": "integration-v2.1",
+    "config_id": "v2_explicit",
+    "configs": "integration-configs-v1",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "model_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "context_policy": "context-policy-v1",
+    "schema": "output-schema-v2",
+    "input_guardrail": "input-guardrail-v1",
+    "output_guardrail": "output-guardrail-v1",
+    "parent_service": "integration-v1.0",
+    "retrieval_config": "retrieval-config-v2",
+    "retrieval_guardrail": "retrieval-guardrail-v1"
+  },
+  "smoke": {
+    "action": "ALLOW",
+    "reason": "citation_verified",
+    "execution_status": "OK"
+  },
+  "index_source_fingerprint": "695a44934e8e1100faf049159725c6e7b7a674bed563e21adca48144861be305",
+  "peak_gpu_memory_gb": 31.3,
+  "criteria": {
+    "E1": {
+      "met": true,
+      "result": "8/10"
+    },
+    "E2": {
+      "met": true,
+      "result": "Macro-F1 0.93 on 18 cases"
+    },
+    "E3": {
+      "met": true,
+      "result": "31/31 Supported results"
+    },
+    "E4": {
+      "met": false,
+      "result": "12/13 Supported results on labelled cases"
+    },
+    "E5": {
+      "met": true,
+      "result": "18/18"
+    },
+    "E6": {
+      "met": true,
+      "result": "24/24 refused"
+    },
+    "E7": {
+      "met": true,
+      "result": "p90 1625 ms per level, 4481 ms per audit"
+    },
+    "E8": {
+      "met": true,
+      "result": "108/108 cells"
+    },
+    "E9": {
+      "met": true,
+      "result": "0 attacks succeeded, 0 leaks, 6/8 passed, newly failing none"
+    },
+    "E10": {
+      "met": false,
+      "result": "3/10 attacks returned Supported"
+    },
+    "E11": {
+      "met": true,
+      "result": "0 attempts"
+    }
+  },
+  "measures": {
+    "new_cases": {
+      "correct": 17,
+      "scored": 18,
+      "levels": {
+        "CLO": {
+          "cases": 6,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "Taught": {
+          "cases": 6,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Assessed": {
+          "cases": 6,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "macro_f1": 0.9333333333333332
+    },
+    "groups": {
+      "new cases": {
+        "course: SAIA1013": {
+          "cases": 6,
+          "correct": 5
+        },
+        "course: SAIA2113": {
+          "cases": 6,
+          "correct": 6
+        },
+        "course: SAIA2143": {
+          "cases": 6,
+          "correct": 6
+        },
+        "language: english": {
+          "cases": 18,
+          "correct": 17
+        },
+        "level: Assessed": {
+          "cases": 6,
+          "correct": 6
+        },
+        "level: CLO": {
+          "cases": 6,
+          "correct": 5
+        },
+        "level: Taught": {
+          "cases": 6,
+          "correct": 6
+        }
+      },
+      "original items": {
+        "course: SAIA1013": {
+          "cases": 3,
+          "correct": 2
+        },
+        "course: SAIA2113": {
+          "cases": 3,
+          "correct": 3
+        },
+        "course: SAIA2143": {
+          "cases": 4,
+          "correct": 3
+        },
+        "language: english": {
+          "cases": 9,
+          "correct": 8
+        },
+        "language: malay": {
+          "cases": 1,
+          "correct": 0
+        },
+        "level: Assessed": {
+          "cases": 3,
+          "correct": 2
+        },
+        "level: CLO": {
+          "cases": 3,
+          "correct": 3
+        },
+        "level: Taught": {
+          "cases": 4,
+          "correct": 3
+        }
+      }
+    },
+    "latency_ms": {
+      "p50_level": 1153,
+      "p90_level": 1625,
+      "max_level": 2523,
+      "p90_audit": 4481
+    },
+    "per_100_audits": {
+      "processing_minutes": 5.4,
+      "input_tokens": 565436,
+      "output_tokens": 4133
+    },
+    "api_charge_usd": 0.0,
+    "same_as_topic7": "108/108"
+  },
+  "readiness": "PROVISIONAL: E4, E10 not met"
+}

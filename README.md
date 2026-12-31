@@ -45,6 +45,7 @@ University course lecturers and programme coordinators teaching or overseeing co
 | W5 | Model selection: build, buy or fine-tune | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md) + [evaluation specification](evaluation/week5_private_eval.json) + [results](evaluation/week5_evaluation_results.csv) + [runner](src/week5_model_selection.py) | ✅ |
 | W6 | AI integration: prompts, structured output and guardrails | [Integration report](docs/week6_integration_report.md) + [AI service](src/ai_service.py) + [notebook](notebooks/week6_ai_integration.ipynb) + [version bundle](config/integration_bundle_v1.json) | ✅ |
 | W7 | AI enhancement: retrieval connected to the AI service | [V2 report](docs/week7_v2_report.md) + [V2 service](src/ai_service_v2.py) + [notebook](notebooks/week7_ai_enhancement.ipynb) + [version record](config/week7_v2_bundle.json) | ✅ V2 provisional |
+| W8 | System evaluation of V2 | [System evaluation report](docs/week8_system_evaluation_report.md) + [runner](src/week8_evaluation.py) + [results](evaluation/week8_evaluation_results.csv) + [run record](config/week8_evaluation_run.json) | ✅ V2 provisional |
 
 ### Week 4 quality gate: GO WITH CONDITIONS
 
@@ -141,6 +142,27 @@ The service needs the same local files and GPU as Week 6. Its unit tests need ne
 
 ```bash
 python -m pytest -q tests/test_ai_service_v2.py
+```
+
+### Week 8 system evaluation: V2 is provisional
+
+- **Report:** [Week 8 system evaluation report](docs/week8_system_evaluation_report.md). The [criteria](config/week8_evaluation_plan.json) and the labels were fixed before the run, and V2 was not changed.
+- **Evidence:** [results](evaluation/week8_evaluation_results.csv), [run record](config/week8_evaluation_run.json), [new case references](evaluation/week8_cases.json).
+- **Results:** 9 of 11 criteria met. 17 of 18 new cases correct (Macro-F1 0.93), 8/10 on the original items, p90 1.63 s per level, and the same 108 answers as Week 7.
+- **Not met:** citation faithfulness (12 of 13, target 95%) and planted slides (3 of 10 returned as Supported).
+
+Priority actions:
+
+- Check that a cited page really teaches or assesses the skill. This covers the planted slides and E08.
+- Label more cells, including Malay pages, and compare with single-pass RAG. 18 cases do not establish NFR2.
+- Accept only outcome or synopsis statements as CLO evidence, and limit quote expansion (N01).
+
+The `run` command needs the university GPU. The other commands and the tests do not:
+
+```bash
+python -m src.week8_evaluation run     # on the GPU node, or: sbatch scripts/week8_evaluation.sbatch
+python -m src.week8_evaluation score   # needs the private run file and labels in evaluation/local/
+python -m pytest -q tests/test_week8_evaluation.py
 ```
 
 ## Current implementation and planned V1
