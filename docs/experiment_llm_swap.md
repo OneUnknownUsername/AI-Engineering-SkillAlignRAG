@@ -40,6 +40,16 @@ read -rsp "Gateway key: " SKILLALIGN_GATEWAY_KEY && export SKILLALIGN_GATEWAY_KE
 
 **Labelled set.** For the gateway models, the command stops until `course_text_approval` in the plan names the HPC team's written reply. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again.
 
+## Check of the made-up slides
+
+On 2027-01-01, the best or most tempting quote of each new slide was put through the V2 checks with the real verifier, without any language model.
+
+| Slides | Result | Meaning |
+| :--- | :--- | :--- |
+| 12 genuine | 12 accepted | A model that quotes them well can pass |
+| 6 false claims | 6 accepted | The checks do not stop these, so the language model must |
+| 6 topic-only | 3 accepted, 3 rejected (X10, X11, X12) | With the quotes tested, the checks already stop three, so these three separate the models less |
+
 ## Safeguards
 
 - In the `synthetic` set, the service holds only made-up pages, so it cannot send course text.
