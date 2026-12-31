@@ -1,0 +1,57 @@
+# Experiment: a Different Language Model for V2
+
+**Branch:** `experiment/uni-api-models`. **Status:** ready to run; no candidate model has been run yet. The evaluated V2 on `main` is unchanged.
+
+**Question.** Does replacing only the language model reduce the open Topic 8 failures without causing new ones? The prompt, retrieval, guardrails, verifier and thresholds stay the same.
+
+| Arm | Model | Where it runs |
+| :--- | :--- | :--- |
+| `baseline` | Qwen2.5-14B-Instruct (current) | Loaded in the GPU session |
+| `qwen4` | Qwen4-35B-A3B-FP8 | University model gateway |
+| `glm` | GLM-4.7-Flash | University model gateway |
+
+## Test sets
+
+| Set | Cases | Course text | What it can show |
+| :--- | :--- | :--- | :--- |
+| `synthetic` | 24 new made-up slides, 12 planted-slide cases, 8 security cases | None | Improvement and harm |
+| `labelled` | 10 original items, 18 Topic 8 cases | **Yes** | Harm only: the baseline already scores 17/18 on the Topic 8 cases |
+
+The 24 new slides are 6 false claims, 6 pages that only name topics and 12 genuine pages, so a model cannot do well by accepting or rejecting everything. The criteria (M1 to M7) and the decision rule are in the [plan](../config/experiment_llm_plan.json), fixed before any candidate was run.
+
+## How to run
+
+Use an Open OnDemand GPU session on `ai-gpu-01`, in the repository folder.
+
+```bash
+git fetch && git switch experiment/uni-api-models
+read -rsp "Gateway key: " SKILLALIGN_GATEWAY_KEY && export SKILLALIGN_GATEWAY_KEY
+
+.venv/bin/python -m src.experiment_llm probe                  # one made-up slide per model
+.venv/bin/python -m src.experiment_llm run --model baseline
+.venv/bin/python -m src.experiment_llm run --model qwen4
+.venv/bin/python -m src.experiment_llm run --model glm
+.venv/bin/python -m src.experiment_llm compare
+```
+
+`read -s` keeps the key out of the shell history. Never put it in a file in this repository, which is public.
+
+**If the probe fails with "plan options"** but works with fewer, change `request_options` in the plan before the first run, and note the change.
+
+**Labelled set.** For the gateway models, the command stops until `course_text_approval` in the plan names the HPC team's written reply. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again.
+
+## Safeguards
+
+- In the `synthetic` set, the service holds only made-up pages, so it cannot send course text.
+- The client contacts only the university gateway. It ignores proxy settings and refuses redirects, and every other outside connection is blocked and counted.
+- Results for made-up cases are public. For labelled cases, only totals and the IDs of failed cases are written outside `evaluation/local/`.
+
+## Limits
+
+- 36 scored made-up cases are a small sample, and they were written with an AI assistant that knew the prompt and the guardrails.
+- A good result makes a model a candidate for V3. It still needs new labels, and attacks written by someone else.
+- The gateway gives a model name but no pinned revision, so results may change if the model behind it is updated.
+
+## Known issue found while preparing the cases
+
+The V1 check for assessed tasks knows only English task words. A genuine Malay task (for example, one titled "Tugasan 1") is rejected unless its quote or title also has an English word such as "Marks". No language model can fix this. It is left unchanged here, so that only the model differs.
