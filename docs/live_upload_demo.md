@@ -44,10 +44,20 @@ notebook_dashboard.open_dashboard(HF_HOME, reset=True)
 
 | Part | Depends on file length? | Notes |
 | :--- | :--- | :--- |
-| Loading the models | No | Once, when the dashboard opens. Before this change, every upload loaded them again, and a 4-slide upload took 82 s on the B200 |
+| Loading the models | No | Once, when the dashboard opens. They then stay loaded for every upload |
 | Reading the file | **Yes** | Quick for normal text; slow for scanned pages and large pictures, which need text recognition |
 | Updating the search index | Slightly | Only new or changed pages are processed |
 | Judging the 12 skills | No | About 6 s on the B200. The language model reads only the 3 best-matching pages for each skill |
+
+Full uploads of the 4-slide demo file on the B200 (2027-01-01, one run each):
+
+| Upload | Time |
+| :--- | ---: |
+| Loading everything each time (before the change) | 82 s |
+| Models kept loaded, first upload after opening | 32 s |
+| Models kept loaded, second upload of the same file | 12 s |
+
+The first upload is slower because it waits for any model still loading, and because the search model loads when it is first used. The second upload also reused the search data of the unchanged pages, so a new file can take slightly longer.
 
 Measured on a laptop on 2027-01-01, for reading and indexing only:
 
@@ -62,8 +72,9 @@ Both ways gave the same page text and search vectors. Scanned slides took about 
 ## Before a presentation
 
 - Start the session early, because the GPU queue and the first model load take time.
-- Upload one file as a rehearsal, so that you know the models are loaded and how long it takes.
-- Reset the dashboard (above), then note the results that should change.
+- Rehearse with the file you will present, and note which results change.
+- Reset the dashboard (above), so that those results can change again. This also loads the models again, so the next upload is a slow first one.
+- After the reset, do one warm-up upload, so that the live one is fast. Use a file that a different course already has, in the same category, so that the results you will present are not affected.
 - Use the exact file you rehearsed with. A new file changes a result only if it is among the 3 best matches for a skill and its quote passes the checks. [`demo/Demo_Model_Deployment_Slides.pdf`](demo/Demo_Model_Deployment_Slides.pdf) is a made-up deck for SAIA2113, Lecture slides (Taught), written for skills S11 and S12.
 - Do not run other cells while using the dashboard. It waits until they finish.
 - Keep a screen recording of a successful upload as a backup.
