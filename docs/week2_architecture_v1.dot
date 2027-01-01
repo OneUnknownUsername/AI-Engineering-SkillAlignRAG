@@ -3,13 +3,18 @@ digraph V1 {
   node  [shape=box, style="rounded,filled", fontname="Liberation Serif", fontsize=13, penwidth=1.2, margin="0.1,0.05"];
   edge  [fontname="Liberation Serif", fontsize=12, color="#333333", arrowsize=0.7];
 
-  user [label=<<b>Academic staff / reviewer</b> (laptop browser)>, fillcolor="#EDEDED", color="#7F7F7F"];
+  user [label=<<b>Academic staff / reviewer</b> (on-screen demonstration)>, fillcolor="#EDEDED", color="#7F7F7F"];
+
+  subgraph cluster_laptop {
+    label=<<b>Developer's laptop</b>>;
+    labeljust="l"; labelloc="b"; style="dashed,rounded"; color="#555555"; fontsize=13;
+    dash [label=<<b>Interactive Skill-Coverage Dashboard</b><br/>sign-in, 36 × 3 matrix, filters, evidence drawer<br/>read-only view of saved results; uploads need a GPU<br/>FR1, FR2, FR5–FR7>, fillcolor="#EDEDED", color="#7F7F7F"];
+  }
 
   subgraph cluster_node {
-    label=<<b>University B200 GPU node</b> (course data stay on campus)>;
+    label=<<b>University B200 GPU node</b> (Slurm jobs through Open OnDemand)>;
     labeljust="l"; labelloc="b"; style="dashed,rounded"; color="#555555"; fontsize=13;
 
-    dash [label=<<b>Interactive Skill-Coverage<br/>Dashboard</b><br/>sign-in, uploads, 36 × 3 matrix,<br/>filters, evidence drawer<br/>FR1, FR2, FR5–FR7>, fillcolor="#EDEDED", color="#7F7F7F"];
     pb [label=<<b>Pipeline B</b><br/>HRD Corp IndSF<br/>→ S01–S12 · FR7>, fillcolor="#E2F0D9", color="#548235"];
 
     app  [label=<<b>Application Interface &amp;<br/>Source-Routing Logic</b><br/>role check, processing jobs,<br/>routing · FR1, FR2, FR6>, fillcolor="#EDEDED", color="#7F7F7F"];
@@ -29,16 +34,15 @@ digraph V1 {
     ver [label=<<b>Citation &amp; Span Verification</b><br/><b>+ CI Authority</b><br/>exact span → NLI entailment;<br/>CI vs slide · FR3, RAI1>, fillcolor="#FCE4CC", color="#C55A11", style="rounded,filled,dashed"];
     res [label=<<b>Saved audit results</b><br/>108 cells: verified<br/>citations or abstentions>, fillcolor="#E2F0D9", color="#548235"];
 
-    {rank=same; dash; pb;}
-    {rank=same; app; scope;}
+    {rank=same; pb; app; scope;}
     {rank=same; pa; kb;}
     {rank=same; llm; evalp;}
     {rank=same; ver; res;}
   }
 
-  user -> dash [label=" encrypted tunnel ", dir=both];
-  pb -> dash [label=" skills "];
-  dash -> app [label=" 1 upload / filter ", dir=both];
+  user -> dash [dir=both];
+  pb -> app [label=" skills "];
+  dash -> app [label=" 1 approved files; jobs started\n by hand in Open OnDemand "];
   app -> pa [label=" 2 approved\n files "];
   pa -> kb [label=" 3 records;\n store\n rebuilt "];
   app -> scope [label=" 4 check; missing →\n Insufficient Evidence\n (no model call) ", dir=both];
@@ -46,6 +50,6 @@ digraph V1 {
   kb -> llm [label=" 6 level evidence "];
   llm -> ver [label=" 7 judgement\n + quote "];
   ver -> res [label=" 8 verified "];
-  res -> app [label=" 9 saved\n results ", constraint=false, tailport=e, headport=e];
+  res -> dash [label=" 9 saved results\n copied to\n the laptop ", constraint=false, tailport=e, headport=e];
   llm -> evalp [style=dotted, label=" telemetry ", arrowhead=none];
 }

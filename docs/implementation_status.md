@@ -31,19 +31,19 @@ role on every request so that direct backend requests cannot bypass FR6, and a
 React front end. Phases A (viewing), B (uploads and automatic processing) and C
 (incremental updates, NFR4) are built.
 
-Known issue (2026-11-20): viewed through the VS Code tunnel, some dashboard requests
-still fail intermittently, although the server answers every request when called on
-the node itself (480 simultaneous requests, no failures). The front end retries a
+The dashboard runs on the developer's laptop in read-only mode and shows saved audit
+results. Model runs are done on the university GPU, in Slurm jobs started through Open
+OnDemand. Uploads need a GPU for re-auditing, so they are not available in read-only
+mode. Lecturers see the dashboard in on-screen demonstrations rather than through
+their own access.
+
+Earlier access method (updated 2027-01-01): during development in 2026, the dashboard
+ran on the GPU node and was viewed through a VS Code tunnel. The university's HPC rules
+do not allow tunnels, so this is no longer used. Some requests failed intermittently
+through the tunnel (recorded 2026-11-20), although the server answered every request on
+the node itself (480 simultaneous requests, no failures). The front end still retries a
 failed read twice within a 15-second limit and then shows the error with a Try again
-button, so a failure is never shown as a result. The backend and front end will run on the
-university GPU node next to model inference (B200 allocation, inside a Slurm job
-started through Open OnDemand), so the backend reaches the models over localhost,
-as the existing localhost-only model client requires. The dashboard is viewed in
-a laptop browser through VS Code tunnel port forwarding, which only the signed-in
-developer can open; the traffic is encrypted and relayed by Microsoft's tunnel
-service. Lecturers see the dashboard in on-screen demonstrations rather than
-through their own access. It is reachable only while the job runs, and the
-laptop does not need to run the models.
+button, so a failure is never shown as a result.
 
 Latency and cost must distinguish a single evidence-level evaluation from a full
 three-level course–skill audit and a full 108-cell refresh. The current comparison

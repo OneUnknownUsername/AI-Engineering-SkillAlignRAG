@@ -181,13 +181,11 @@ will process them and refresh affected audit results. Filters will change the
 displayed results without rerunning the models. There is no planned free-text
 query interface.
 
-For the demonstration, the dashboard backend and front end will run on the
-university GPU node next to model inference, inside a Slurm job on the B200
-allocation accessed through Open OnDemand. The dashboard is viewed in a laptop
-browser through VS Code tunnel port forwarding, which only the signed-in
-developer can open; the traffic is encrypted and relayed by Microsoft's tunnel
-service. The dashboard is reachable only while the job runs, and the laptop is
-not required to run the models. The evaluation table defines tests for a later stage.
+For the demonstration, the dashboard runs on the developer's laptop in read-only
+mode and shows saved audit results. Model runs are done on the university GPU,
+in Slurm jobs started through Open OnDemand. The laptop does not run the models.
+Uploads need a GPU for re-auditing, so they are not available in read-only mode.
+The evaluation table defines tests for a later stage.
 
 ### Dashboard (phases A and B)
 
@@ -223,15 +221,16 @@ uploads. The dashboard must run inside a GPU job for uploads to be re-audited.
 # Once: build the front end (Node.js 18+) and create an account.
 cd dashboard && npm ci && npm run build && cd ..
 .venv/bin/python -m src.dashboard.accounts add yourname --role approved_staff
-# Each session, on the GPU node:
-.venv/bin/python -m src.dashboard
+# Each session, on the laptop: show the saved results.
+.venv/bin/python -m src.dashboard --read-only
 ```
 
+On Windows, use `.venv/Scripts/python` instead of `.venv/bin/python`.
+
 Stop it with Ctrl+C, not Ctrl+Z: Ctrl+Z only pauses it, so it keeps the port and
-its pages never load. The server listens on 127.0.0.1 port 8050 only. In VS Code, forward port 8050 in
-the PORTS tab and open it in the browser. Ports 8000-8002 are often used by other
-people on the shared GPU node; if 8050 is busy too, the dashboard says so and
-`--port` picks another. `--results` shows another saved run. Accounts are
+its pages never load. The server listens on 127.0.0.1 port 8050 only, so open
+http://localhost:8050 on the same machine. If port 8050 is busy, the dashboard
+says so and `--port` picks another. `--results` shows another saved run. Accounts are
 kept in `outputs/dashboard/accounts.json`, which git ignores. The front end has
 empty extension points in `dashboard/src/extensions.js`, and `create_app` accepts
 backend extensions, so other projects can add features without editing the shared

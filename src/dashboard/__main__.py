@@ -1,4 +1,4 @@
-"""Start the dashboard on this machine only; open it through VS Code port forwarding.
+"""Start the dashboard on this machine only; open it in a browser on the same machine.
 
   python -m src.dashboard [--port 8050]                 uploads change the dashboard's workspace
   python -m src.dashboard --reset-workspace             start the workspace again from the reference run
@@ -111,7 +111,7 @@ def main() -> None:
         workspace.start()
     # A cookie per port: browsers share cookies across ports, so two dashboards would sign each other out.
     app = create_app(view, AccountStore(args.accounts), args.static, cookie_name=f"{COOKIE}_{args.port}", workspace=workspace)
-    # 127.0.0.1 only: other users of the node cannot reach it; VS Code forwards it to the laptop.
+    # 127.0.0.1 only: other machines cannot reach it.
     uvicorn.run(app, host="127.0.0.1", port=args.port)
 
 
