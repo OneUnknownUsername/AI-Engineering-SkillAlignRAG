@@ -179,12 +179,11 @@ def test_repeats_are_counted_for_every_case():
 # Approval and decision
 
 def test_gateway_models_need_recorded_approval_for_course_text():
-    plan = read_json(ex.PLAN)
-    assert plan["course_text_approval"] is None
+    plan = {**read_json(ex.PLAN), "course_text_approval": None}
     with pytest.raises(SystemExit, match="course text"):
         ex.check_approval(plan, "qwen4")
     ex.check_approval(plan, "baseline")
-    ex.check_approval({**plan, "course_text_approval": "HPC team, 2027-01-05"}, "qwen4")
+    ex.check_approval({**plan, "course_text_approval": "HPC team, 2027-01-01"}, "qwen4")
 
 
 def saved(llm):

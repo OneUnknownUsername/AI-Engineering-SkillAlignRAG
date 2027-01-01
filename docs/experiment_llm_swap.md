@@ -21,7 +21,7 @@ The 24 new slides are 6 false claims, 6 pages that only name topics and 12 genui
 
 ## How to run
 
-Use an Open OnDemand GPU session on `ai-gpu-01`, in the repository folder.
+Run these by hand in an Open OnDemand GPU session on `ai-gpu-01`, in the repository folder. The HPC rules do not allow AI agents or tunnels there.
 
 ```bash
 git fetch && git switch experiment/uni-api-models
@@ -38,7 +38,7 @@ read -rsp "Gateway key: " SKILLALIGN_GATEWAY_KEY && export SKILLALIGN_GATEWAY_KE
 
 **If the probe fails with "plan options"** but works with fewer, change `request_options` in the plan before the first run, and note the change.
 
-**Labelled set.** For the gateway models, the command stops until `course_text_approval` in the plan names the HPC team's written reply. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again.
+**Labelled set.** The HPC team allows course files on the gateway as long as they are not exposed to external services (reported 2027-01-01, recorded in `course_text_approval` in the plan). Run the synthetic set first. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again. The command refuses this set for gateway models if the approval is removed.
 
 ## Check of the made-up slides
 

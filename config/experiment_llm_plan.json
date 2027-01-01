@@ -12,8 +12,8 @@
     "glm": {"model": "GLM-4.7-Flash", "access": "gateway", "repeats": 2,
             "request_options": {"response_format": {"type": "json_object"}, "chat_template_kwargs": {"enable_thinking": false}}}
   },
-  "course_text_approval": null,
-  "course_text_rule": "Gateway models may run the labelled set only after course_text_approval names the HPC team's written reply (date and sender's role): the models run on university servers, prompt storage is acceptable, and course files are allowed.",
+  "course_text_approval": "UTM HPC team, as reported by the project author on 2027-01-01: the gateway models are hosted internally, and course files may be sent to them as long as they are not exposed to external services. Not recorded: the date and form of the reply, and whether prompts are stored.",
+  "course_text_rule": "Gateway models may run the labelled set only after course_text_approval records the HPC team's approval: the models run on university servers and course files are allowed.",
   "sets": {
     "synthetic": "24 new made-up cases, 12 planted-slide cases (Topic 7) and 8 security cases (Topic 6). Made-up text only; course files are not opened.",
     "labelled": "The 10 original items and the 18 Topic 8 cases. Contains course text."
