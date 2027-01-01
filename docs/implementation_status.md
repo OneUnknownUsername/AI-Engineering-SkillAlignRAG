@@ -37,6 +37,9 @@ OnDemand. Uploads need a GPU for re-auditing, so they are not available in read-
 mode. Lecturers see the dashboard in on-screen demonstrations rather than through
 their own access.
 
+Since 2027-01-01, uploads can also be run live on the GPU: the same dashboard opens inside
+JupyterLab without a port, proxy or tunnel ([guide](live_upload_demo.md)).
+
 Earlier access method (updated 2027-01-01): during development in 2026, the dashboard
 ran on the GPU node and was viewed through a VS Code tunnel. The university's HPC rules
 do not allow tunnels, so this is no longer used. Some requests failed intermittently

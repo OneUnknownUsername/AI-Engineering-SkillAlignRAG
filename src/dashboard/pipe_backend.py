@@ -22,7 +22,8 @@ import httpx
 from src.common import ROOT
 from src.dashboard.accounts import DEFAULT_ACCOUNTS, AccountStore
 from src.dashboard.app import create_app
-from src.dashboard.workspace import DEFAULT_REFERENCE, MAX_BYTES, Workspace
+from src.dashboard.warm_stages import WarmStages
+from src.dashboard.workspace import DEFAULT_REFERENCE, MAX_BYTES, Workspace, run_stage
 
 MAX_TRANSFER = 2 * MAX_BYTES  # Base64 text of one upload's files.
 
@@ -90,9 +91,14 @@ def main() -> None:
     os.dup2(os.open(os.devnull, os.O_RDONLY), 0)
     if args.reset or not (args.workspace / "results.json").exists():
         Workspace.create(args.workspace, ROOT / "data", ROOT / "outputs", DEFAULT_REFERENCE)
-    workspace = Workspace(args.workspace).open()
-    workspace.start()
-    serve(PipeBackend(create_app(None, AccountStore(DEFAULT_ACCOUNTS), workspace=workspace)), source, sink)
+    # The models load while the user signs in; an upload sent before that waits for them.
+    stages = WarmStages(sys.executable, dict(os.environ), args.workspace.parent / "warm_stages.log", run_stage)
+    try:
+        workspace = Workspace(args.workspace, runner=stages).open()
+        workspace.start()
+        serve(PipeBackend(create_app(None, AccountStore(DEFAULT_ACCOUNTS), workspace=workspace)), source, sink)
+    finally:
+        stages.stop()  # Frees the GPU memory before a new backend loads the models.
 
 
 if __name__ == "__main__":

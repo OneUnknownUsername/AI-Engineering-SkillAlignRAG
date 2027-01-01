@@ -185,6 +185,8 @@ For the demonstration, the dashboard runs on the developer's laptop in read-only
 mode and shows saved audit results. Model runs are done on the university GPU,
 in Slurm jobs started through Open OnDemand. The laptop does not run the models.
 Uploads need a GPU for re-auditing, so they are not available in read-only mode.
+To upload files live, open the dashboard in JupyterLab on the GPU instead
+([guide](docs/live_upload_demo.md)).
 The evaluation table defines tests for a later stage.
 
 ### Dashboard (phases A and B)
@@ -217,16 +219,13 @@ processing fails. Uploads change only `outputs/dashboard/workspace`, never
 reference run, and `--read-only --results PATH` shows any saved run without
 uploads. The dashboard must run inside a GPU job for uploads to be re-audited.
 
-To use the full dashboard with live uploads on the GPU, open
-`notebooks/dashboard.ipynb` in a JupyterLab GPU session. The built front end is
-shown inside the notebook, and its requests travel as JupyterLab widget messages to
-the same backend, run as a child process. It opens no web server, port, proxy or
-tunnel. In a new session, run the first cell on the default Python 3 kernel: if that
-kernel lacks widget support, the cell sets the session up from the Anaconda
-installation already on the cluster, then asks you to reload the page and choose the
-"SkillAlign Dashboard" kernel. Nothing is downloaded. An upload of four slides took
-82 seconds on the B200 slice. Uploads change only `outputs/dashboard/notebook_workspace`, and
-`open_dashboard(HF_HOME, reset=True)` discards them.
+**Live uploads on the GPU:** follow [Running the Dashboard with Live
+Uploads](docs/live_upload_demo.md) for the steps, timings and fixes for common
+problems. `notebooks/dashboard.ipynb` shows the full dashboard inside JupyterLab and
+opens no web server, port, proxy or tunnel. It loads the models once, when the
+dashboard opens, so later uploads skip that wait. Uploads change only
+`outputs/dashboard/notebook_workspace`, and `open_dashboard(HF_HOME, reset=True)`
+discards them.
 
 `notebooks/upload_demo.ipynb` is a simpler fallback: an Upload button and a table of
 each skill's result before and after, with no front end or account needed.

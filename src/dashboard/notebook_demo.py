@@ -91,8 +91,9 @@ def gpu_memory(python: Path, env: dict) -> tuple[str, float]:
 
 
 def check_setup(hf_home: str | None = None, root: Path = ROOT, reference: Path = DEFAULT_REFERENCE,
-                gpu: Callable = gpu_memory) -> list[tuple[str, bool, str]]:
-    """(what, ready, detail) for everything an upload needs. Reads only; changes nothing."""
+                gpu: Callable = gpu_memory, models_loaded: bool = False) -> list[tuple[str, bool, str]]:
+    """(what, ready, detail) for everything an upload needs. Reads only; changes nothing.
+    With `models_loaded`, this notebook already holds the GPU memory, so its free space is not checked."""
     env, python = stage_environment(hf_home), project_python(root)
     checks = [("Upload button", importlib.util.find_spec("ipywidgets") is not None, "ipywidgets in this kernel"),
               ("Project environment", python.exists(), str(python))]
@@ -102,6 +103,8 @@ def check_setup(hf_home: str | None = None, root: Path = ROOT, reference: Path =
     cache, absent = model_cache(env), missing_models(env)
     checks.append(("Downloaded models", not absent, f"not in {cache}: {', '.join(absent)}. Set HF_HOME in the first cell."
                    if absent else str(cache)))
+    if models_loaded:
+        return [*checks, ("GPU", True, "in use by this notebook's dashboard")]
     try:
         name, free = gpu(python, env)
         enough = free >= MIN_FREE_GB

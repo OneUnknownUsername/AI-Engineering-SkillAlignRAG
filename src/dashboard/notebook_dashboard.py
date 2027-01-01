@@ -33,7 +33,8 @@ BRIDGE = Path(__file__).with_name("notebook_bridge.js")
 def check_setup(hf_home: str | None = None, dist: Path = DIST, accounts: Path = DEFAULT_ACCOUNTS) -> list[tuple[str, bool, str]]:
     """The upload checks, and what the full dashboard needs as well."""
     built, has_accounts = (dist / "index.html").is_file(), accounts.is_file()
-    return [*check_upload_setup(hf_home),
+    running = _current is not None and _current.backend.process.poll() is None
+    return [*check_upload_setup(hf_home, models_loaded=running),
             ("Dashboard pages", built, str(dist) if built else
              f"{dist} is missing. Build it with npm ci and npm run build in dashboard/, or upload the built dist folder."),
             ("Dashboard account", has_accounts, "found" if has_accounts else
@@ -187,5 +188,6 @@ def open_dashboard(hf_home: str | None = None, reset: bool = False, height: int 
     if reset or not (WORKSPACE / "results.json").exists():
         print("Copying the course files and saved results (this can take a few minutes)…")
     command = [str(project_python()), "-m", "src.dashboard.pipe_backend", "--workspace", str(WORKSPACE), *(["--reset"] if reset else [])]
+    print("The models are loading in the background. You can sign in now; an upload sent before they are ready waits for them.")
     _current = NotebookDashboard(Backend(command, stage_environment(hf_home), LOG), page(), height)
     return _current.panel
