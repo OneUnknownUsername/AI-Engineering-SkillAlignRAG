@@ -6,9 +6,10 @@ The diagram below describes the revised V1 target architecture, including
 approved staff uploads, the default IndSF benchmark, the interactive dashboard,
 and university B200 inference accessed through Open OnDemand. It represents the
 planned design; implementation status is tracked separately in
-[implementation status](implementation_status.md). It is Figure 4.1 of the
-SAIA3113 proposal report. It was redrawn on 2026-11-21 to show the dashboard
-backend on the B200 node and the CI-only CLO store. Its Graphviz source is
+[implementation status](implementation_status.md). An earlier version is Figure 4.1
+of the SAIA3113 proposal report. It was redrawn on 2026-11-21 to show the CI-only
+CLO store, and on 2027-01-01 to show the dashboard on the developer's laptop, because
+the university's HPC rules do not allow tunnels to the GPU node. Its Graphviz source is
 [week2_architecture_v1.dot](week2_architecture_v1.dot); regenerate it with
 `dot -Tpng -Gdpi=170 docs/week2_architecture_v1.dot -o docs/week2_architecture_v1.png`.
 
