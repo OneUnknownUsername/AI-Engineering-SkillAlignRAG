@@ -70,6 +70,15 @@ class SetupCheckTest(unittest.TestCase):
             self.assertNotIn("TRANSFORMERS_CACHE", env)
             self.assertEqual(notebook_demo.stage_environment()["TRANSFORMERS_CACHE"], "/old")
 
+    def test_models_in_the_home_folder_are_found_when_hf_home_lacks_them(self):
+        home = self.root / "home"
+        (home / ".cache").mkdir(parents=True)
+        self.hf_home.rename(home / ".cache" / "huggingface")
+        with mock.patch.dict(os.environ, {"HF_HOME": str(self.root / "scratch")}), \
+                mock.patch.object(Path, "home", lambda: home):
+            os.environ.pop("TRANSFORMERS_CACHE", None)
+            self.assertEqual(notebook_demo.missing_models(notebook_demo.stage_environment()), [])
+
     def test_the_runner_uses_the_given_python_and_reports_failures(self):
         log = self.root / "job.log"
         run = notebook_demo.make_runner(Path(sys.executable), notebook_demo.stage_environment())
@@ -141,6 +150,16 @@ class PanelTest(unittest.TestCase):
         demo.declared.value = True
         demo.upload_path(self.tmp / "large.pdf")
         self.assertEqual(demo.job()["files"][0]["name"], "large.pdf")
+
+    def test_opening_the_demo_again_keeps_the_running_upload(self):
+        demo = self.make()
+        self.submit(demo)
+        again = demo.reopened()
+        self.assertIsNot(again.panel, demo.panel)
+        self.assertEqual((again.job_id, again.course.value, again.button.disabled), (demo.job_id, COURSE, True))
+        again.workspace.process_next()
+        again.refresh()
+        self.assertEqual(again.results.value.count("(changed)"), 2)
 
     def test_start_again_discards_the_uploads(self):
         demo = self.make()

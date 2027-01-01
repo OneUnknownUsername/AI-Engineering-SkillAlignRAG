@@ -2,6 +2,8 @@
 The pipeline stages are replaced by a stand-in, so no models or GPU are needed."""
 import asyncio
 import base64
+import contextlib
+import importlib.util
 import io
 import json
 import os
@@ -10,9 +12,10 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from src.common import ROOT
-from src.dashboard import notebook_dashboard
+from src.dashboard import notebook_dashboard, notebook_session
 from src.dashboard.accounts import STAFF_ROLE, AccountStore
 from src.dashboard.app import create_app
 from src.dashboard.notebook_dashboard import Backend, Replies
@@ -136,12 +139,67 @@ class PageAndProcessTest(unittest.TestCase):
     def test_a_backend_that_cannot_start_gives_its_reason(self):
         log = Path(tempfile.mkdtemp()) / "backend.log"
         with self.assertRaisesRegex(RuntimeError, "no such data"):
-            Backend([sys.executable, "-c", "raise SystemExit('no such data')"], dict(os.environ), log, lambda reply: None)
+            Backend([sys.executable, "-c", "raise SystemExit('no such data')"], dict(os.environ), log)
 
     def test_no_port_is_opened(self):
-        for name in ("pipe_backend.py", "notebook_dashboard.py"):
+        for name in ("pipe_backend.py", "notebook_dashboard.py", "notebook_session.py"):
             source = (ROOT / "src" / "dashboard" / name).read_text(encoding="utf-8")
             self.assertNotRegex(source, r"uvicorn|import socket|\.bind\(|\.listen\(")
+
+
+@unittest.skipUnless(importlib.util.find_spec("ipywidgets"), "ipywidgets is not installed")
+class ReopenTest(unittest.TestCase):
+    def test_opening_again_gives_new_widgets_on_the_same_backend(self):
+        command = [sys.executable, "-c", "import sys\nprint('{\"ready\": true}', flush=True)\nsys.stdin.read()"]
+        backend = Backend(command, dict(os.environ), Path(tempfile.mkdtemp()) / "backend.log")
+        self.addCleanup(backend.stop)
+
+        async def reopen():
+            first = notebook_dashboard.NotebookDashboard(backend, "<p></p>")
+            with mock.patch.object(notebook_dashboard, "_current", first), \
+                    mock.patch.object(notebook_dashboard, "page", lambda: "<p></p>"):
+                return first, notebook_dashboard.open_dashboard(), notebook_dashboard._current
+        first, panel, second = asyncio.run(reopen())
+        self.assertIsNot(panel, first.panel)
+        self.assertIs(second.panel, panel)
+        self.assertIs(second.backend, backend)
+        self.assertIsNone(backend.process.poll())
+
+
+class SessionTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.data = self.tmp / "jupyter-data"
+        self.data.mkdir()
+        self.display = self.tmp / "conda" / "share" / "jupyter" / notebook_session.DISPLAY
+        self.display.mkdir(parents=True)
+        (self.display / "package.json").write_text("{}")
+
+    def test_the_kernel_and_the_display_package_are_added_and_can_be_added_again(self):
+        for _ in range(2):
+            notebook_session.install(Path("/conda/bin/python"), self.display, [self.data])
+        kernel = json.loads((self.data / "kernels" / "skillalign" / "kernel.json").read_text())
+        self.assertEqual(Path(kernel["argv"][0]), Path("/conda/bin/python"))
+        self.assertTrue((self.data / notebook_session.DISPLAY / "package.json").is_file())
+
+    def prepare(self, has_widgets, found):
+        with mock.patch.object(notebook_session.importlib.util, "find_spec", lambda name: has_widgets or None), \
+                mock.patch.object(notebook_session, "widget_python", lambda pattern: found), \
+                mock.patch.object(notebook_session, "jupyter_folders", lambda: [self.data]), \
+                contextlib.redirect_stdout(io.StringIO()) as shown:
+            return notebook_session.prepare(), shown.getvalue()
+
+    def test_a_kernel_with_widgets_needs_no_setup(self):
+        self.assertEqual(self.prepare(True, None), (True, ""))
+        self.assertEqual(list(self.data.iterdir()), [])
+
+    def test_a_kernel_without_widgets_is_set_up_or_the_reason_is_given(self):
+        ready, shown = self.prepare(False, (Path("/conda/bin/python"), self.display))
+        self.assertFalse(ready)
+        self.assertIn("choose 'SkillAlign Dashboard'", shown)
+        ready, shown = self.prepare(False, None)
+        self.assertFalse(ready)
+        self.assertIn("PROBLEM", shown)
 
 
 if __name__ == "__main__":

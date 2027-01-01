@@ -221,8 +221,11 @@ To use the full dashboard with live uploads on the GPU, open
 `notebooks/dashboard.ipynb` in a JupyterLab GPU session. The built front end is
 shown inside the notebook, and its requests travel as JupyterLab widget messages to
 the same backend, run as a child process. It opens no web server, port, proxy or
-tunnel and needs no JupyterLab add-on. It uses JupyterLab's own Python and the
-project's `.venv`. Uploads change only `outputs/dashboard/notebook_workspace`, and
+tunnel. In a new session, run the first cell on the default Python 3 kernel: if that
+kernel lacks widget support, the cell sets the session up from the Anaconda
+installation already on the cluster, then asks you to reload the page and choose the
+"SkillAlign Dashboard" kernel. Nothing is downloaded. An upload of four slides took
+82 seconds on the B200 slice. Uploads change only `outputs/dashboard/notebook_workspace`, and
 `open_dashboard(HF_HOME, reset=True)` discards them.
 
 `notebooks/upload_demo.ipynb` is a simpler fallback: an Upload button and a table of

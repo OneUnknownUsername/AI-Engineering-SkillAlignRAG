@@ -60,7 +60,7 @@ def page(dist: Path = DIST) -> str:
 class Backend:
     """The child process, and the pipe to it. `on_reply` is called from a reading thread."""
 
-    def __init__(self, command: list[str], env: dict, log: Path, on_reply: Callable[[dict], None]):
+    def __init__(self, command: list[str], env: dict, log: Path, on_reply: Callable[[dict], None] = lambda reply: None):
         log.parent.mkdir(parents=True, exist_ok=True)
         self.log, self.on_reply, self.lock = log, on_reply, threading.Lock()
         with log.open("w", encoding="utf-8") as stderr:
@@ -124,19 +124,24 @@ class Replies:
 
 
 class NotebookDashboard:
-    def __init__(self, backend: Callable[[Callable[[dict], None]], Backend], document: str, height: int = 860):
+    """One view of the dashboard. A backend can be given to a new view, which then gets its replies."""
+
+    def __init__(self, backend: Backend, document: str, height: int = 860):
         import ipywidgets as w
         self.replies, self.loop = Replies(), asyncio.get_running_loop()
         hidden = w.Layout(display="none")
         self.request, self.reply = w.Textarea(layout=hidden), w.Textarea(layout=hidden)
         self.request.add_class("skillalign-request")
         self.reply.add_class("skillalign-reply")
-        frame = w.HTML(f'<iframe title="SkillAlignRAG dashboard" srcdoc="{escape(document)}" '
+        frame = w.HTML('<button type="button" class="jupyter-button skillalign-open" style="margin-bottom:6px;width:auto">'
+                       'Open in a new browser tab</button>'
+                       f'<iframe title="SkillAlignRAG dashboard" srcdoc="{escape(document)}" '
                        f'style="width:100%;height:{height}px;border:1px solid #d0d7de;border-radius:8px"></iframe>')
         self.panel = w.VBox([self.request, self.reply, frame])
         self.panel.add_class("skillalign-dashboard")
+        self.backend = backend
         # Widgets change only on the notebook's own loop, never from the reading thread.
-        self.backend = backend(lambda reply: self.loop.call_soon_threadsafe(self._deliver, reply))
+        backend.on_reply = lambda reply: self.loop.call_soon_threadsafe(self._deliver, reply)
         self.request.observe(self._forward, names="value")
 
     def _forward(self, change: dict) -> None:
@@ -149,6 +154,10 @@ class NotebookDashboard:
         self.replies.add(reply)
         self.reply.value = self.replies.text()
 
+    def close(self) -> None:
+        for widget in (self.panel, *self.panel.children):
+            widget.close()
+
 
 def upload_running(workspace: Path = WORKSPACE) -> bool:
     return any(job["state"] in ("queued", "processing") for job in Workspace(workspace).jobs(limit=1000))
@@ -158,19 +167,25 @@ _current: NotebookDashboard | None = None
 
 
 def open_dashboard(hf_home: str | None = None, reset: bool = False, height: int = 860):
-    """The dashboard, to show as the last line of a cell. Running the cell again keeps the same backend, so
-    an upload in progress is not lost. `reset=True` discards the uploads made here and starts again."""
+    """The dashboard, to show as the last line of a cell. Running the cell again replaces the view but keeps the
+    backend, so an upload in progress and the sign-in are not lost. The view must be new: JupyterLab closes the
+    channels of widgets made before the page could display them, and those never work again.
+    `reset=True` discards the uploads made here and starts again."""
     global _current
-    if _current and _current.backend.process.poll() is None:
-        if not reset:
-            return _current.panel
+    backend = _current.backend if _current and _current.backend.process.poll() is None else None
+    if backend and reset:
         if upload_running():
             print("An upload is still being processed, so nothing was reset. Wait for it to finish.")
-            return _current.panel
+        else:
+            backend.stop()
+            backend = None
     if _current:
-        _current.backend.stop()
+        _current.close()
+    if backend:
+        _current = NotebookDashboard(backend, page(), height)
+        return _current.panel
     if reset or not (WORKSPACE / "results.json").exists():
         print("Copying the course files and saved results (this can take a few minutes)…")
     command = [str(project_python()), "-m", "src.dashboard.pipe_backend", "--workspace", str(WORKSPACE), *(["--reset"] if reset else [])]
-    _current = NotebookDashboard(lambda on_reply: Backend(command, stage_environment(hf_home), LOG, on_reply), page(), height)
+    _current = NotebookDashboard(Backend(command, stage_environment(hf_home), LOG), page(), height)
     return _current.panel

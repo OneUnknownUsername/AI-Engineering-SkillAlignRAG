@@ -40,9 +40,19 @@ def project_python(root: Path = ROOT) -> Path:
     return root / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
 
 
+def missing_models(env: dict) -> list[str]:
+    cache = model_cache(env)
+    return [m for m in (AuditConfig.llm_model, AuditConfig.nli_model)
+            if not any((cache / f"models--{m.replace('/', '--')}" / "snapshots").glob("*/config.json"))]
+
+
 def stage_environment(hf_home: str | None = None) -> dict:
-    """The notebook's environment, without the plotting setting that only its own Python understands."""
+    """The notebook's environment, without the plotting setting that only its own Python understands.
+    Without `hf_home`, the home folder's model cache is used if only that one holds the models."""
     env = {k: v for k, v in os.environ.items() if k != "MPLBACKEND"}
+    home = Path.home() / ".cache" / "huggingface"
+    if not hf_home and missing_models(env) and not missing_models({"HF_HOME": str(home)}):
+        hf_home = str(home)
     if hf_home:
         env.pop("TRANSFORMERS_CACHE", None)  # It would take precedence over HF_HOME.
         env["HF_HOME"] = str(Path(hf_home).expanduser())
@@ -89,9 +99,7 @@ def check_setup(hf_home: str | None = None, root: Path = ROOT, reference: Path =
     missing = [str(p) for p in (root / "data" / "courses", *(root / "outputs" / n for n in COPIED_OUTPUTS),
                                 root / "outputs" / "models", reference) if not p.exists()]
     checks.append(("Course files and saved results", not missing, "missing: " + ", ".join(missing) if missing else "found"))
-    cache = model_cache(env)
-    absent = [m for m in (AuditConfig.llm_model, AuditConfig.nli_model)
-              if not any((cache / f"models--{m.replace('/', '--')}" / "snapshots").glob("*/config.json"))]
+    cache, absent = model_cache(env), missing_models(env)
     checks.append(("Downloaded models", not absent, f"not in {cache}: {', '.join(absent)}. Set HF_HOME in the first cell."
                    if absent else str(cache)))
     try:
@@ -269,6 +277,19 @@ class UploadDemo:
         except RuntimeError:  # No event loop outside a notebook; the caller refreshes.
             self.task = None
 
+    def reopened(self) -> "UploadDemo":
+        """The same demo with new widgets: those shown before the page could display widgets stay disconnected."""
+        if self.task:
+            self.task.cancel()
+        demo = UploadDemo(self.workspace, self.make_fresh)
+        demo.course.value, demo.level.value = self.course.value, self.level.value
+        demo.job_id, demo.before, demo.started = self.job_id, self.before, self.started
+        demo.refresh()
+        if demo.busy():
+            demo._follow()
+        self.panel.close()
+        return demo
+
     def reset(self) -> None:
         if self.busy() or not self.make_fresh:
             return
@@ -283,9 +304,10 @@ _current: UploadDemo | None = None
 
 
 def start(hf_home: str | None = None) -> UploadDemo:
-    """The demo for this notebook. Running the cell again returns the same one, so a running upload is kept."""
+    """The demo for this notebook. Running the cell again shows the same one, so a running upload is kept."""
     global _current
     if _current:
+        _current = _current.reopened()
         return _current
     runner = make_runner(project_python(), stage_environment(hf_home))
 
