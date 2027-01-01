@@ -217,12 +217,16 @@ processing fails. Uploads change only `outputs/dashboard/workspace`, never
 reference run, and `--read-only --results PATH` shows any saved run without
 uploads. The dashboard must run inside a GPU job for uploads to be re-audited.
 
-To demonstrate an upload live, open `notebooks/upload_demo.ipynb` in a JupyterLab
-GPU session. It runs the same upload job behind an Upload button in the notebook,
-without opening a web page or a port, and shows each skill's result before and
-after with its quoted evidence. It uses JupyterLab's own Python and the project's
-`.venv`, so nothing extra is installed. Uploads change only
-`outputs/dashboard/demo_workspace`; **Start again** discards them.
+To use the full dashboard with live uploads on the GPU, open
+`notebooks/dashboard.ipynb` in a JupyterLab GPU session. The built front end is
+shown inside the notebook, and its requests travel as JupyterLab widget messages to
+the same backend, run as a child process. It opens no web server, port, proxy or
+tunnel and needs no JupyterLab add-on. It uses JupyterLab's own Python and the
+project's `.venv`. Uploads change only `outputs/dashboard/notebook_workspace`, and
+`open_dashboard(HF_HOME, reset=True)` discards them.
+
+`notebooks/upload_demo.ipynb` is a simpler fallback: an Upload button and a table of
+each skill's result before and after, with no front end or account needed.
 
 ```bash
 # Once: build the front end (Node.js 18+) and create an account.

@@ -162,12 +162,13 @@ class PanelTest(unittest.TestCase):
 
 
 class NotebookFileTest(unittest.TestCase):
-    def test_the_committed_notebook_has_no_outputs(self):
-        notebook = json.loads((ROOT / "notebooks" / "upload_demo.ipynb").read_text(encoding="utf-8"))
-        code = [c for c in notebook["cells"] if c["cell_type"] == "code"]
-        self.assertTrue(code)
-        self.assertTrue(all(not c["outputs"] and c["execution_count"] is None for c in code))
-        self.assertNotIn("widgets", notebook["metadata"])
+    def test_the_committed_notebooks_have_no_outputs(self):
+        for name in ("upload_demo.ipynb", "dashboard.ipynb"):
+            notebook = json.loads((ROOT / "notebooks" / name).read_text(encoding="utf-8"))
+            code = [c for c in notebook["cells"] if c["cell_type"] == "code"]
+            self.assertTrue(code)
+            self.assertTrue(all(not c["outputs"] and c["execution_count"] is None for c in code))
+            self.assertNotIn("widgets", notebook["metadata"])
 
 
 if __name__ == "__main__":
