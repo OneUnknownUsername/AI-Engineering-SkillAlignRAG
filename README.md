@@ -217,6 +217,13 @@ processing fails. Uploads change only `outputs/dashboard/workspace`, never
 reference run, and `--read-only --results PATH` shows any saved run without
 uploads. The dashboard must run inside a GPU job for uploads to be re-audited.
 
+To demonstrate an upload live, open `notebooks/upload_demo.ipynb` in a JupyterLab
+GPU session. It runs the same upload job behind an Upload button in the notebook,
+without opening a web page or a port, and shows each skill's result before and
+after with its quoted evidence. It uses JupyterLab's own Python and the project's
+`.venv`, so nothing extra is installed. Uploads change only
+`outputs/dashboard/demo_workspace`; **Start again** discards them.
+
 ```bash
 # Once: build the front end (Node.js 18+) and create an account.
 cd dashboard && npm ci && npm run build && cd ..
