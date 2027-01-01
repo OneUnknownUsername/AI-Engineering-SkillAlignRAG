@@ -1,10 +1,10 @@
 // All requests send the session cookie; the backend checks sign-in on every call.
 //
-// Requests travel through the VS Code tunnel, which now and then drops or stalls one. So each
+// A request can be dropped or stall if the server is busy or restarting. So each
 // request has a time limit, and reading requests (GET) are retried automatically before an
 // error is shown. Passing `signal` lets a component cancel a request it no longer needs.
 const TIMEOUT_MS = 15000;
-const UPLOAD_TIMEOUT_MS = 10 * 60 * 1000; // Large files can take minutes through the tunnel.
+const UPLOAD_TIMEOUT_MS = 10 * 60 * 1000; // Large files can take minutes.
 const RETRIES = 2;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -38,19 +38,19 @@ export async function api(path, options = {}) {
       body = text ? JSON.parse(text) : {};
     } catch (err) {
       if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError');
-      // A dropped connection, a timeout, or a non-JSON page from the tunnel: try again, then report it.
+      // A dropped connection, a timeout, or a non-JSON page: try again, then report it.
       if (attempt < retries) {
         await wait(400 * (attempt + 1));
         continue;
       }
-      const error = new Error('The dashboard did not respond in time. Check that it is still running and its port is forwarded, then try again.');
+      const error = new Error('The dashboard did not respond in time. Check that it is still running, then try again.');
       error.status = 0;
       throw error;
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener('abort', cancel);
     }
-    // 502–504 come from the tunnel, not the dashboard: worth another try.
+    // 502–504 come from a proxy, not the dashboard: worth another try.
     if (response.status >= 502 && response.status <= 504 && attempt < retries) {
       await wait(400 * (attempt + 1));
       continue;

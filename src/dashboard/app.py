@@ -60,7 +60,7 @@ def create_app(view: AuditView | None, accounts: AccountStore, static_dir: Path 
         return workspace.view if workspace else view
 
     app = FastAPI(title="SkillAlignRAG dashboard", docs_url=None, redoc_url=None, openapi_url=None)
-    # Compressed responses travel faster through the VS Code tunnel; small ones are not worth it.
+    # Compress large responses; small ones are not worth it.
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     sessions = Sessions()
 
