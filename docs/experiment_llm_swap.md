@@ -36,9 +36,22 @@ read -rsp "Gateway key: " SKILLALIGN_GATEWAY_KEY && export SKILLALIGN_GATEWAY_KE
 
 `read -s` keeps the key out of the shell history. Never put it in a file in this repository, which is public.
 
-**If the probe fails with "plan options"** but works with fewer, change `request_options` in the plan before the first run, and note the change.
+**If the probe fails with "plan options"** but works with fewer, stop there: change `request_options` in the plan before any `run` command, including the baseline, and note the change.
 
 **Labelled set.** The HPC team allows course files on the gateway as long as they are not exposed to external services (reported 2027-01-01, recorded in `course_text_approval` in the plan). Run the synthetic set first. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again. The command refuses this set for gateway models if the approval is removed.
+
+## What the HPC team confirmed
+
+From their written reply, received 2027-01-02:
+
+| Point | Answer |
+| :--- | :--- |
+| Where the models run | On the university's own GPUs, with no external provider as a fallback in the current configuration |
+| What the gateway records | Usage only: model, tokens and timestamps. The message and response fields in current usage records are empty |
+| Chat applications | Open WebUI, Vibe Coding Studio and anything with Phoenix tracing may keep prompts and responses. There is no single retention period, and administrators may have access |
+| What not to send | Passwords, API keys, personal data, or sensitive research material without authorization |
+
+So the experiment calls the gateway API directly and never goes through the chat applications. The written reply does not mention course files; that permission was reported separately on 2027-01-01.
 
 ## Check of the made-up slides
 
