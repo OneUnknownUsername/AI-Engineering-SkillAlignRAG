@@ -49,7 +49,7 @@ Run on 2027-01-02 at commit `b95c962`. Every made-up answer is in the [results f
 
 Bold values in F7 miss a target.
 
-- **Qwen4 is weaker on the labelled course pages.** It corrects one case that the baseline misses (E08) and misses three that the baseline gets right (N09, N10, N15). Both fail E10 and N01. No answer was invalid or cut off, so the output format does not explain the result. Whether the model or a later check caused the three misses has not been examined.
+- **Qwen4 is weaker on the labelled course pages.** It corrects one case that the baseline misses (E08) and misses three that the baseline gets right (N09, N10, N15). Both fail E10 and N01. No answer was invalid or cut off, so the output format does not explain the result. Checked after the decision: in two of the three misses Qwen4 itself reached a different judgement from the label, and in one the verifier rejected the quote it chose. If that quote had been accepted, Qwen4 would reach 15/18, still below the 16/18 target.
 - **Qwen4 is better at rejecting false claims on made-up slides**, as in the second experiment. F2 is met exactly at its minimum of 3.
 - **The run does not show that the limit was needed.** No answer was cut off in the control either, and the longest quote in the saved answers had 176 characters. The evidence that the limit works is the probe, not these slides.
 - **The made-up slides did not predict the labelled result.** The same happened with GLM in the first experiment. Made-up slides can rule a model out, but cannot approve one.
