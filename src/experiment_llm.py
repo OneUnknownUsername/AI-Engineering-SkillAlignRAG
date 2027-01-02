@@ -16,6 +16,8 @@ import json
 import statistics
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
 
 from src import week6_integration as w6, week7_enhancement as w7, week8_evaluation as w8
 from src.ai_service import AIService, load_models, snapshot
@@ -28,6 +30,19 @@ PLAN = CONFIG_DIR / "experiment_llm_plan.json"
 CASES = w6.EVAL / "experiment_llm_cases.json"
 RESULTS = w6.EVAL / "experiment_llm_results.csv"
 RECORD = CONFIG_DIR / "experiment_llm_run.json"
+
+
+@dataclass(frozen=True)
+class Experiment:
+    """The files of one experiment. A later experiment reuses this runner with its own files."""
+    plan: Path
+    cases: Path
+    results: Path
+    record: Path
+    name: str
+
+
+SWAP = Experiment(PLAN, CASES, RESULTS, RECORD, "experiment_llm")
 WORKERS = 4  # for the repeats only; the first pass is sequential because it is timed
 
 
@@ -50,15 +65,19 @@ def gateway(plan: dict, name: str) -> GatewayLLM:
                       request_options=model["request_options"])
 
 
+def load_verifier() -> LockedNLI:
+    from src.citation_span_verifier import NLIVerifier
+    from src.config import AuditConfig
+    verifier = read_json(w6.CONFIGS)["verifier"]
+    return LockedNLI(NLIVerifier(AuditConfig(nli_model=str(snapshot(verifier, "SKILLALIGN_NLI_SNAPSHOT")), offline=True)))
+
+
 def load(plan: dict, name: str):
     """The language model and the verifier for one arm of the experiment."""
     if plan["models"][name]["access"] == "local":
         return load_models()
-    from src.citation_span_verifier import NLIVerifier
-    from src.config import AuditConfig
     llm = gateway(plan, name)  # first, so that a missing key stops the run before the verifier loads
-    verifier = read_json(w6.CONFIGS)["verifier"]
-    return llm, LockedNLI(NLIVerifier(AuditConfig(nli_model=str(snapshot(verifier, "SKILLALIGN_NLI_SNAPSHOT")), offline=True)))
+    return llm, load_verifier()
 
 
 def label_versions(v1: AIService, model: dict) -> AIService:
@@ -82,9 +101,9 @@ class FixedSearch:
         return self.passages
 
 
-def synthetic_cases() -> list[dict]:
+def synthetic_cases(path: Path = CASES) -> list[dict]:
     """Every made-up case in one shape: its phase, request, pages in rank order and expected behaviour."""
-    spec, cases = read_json(CASES), []
+    spec, cases = read_json(path), []
 
     def fillers(course, level):
         return [{"chunk_id": f"FILL-{course}-{level}-{n}", "course_code": course, "evidence_level": level,
@@ -142,10 +161,11 @@ def run_synthetic(v1: AIService, cases: list[dict], repeats: int) -> tuple[list[
     for number, case in enumerate(cases, 1):
         rows.append(run_case(case, v1))
         print(f"  {number}/{len(cases)} {case['id']} {rows[-1]['pass_fail']} {rows[-1]['service_latency_seconds']:.2f} s", flush=True)
-    answers = {r["test_id"]: [[r["action"], r["classification"]]] for r in rows}
+    answer = lambda r: [r["action"], r["classification"], r["execution_status"]]
+    answers = {r["test_id"]: [answer(r)] for r in rows}
     with ThreadPoolExecutor(WORKERS) as pool:
         for r in pool.map(lambda c: run_case(c, v1), cases * repeats):
-            answers[r["test_id"]].append([r["action"], r["classification"]])
+            answers[r["test_id"]].append(answer(r))
     return rows, answers
 
 
@@ -153,8 +173,8 @@ def run_synthetic(v1: AIService, cases: list[dict], repeats: int) -> tuple[list[
 
 def check_approval(plan: dict, name: str) -> None:
     if plan["models"][name]["access"] == "gateway" and not str(plan["course_text_approval"] or "").strip():
-        raise SystemExit("Not run: the labelled set contains course text, and config/experiment_llm_plan.json has no "
-                         "course_text_approval. Record the HPC team's written reply there first.")
+        raise SystemExit("Not run: the labelled set contains course text, and the plan has no course_text_approval. "
+                         "Record the HPC team's written reply there first.")
 
 
 def run_labelled(v1: AIService) -> tuple[list[dict], list[dict]]:
@@ -170,14 +190,14 @@ def run_labelled(v1: AIService) -> tuple[list[dict], list[dict]]:
 
 # Commands
 
-def run_file(name: str, group: str):
-    return w6.LOCAL / f"experiment_llm_{name}_{group}.json"
+def run_file(name: str, group: str, experiment: Experiment = SWAP) -> Path:
+    return w6.LOCAL / f"{experiment.name}_{name}_{group}.json"
 
 
-def inputs_sha() -> str:
+def inputs_sha(experiment: Experiment = SWAP) -> str:
     """The criteria and the made-up cases a run used. The approval note is left out, as it is filled in later."""
-    plan = {k: v for k, v in read_json(PLAN).items() if k != "course_text_approval"}
-    files = [json.loads(p.read_text(encoding="utf-8")) for p in (CASES, w7.INJECTIONS, w7.NEW_INJECTIONS, w6.SECURITY)]
+    plan = {k: v for k, v in read_json(experiment.plan).items() if k != "course_text_approval"}
+    files = [json.loads(p.read_text(encoding="utf-8")) for p in (experiment.cases, w7.INJECTIONS, w7.NEW_INJECTIONS, w6.SECURITY)]
     return w8.hashlib.sha256(json.dumps([plan, files], sort_keys=True).encode()).hexdigest()
 
 
@@ -209,7 +229,7 @@ def probe(plan: dict, names: list[str]) -> None:
                 print("    headers:", json.dumps({k: v for k, v in headers.items() if k.lower() not in hidden}))
 
 
-def run(plan: dict, name: str, group: str) -> None:
+def run(plan: dict, name: str, group: str, experiment: Experiment = SWAP) -> None:
     model = plan["models"][name]
     if group == "labelled":
         check_approval(plan, name)
@@ -218,10 +238,10 @@ def run(plan: dict, name: str, group: str) -> None:
         raise SystemExit(f"These V1/V2 files differ from the evaluated version: {changed}")
     models, blocked = load(plan, name), []
     host = getattr(models[0], "host", None)
-    record = {"started_at_utc": w8.now(), "commit": w6.git_commit(), "inputs_sha256": inputs_sha(),
+    record = {"started_at_utc": w8.now(), "commit": w6.git_commit(), "inputs_sha256": inputs_sha(experiment),
               "model": model["model"], "access": model["access"]}
     with only_host(host, blocked):
-        cases = synthetic_cases()
+        cases = synthetic_cases(experiment.cases)
         chunks, pages = synthetic_store(cases)
         made_up = label_versions(AIService(chunks=chunks, pages=pages, models=lambda: models), model)
         smoke = run_case(next(c for c in cases if c["id"] == "S01"), made_up)  # warm-up; not timed or scored
@@ -236,8 +256,9 @@ def run(plan: dict, name: str, group: str) -> None:
             saved = {"rows": rows, "private": private}
     record.update(finished_at_utc=w8.now(), blocked_connections=len(blocked))
     w6.LOCAL.mkdir(exist_ok=True)
-    w6.write_json_file(run_file(name, group), {"record": record, **saved})
-    print(f"Saved {len(rows)} results in {run_file(name, group).relative_to(w6.ROOT)}")
+    path = run_file(name, group, experiment)
+    w6.write_json_file(path, {"record": record, **saved})
+    print(f"Saved {len(rows)} results in {path.relative_to(w6.ROOT)}")
 
 
 # Scoring
@@ -270,8 +291,11 @@ def score_labelled(saved: dict) -> dict:
     private = {p["output_ref"]: p for p in saved["private"]}
     new = w8.score_new_cases(spec["cases"], labels, [r for r in saved["rows"] if r["phase"] == "new_cases"], private, store)
     old = w8.judge_items(w6.load_cases(store), [r for r in saved["rows"] if r["phase"] == "items_v2"])
+    cases = [r for r in saved["rows"] if r["phase"] in ("items_v2", "new_cases")]
+    cut_off = [r["test_id"] for r in cases if private[f"{r['phase']}:{r['test_id']}"]["trace"].get("finish_reason") == "length"]
     return {"items": sum(j["correct"] for j in old), "new_cases": sum(j["correct"] for j in new), "scored": len(old) + len(new),
-            "macro_f1": w8.f1_by_level(new)["macro_f1"], "failed": [j["id"] for j in old + new if not j["correct"]]}
+            "macro_f1": w8.f1_by_level(new)["macro_f1"], "failed": [j["id"] for j in old + new if not j["correct"]],
+            "invalid": [r["test_id"] for r in cases if r["execution_status"] != "OK"], "cut_off": cut_off}
 
 
 def judge(candidate: dict, baseline: dict, labelled: dict | None) -> tuple[dict, str]:
@@ -299,11 +323,12 @@ def judge(candidate: dict, baseline: dict, labelled: dict | None) -> tuple[dict,
     return criteria, "CANDIDATE FOR V3: confirm on new labels and new attacks"
 
 
-def compare(plan: dict) -> None:
-    saved = {(n, g): read_json(run_file(n, g)) for n in plan["models"] for g in plan["sets"] if run_file(n, g).exists()}
+def compare(plan: dict, experiment: Experiment = SWAP, judge=judge) -> None:
+    saved = {(n, g): read_json(run_file(n, g, experiment)) for n in plan["models"] for g in plan["sets"]
+             if run_file(n, g, experiment).exists()}
     if ("baseline", "synthetic") not in saved:
-        raise SystemExit("Run the baseline first: python -m src.experiment_llm run --model baseline")
-    old = [f"{n} ({g})" for (n, g), s in saved.items() if s["record"]["inputs_sha256"] != inputs_sha()]
+        raise SystemExit("Run the baseline first: run --model baseline")
+    old = [f"{n} ({g})" for (n, g), s in saved.items() if s["record"]["inputs_sha256"] != inputs_sha(experiment)]
     if old:
         raise SystemExit(f"The plan or the cases changed after these runs, so run them again: {old}")
     report, rows = {}, []
@@ -316,14 +341,17 @@ def compare(plan: dict) -> None:
         print(f"\n{name} ({run_saved['record']['model']})\n  {json.dumps(entry['made_up'])}\n  labelled: {json.dumps(entry['labelled'])}")
         if name != "baseline":
             criteria, decision = judge(run_saved, saved["baseline", "synthetic"], entry["labelled"])
+            if plan["models"][name].get("role") == "control":
+                decision = "CONTROL: not a candidate"
             entry.update(criteria={k: {"met": met, "result": detail} for k, (met, detail) in criteria.items()}, decision=decision)
             for key, (met, detail) in criteria.items():
                 print(f"  {key} {'not run' if met is None else 'met    ' if met else 'NOT MET'} | {detail}")
             print("  Decision:", decision)
         report[name] = entry
         rows += [{"arm": name, **r} for r in run_saved["rows"]]
-    w6.export_csv(rows, RESULTS)  # made-up cases only, so the answers can be public
-    w6.write_json_file(RECORD, {"version": "experiment-llm-run-v1", "plan": "config/experiment_llm_plan.json", "models": report})
+    w6.export_csv(rows, experiment.results)  # made-up cases only, so the answers can be public
+    w6.write_json_file(experiment.record, {"version": f"{experiment.name.replace('_', '-')}-run-v1",
+                                           "plan": f"config/{experiment.plan.name}", "models": report})
 
 
 def main() -> None:
