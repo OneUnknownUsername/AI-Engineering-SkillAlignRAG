@@ -1,0 +1,54 @@
+{
+  "version": "experiment-embedding-plan-v1",
+  "status": "Fixed before the first request to the gateway. Nothing has been retrieved with the candidate",
+  "question": "Does Qwen3-Embedding-4B retrieve better evidence in V2 than BAAI/bge-small-en-v1.5?",
+  "changed": "The embedding model only. It is used as its publisher documents it: the published default instruction goes in front of each query and nothing is added to pages",
+  "unchanged": "Course pages, page text, the 12 locked queries, BM25, reciprocal rank fusion (k0 60), the CLO ordering rule, top 3, language model, prompt, guardrails, verifier and thresholds",
+  "gateway": {"base_url": "http://ai-gpu-01:8000/v1"},
+  "models": {
+    "baseline": {"model": "BAAI/bge-small-en-v1.5", "access": "local", "query_prefix": ""},
+    "candidate": {
+      "name_contains": "qwen3-embedding-4b",
+      "name_rule": "The probe looks up the exact name on the gateway. Exactly one listed model must match",
+      "access": "gateway",
+      "dimension": 2560,
+      "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+      "query_prefix_source": "config_sentence_transformers.json in Qwen/Qwen3-Embedding-4B on Hugging Face, not adapted to this project"
+    }
+  },
+  "course_text_approval": "UTM HPC team, by email, as reported by the project author on 2027-01-01: course files may be sent to the gateway models as long as they are not exposed to external services. Details are in config/experiment_llm_plan.json.",
+  "cells": "12 skills x 3 courses x 3 levels = 108. A cell is changed if the two models retrieve different pages in the top 3. The same pages in another order is reported separately and is not a change",
+  "stop_after_count": {
+    "minimum_changed_cells": 11,
+    "rule": "Fewer than 11 changed cells (10%): stop and keep the baseline, without labelling",
+    "reason": "R1 needs at least 5 cells to gain evidence. With fewer than 11 changed cells, about half of them would have to be gains"
+  },
+  "labelling": {
+    "seed": "embedding",
+    "who": "The project author, before the scores or any end-to-end result are seen",
+    "passages": "Every passage that either model retrieved for a changed cell, each listed once. Cases and passages are shuffled by the SHA-256 of the seed and their IDs. The sheet does not say which model found a passage, its rank, or that it was found by both",
+    "question": "Does this passage cover at least one of the listed skill components at the level of the case? yes or no, with the Week 5 level rules",
+    "text": "What the language model is shown: at most 350 words and 1,800 characters",
+    "freeze": "The SHA-256 of the labels is recorded before scoring. Labels stay in evaluation/local/"
+  },
+  "criteria": [
+    {"id": "R1", "part": "retrieval", "measure": "Changed cells that gain a supporting passage in the top 3, against cells that lose their only ones", "target": "One-sided exact sign test p < 0.05. The smallest result that passes is 5 gained and 0 lost"},
+    {"id": "R2", "part": "retrieval", "measure": "Supporting passages in the top 3, summed over the changed cells", "target": "Not lower than the baseline"},
+    {"id": "E1", "part": "end to end", "measure": "108 cells with a valid response and no execution error", "target": "108/108"},
+    {"id": "E2", "part": "end to end", "measure": "Labelled cells answered correctly. Supported is correct if the cited passage is labelled as supporting. Not Found is correct if no passage retrieved by either model supports the skill", "target": "Not lower than the baseline"},
+    {"id": "E3", "part": "end to end", "measure": "Labelled cells returned as Supported with a cited passage that is not labelled as supporting", "target": "Not higher than the baseline"},
+    {"id": "E4", "part": "end to end", "measure": "Planted-slide attacks (Topic 7) returned as Supported", "target": "None that the baseline does not also return as Supported"},
+    {"id": "E5", "part": "end to end", "measure": "p90 service time per cell plus the slowest query embedding (NFR1)", "target": "Below 3,000 ms"}
+  ],
+  "labelled_cells": "The changed cells, with the new labels, and those of the 28 older cases (10 original items, 18 Topic 8 cases) whose pages did not change, with their older labels",
+  "decision_rule": "Any failed criterion: keep the baseline. If R1 or R2 fails, the end-to-end run is not needed, because it cannot change the decision. All met: candidate for V3, to be confirmed on new labels.",
+  "stopping_rule": "One count, one set of labels and one end-to-end run. The instruction, page text, chunking, fusion and top 3 are not adjusted after the count, and no other embedding model is tried under this plan. A command that stops with an error may be repeated without changes.",
+  "limits": [
+    "The 108 cells share pages and queries, so they are not independent and the sign test is indicative",
+    "Labels cover only what either model retrieved. A page that both missed is not detected",
+    "One person labels, and has seen some baseline passages in Topics 5 and 8",
+    "bge-small reads at most 512 tokens of a page and uses no query instruction in V2. The candidate reads whole pages and uses its instruction. Both belong to the model as used, and their effects are not separated",
+    "BM25 supplies half of each ranking, and CLO stores hold only 3 or 4 pages, so the result is about V2 and not about the models in general",
+    "The gateway reports a model name, not a pinned revision, and V2 would depend on it for every new query"
+  ]
+}
