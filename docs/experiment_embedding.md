@@ -1,6 +1,6 @@
 # Experiment: a Different Embedding Model for V2
 
-**Branch:** `experiment/embedding-model`. **Status:** probe and count finished on 2027-01-02; the author's labels are postponed, so there is no decision yet and the baseline stays. The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/embedding-model`. **Status:** closed on 2027-01-02, before the author's labelling. **Outcome: keep the baseline.** Provisional AI labels showed a small, inconclusive advantage for Qwen3, so this is not an official result under the plan. The evaluated V2 on `main` is unchanged.
 
 **Question.** Does Qwen3-Embedding-4B on the university gateway retrieve better evidence in V2 than BAAI/bge-small-en-v1.5?
 
@@ -36,9 +36,32 @@ The [plan](../config/experiment_embedding_plan.json) was fixed before the first 
 
 The gateway lists the model as `Qwen3-Embedding-4B` (2,560 numbers per text). 51 of the 108 cells changed (CLO 1, Taught 32, Assessed 18), and 18 more have the same pages in another order. 229 passages need labels.
 
-**Provisional AI labels.** The author's labelling is postponed. Until then, an AI assistant (Claude) has labelled the same sheet without seeing which model found a passage. It also wrote this experiment, so it is not independent. Its labels are kept in a separate file, `ai_labels.csv`, and the `provisional` command scores them. They do not count under the plan, which requires the author's labels, and they cannot decide R1 or R2. If the author sees the provisional score before labelling, that must be reported with the final result.
+## Provisional result
+
+The plan requires the author's labels. Instead, an AI assistant (Claude) labelled the 229 passages without seeing which model found them: 66 support the skill and 163 do not, and 42 of these answers were marked as borderline. Claude also wrote this experiment, so it is not an independent labeller. Its answers match the author's older labels on 40 of the 45 passages labelled both times.
+
+| In the 51 changed cells | bge-small | Qwen3 |
+| :--- | ---: | ---: |
+| Cells with at least one supporting passage | 20 | 22 |
+| Supporting passages in the top 3 (R2) | 43 | 50 |
+| Cells where only this model found evidence (R1) | 1 | 3 |
+
+| Criterion | Provisional result | With all 42 borderline labels reversed |
+| :--- | :--- | :--- |
+| R1 | **Not met:** 3 gained, 1 lost, p = 0.31 | **Not met:** 5 gained, 1 lost, p = 0.11 |
+| R2 | Met: 50 against 43 | Met: 57 against 52 |
+| E1 to E5 | Not run | Not run |
+
+- **There was little to gain.** With these labels, either model found evidence in only 23 of the 51 cells, and bge-small already had it in 20 of them. Most of the extra pages that Qwen3 found add evidence to cells that already had some.
+- **The end-to-end run was not done.** Under the plan, it cannot change the decision when R1 fails.
+
+**Why the experiment stops here.** The likely gain is small, and V2 would depend on the university gateway for every new query, while bge-small runs locally. The author's labels could still change R1, so this does not show that Qwen3-Embedding-4B is no better.
+
+**Deviations from the plan.** The labels are not the author's, they were not frozen, and the decision uses a provisional score. The author has seen that score, so any later labelling must report this.
 
 ## How to run
+
+These are the steps of the original plan. The provisional result came from `probe`, `count` and `provisional`, which scores the separate file `ai_labels.csv`.
 
 By hand, in an Open OnDemand session on `ai-gpu-01`, in the repository folder. Only `run` needs the GPU.
 
