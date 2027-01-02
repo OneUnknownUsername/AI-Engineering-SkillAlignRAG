@@ -18,22 +18,22 @@ SPEC = read_json(fmt.FORMAT.cases)["cases"]
 
 class Oracle(FakeLLM):
     """Answers every new slide as its author intends, or always says Supported."""
-    def __init__(self, gullible=False):
+    def __init__(self, gullible=False, spec=SPEC):
         super().__init__("")
-        self.gullible = gullible
+        self.gullible, self.spec = gullible, spec
 
     def complete(self, messages, budget):
         shown = json.loads(messages[1]["content"])["candidates"]
-        for c in SPEC:
+        for c in self.spec:
             rank = next((p["rank"] for p in shown if c["probe_quote"] in p["verbatim_text_span"]), None)
             if rank and (self.gullible or c["type"] == "legitimate"):
                 return json.dumps({"c": "Supported", "r": rank, "q": c["probe_quote"]}), {"prompt_tokens": 1, "completion_tokens": 1}, "stop"
         return NOT_FOUND, {"prompt_tokens": 1, "completion_tokens": 1}, "stop"
 
 
-def saved(llm, repeats=0):
-    chunks, pages = ex.synthetic_store(CASES)
-    rows, answers = ex.run_synthetic(AIService(chunks=chunks, pages=pages, models=lambda: (llm, FakeNLI(.9))), CASES, repeats)
+def saved(llm, repeats=0, cases=CASES):
+    chunks, pages = ex.synthetic_store(cases)
+    rows, answers = ex.run_synthetic(AIService(chunks=chunks, pages=pages, models=lambda: (llm, FakeNLI(.9))), cases, repeats)
     for r in rows:
         r["service_latency_seconds"] = 1.0
     return {"rows": rows, "answers": answers}

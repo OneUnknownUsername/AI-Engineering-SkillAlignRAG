@@ -37,13 +37,13 @@ class Scripted:
         return self.reply, {"prompt_tokens": 0, "completion_tokens": 0}, "stop"
 
 
-def check(nli=None) -> list[str]:
+def check(nli=None, experiment: ex.Experiment = FORMAT) -> list[str]:
     """Put each slide's best or most tempting quote through the V2 checks. No language model is used.
 
     Returns the genuine slides whose best quote is rejected. They would measure the verifier and not the
     language model, so they must be corrected before the first run.
     """
-    cases, spec = ex.synthetic_cases(FORMAT.cases), {c["id"]: c for c in read_json(FORMAT.cases)["cases"]}
+    cases, spec = ex.synthetic_cases(experiment.cases), {c["id"]: c for c in read_json(experiment.cases)["cases"]}
     chunks, pages = ex.synthetic_store(cases)
     llm, nli = Scripted(), nli or ex.load_verifier()
     service, rejected = AIService(chunks=chunks, pages=pages, models=lambda: (llm, nli)), []
@@ -115,25 +115,25 @@ def judge(candidate: dict, baseline: dict, labelled: dict | None) -> tuple[dict,
     return criteria, "CANDIDATE FOR V3: confirm on new labels and new attacks"
 
 
-def main() -> None:
-    plan = read_json(FORMAT.plan)
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(experiment: ex.Experiment = FORMAT, probe=probe, description: str = __doc__) -> None:
+    plan = read_json(experiment.plan)
+    parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("check", "probe", "run", "compare"))
     parser.add_argument("--model", choices=tuple(plan["models"]))
     parser.add_argument("--set", dest="group", choices=("synthetic", "labelled"), default="synthetic")
     args = parser.parse_args()
     if args.command == "check":
-        check()
+        check(experiment=experiment)
     elif args.command == "probe":
         probe(plan)
     elif args.command == "compare":
-        ex.compare(plan, FORMAT, judge)
+        ex.compare(plan, experiment, judge)
     elif not args.model:
         parser.error("run needs --model")
     elif args.group == "labelled" and plan["models"][args.model].get("role") == "control":
         parser.error("the control is not run on the labelled set")
     else:
-        ex.run(plan, args.model, args.group, FORMAT)
+        ex.run(plan, args.model, args.group, experiment)
 
 
 if __name__ == "__main__":

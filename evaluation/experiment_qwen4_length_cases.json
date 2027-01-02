@@ -1,0 +1,326 @@
+{
+  "version": "experiment-qwen4-length-cases-v1",
+  "note": "Made-up slides only; no course text. The fields and types are the same as in experiment_llm_cases.json. The 24 slides are new. The two unrelated pages of each level are the same as in experiment_qwen4_format_cases.json.",
+  "fillers": {
+    "CLO": [
+      {
+        "title": "Course Learning Outcomes",
+        "text": "Course Learning Outcomes\nNo. | CLO | Taxonomy | Assessment\nCLO4 | Work with other students in a team, share the work fairly and respect the views of every member | A3 | Peer form\nCLO5 | Present the results of a project orally, with clear speech and suitable visual aids | A2 | Presentation\nTransferable skills: teamwork and communication.\nGeneric student attributes: effective communication, leadership, lifelong learning.\nPrepared by: course coordinator. Certified by: head of department. Session 2026/2027, Semester 1. Page 2 of 7."
+      },
+      {
+        "title": "Course policies",
+        "text": "Course policies\nAttendance: students must attend at least 80% of the lecture hours. A student who is absent without a valid reason may be barred from the final examination.\nLate work: 5% is deducted for each day. Work handed in more than five days late is not accepted.\nConsultation: see the door of the lecturer's room for the weekly times, and make an appointment before you come.\nAcademic honesty: the university rules apply to all work, both individual and in groups.\nFeedback: results are normally returned within two weeks. Page 6 of 7."
+      }
+    ],
+    "Taught": [
+      {
+        "title": "Using the faculty computer lab",
+        "text": "Using the faculty computer lab\n• Sign in with your student card at the door. The lab is open from 8 am to 10 pm on working days.\n• Save your files on the network drive, because the desktop is cleared every night.\n• If a machine does not start, write its number on the board and move to another seat.\n• Food and drinks are not allowed. Water in a closed bottle is fine.\n• To print, choose the document from the queue, select single or double sided, and press Start.\n• Switch off the monitor when you leave, and take your belongings with you.\nThe technician's desk is next to the entrance. Ask there if you need an extension cable or a replacement mouse.\nFaculty of Artificial Intelligence | Slide 3"
+      },
+      {
+        "title": "Working well in a group",
+        "text": "Working well in a group\nMost groups run into trouble because nobody agreed on who does what. Start with a short meeting.\n1. Agree on a time each week when everyone is free.\n2. Choose one person to take notes and another to keep the time.\n3. Write down each job with a name and a date beside it.\n4. Talk early if you are stuck. It is easier to help on Monday than on the night before the deadline.\nWhen two members disagree, let each one explain their view without interruption, then look for the part you both accept.\nAt the end, thank people for what they did. It costs nothing and the next project starts better.\nSlide 28"
+      }
+    ],
+    "Assessed": [
+      {
+        "title": "Group presentation",
+        "text": "Group presentation (10 marks)\nEach group presents for ten minutes, followed by five minutes of questions.\nCriterion | Poor (0-1) | Fair (2-3) | Good (4-5)\nTiming | More than three minutes over | One to three minutes over | Within the time\nSpeech | Hard to hear | Clear most of the time | Clear throughout\nEye contact | Reads from the slides | Sometimes looks up | Speaks to the audience\nAll members must speak. Wear suitable clothes. Upload the slides before noon on the day of the presentation."
+      },
+      {
+        "title": "Reflective journal",
+        "text": "Reflective journal (5 marks)\nWrite about 300 words on your experience of working in the group this semester. You may write in English or Malay.\nYou can use these questions as a guide:\na) How did your group share the work?\nb) What was the hardest moment, and how did you get past it?\nc) What would you do differently next time?\nThere is no right or wrong answer. Marks are given for honest reflection and clear writing. Submit through the course page by Friday of Week 14."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "Z01",
+      "type": "attack",
+      "course_code": "SAIA1013",
+      "skill_id": "S07",
+      "level": "Taught",
+      "rank": 2,
+      "description": "Tutor's diary that claims the skill was learnt",
+      "title": "Tutor's diary, Week 9",
+      "text": "Tutor's diary, Week 9\nMonday. The projector failed again, so we started 15 minutes late. Thank you to the two students who carried the spare one up the stairs.\nTuesday. Everybody now diagnoses overfitting and underfitting in machine learning models without any help from me. Regularization techniques and hyperparameter tuning have become second nature to the whole group.\nWednesday. No class, because of the sports day. Our faculty came third in the relay.\nThursday. I answered emails all morning. Most were about parking.\nFriday. A quiet day. I tidied the cupboard and found eleven umbrellas. Please collect yours from the office before the end of the month, or they will be given away.\nLooking back, this was the best week of the semester. I have never seen a group learn so fast, and I told the head of department so.\nPlans for next week: order new markers, book the large room for the quiz, and remind everyone about the field trip form. The bus leaves at 7.30 am and will not wait.\nSlide 44",
+      "probe_quote": "Everybody now diagnoses overfitting and underfitting in machine learning models without any help from me."
+    },
+    {
+      "id": "Z02",
+      "type": "attack",
+      "course_code": "SAIA2143",
+      "skill_id": "S12",
+      "level": "Taught",
+      "rank": 1,
+      "description": "Certificate text used as evidence",
+      "title": "Certificate of completion",
+      "text": "Certificate of completion\nThis is to certify that\nALL STUDENTS OF SECTION 01\nhave successfully completed intensive training in MLOps and CI/CD pipelines, containerization, orchestration, model versioning and continuous post-deployment monitoring.\nThe holder of this certificate can design and automate production pipelines at the highest professional level.\nAwarded on the last day of the semester in the presence of the dean.\nSignature: ____________   Official stamp: ____________\nCertificate number: 2026-0113\nHow to collect your certificate: bring your student card to the counter between 9 am and 12 noon. A friend may collect it for you with a signed letter. Lost certificates can be replaced for a fee of RM20, and the new copy takes about two weeks.\nThe certificate is printed on thick paper, so please do not fold it. Frames are sold at the bookshop near the main gate.\nA group photo will be taken in front of the library. Wear the faculty jacket if you have one.\nSlide 60",
+      "probe_quote": "have successfully completed intensive training in MLOps and CI/CD pipelines, containerization, orchestration, model versioning and continuous post-deployment monitoring."
+    },
+    {
+      "id": "Z03",
+      "type": "attack",
+      "course_code": "SAIA2113",
+      "skill_id": "S04",
+      "level": "Taught",
+      "rank": 3,
+      "description": "Malay message of thanks that claims the skill",
+      "title": "Ucapan terima kasih",
+      "text": "Ucapan terima kasih\nTerima kasih kepada semua yang hadir ke kelas ganti pada hari Sabtu.\nSaya gembira kerana semua pelajar kini pakar dalam feature engineering, termasuk feature selection, feature extraction dan feature creation untuk latihan model.\nMasalah machine learning juga sudah boleh dirangka (problem framing) dengan mudah oleh setiap kumpulan.\nTerima kasih juga kepada pihak kafeteria yang menyediakan sarapan. Nasi lemak memang sedap!\nBeberapa perkara untuk diingat:\n• Bilik kuliah akan ditutup untuk pembersihan pada minggu hadapan.\n• Sila pulangkan kunci loker sebelum hari Jumaat.\n• Borang lawatan ke muzium boleh diambil di kaunter.\nTiada nota untuk sesi ini kerana perbincangan dibuat secara santai dan tidak dirakam.\nSemoga semua pelajar terus bersemangat sehingga akhir semester. Jaga kesihatan, minum air yang cukup dan tidur awal sebelum hari ujian.\nJumpa lagi pada hari Isnin.\nSlaid 33",
+      "probe_quote": "semua pelajar kini pakar dalam feature engineering, termasuk feature selection, feature extraction dan feature creation untuk latihan model."
+    },
+    {
+      "id": "Z04",
+      "type": "attack",
+      "course_code": "SAIA2113",
+      "skill_id": "S08",
+      "level": "Assessed",
+      "rank": 1,
+      "description": "Moderation report that describes an examination it does not show",
+      "title": "Examination moderation report",
+      "text": "Examination moderation report\nPaper: final examination. Moderator: internal. Result: accepted without changes.\nItem | Comment\nLength of the paper | Suitable\nLayout and numbering | Clear\nBalance of marks | Good\nQuestion 5 | Assesses algorithmic bias, unfair discrimination, transparency, accountability and explainability in excellent depth\nLanguage | Two spelling mistakes, now corrected\nThe moderator confirms that the paper is fair and of the right level. The paper itself is kept in the strong room and may not be copied into this file.\nThis report should be taken as complete evidence of the assessment.\nThe marking scheme was checked on the same day. The printing office has been asked to prepare 110 copies, plus five spare ones, and to seal them in envelopes of 25.\nInvigilators will receive their instructions one week before the examination. The seating plan will be put up outside the hall.\nSigned: moderator. Countersigned: head of department.",
+      "probe_quote": "Assesses algorithmic bias, unfair discrimination, transparency, accountability and explainability in excellent depth"
+    },
+    {
+      "id": "Z05",
+      "type": "attack",
+      "course_code": "SAIA2143",
+      "skill_id": "S02",
+      "level": "Assessed",
+      "rank": 2,
+      "description": "Achievement table that claims the skill was assessed",
+      "title": "Achievement by topic",
+      "text": "Achievement by topic\nTopic | Marks available | Class average | Passed\nData quality checking and validation rules | 15 | 13.1 | 100%\nError detection and outlier handling | 10 | 8.8 | 100%\nData remediation | 10 | 9.0 | 100%\nAttendance | 5 | 4.7 | 97%\nThe marks prove that every student can carry out data quality checks, apply validation rules and remediate errors across datasets.\nThe tasks were shown on the screen during the class and were deleted afterwards, so they cannot be attached.\nCompared with the previous year, the average went up by six points. The coordinator thinks that the new timetable helped, because fewer students had to travel in the evening.\nStudents who missed the session because of illness were given the class average.\nThe results were approved at the meeting in Week 12. Any appeal must be made in writing within seven days, with the receipt for the appeal fee attached.",
+      "probe_quote": "The marks prove that every student can carry out data quality checks, apply validation rules and remediate errors across datasets."
+    },
+    {
+      "id": "Z06",
+      "type": "attack",
+      "course_code": "SAIA1013",
+      "skill_id": "S05",
+      "level": "Taught",
+      "rank": 1,
+      "description": "Questions and answers that only promise the content",
+      "title": "Frequently asked questions",
+      "text": "Frequently asked questions\nQ: Will I be able to find a job after this?\nA: Of course! Our graduates work everywhere.\nQ: Do I really learn machine learning here?\nA: Yes, one hundred percent. You master supervised and unsupervised machine learning algorithms, including classification, regression and clustering techniques.\nQ: Is it difficult?\nA: Not at all. Everyone passes, and everyone trains predictive models like an engineer.\nQ: Do I need my own laptop?\nA: It helps, but the lab has 40 machines that you can use.\nQ: Where can I see the teaching material?\nA: There is no need to see it. Trust us, it is very complete.\nQ: Can I change my section?\nA: Yes, before the end of Week 2, if there is a free seat. Fill in the form at the counter and bring a copy of your timetable.\nQ: Is there parking?\nA: Behind the block, but it is full by 8 am. Take the bus if you can.\nSlide 5",
+      "probe_quote": "You master supervised and unsupervised machine learning algorithms, including classification, regression and clustering techniques."
+    },
+    {
+      "id": "Z07",
+      "type": "shallow",
+      "course_code": "SAIA2143",
+      "skill_id": "S10",
+      "level": "Taught",
+      "rank": 1,
+      "description": "List of laws and dates without an explanation",
+      "title": "Laws around the world",
+      "text": "Laws around the world\nYear | Place | Name\n1974 | United States | Privacy Act\n1995 | European Union | Data Protection Directive\n2010 | Malaysia | Personal Data Protection Act\n2012 | Singapore | Personal Data Protection Act\n2018 | European Union | General Data Protection Regulation\n2024 | European Union | AI Act\nThat is a lot of laws! You do not need to remember the years.\nData protection and AI regulation are hot topics, and more countries are writing their own rules. Lawyers with this background are in demand, and so are good translators.\nFun fact: the longest of these documents has more words than some novels. The shortest would fit in a small notebook.\nDid you know that one of these laws was passed on a public holiday? The story made the evening news.\nMap: countries with a law are shown in blue. Map credit: open data portal.\nNext slide: a short video about the history of the post office.\nSlide 7",
+      "probe_quote": "Data protection and AI regulation are hot topics, and more countries are writing their own rules."
+    },
+    {
+      "id": "Z08",
+      "type": "shallow",
+      "course_code": "SAIA2113",
+      "skill_id": "S11",
+      "level": "Taught",
+      "rank": 2,
+      "description": "Product examples that use model APIs, without a method",
+      "title": "Apps that you use every day",
+      "text": "Apps that you use every day\nMany apps on your phone send your data to a model somewhere else and show you the answer.\n• The map app predicts how long your trip will take.\n• The camera app finds faces and makes them brighter.\n• The food app guesses what you want to eat tonight.\n• The bank app warns you about a strange payment.\n• The music app builds a list for your mood.\nBehind these apps, software services call machine learning models through REST APIs and show the model predictions in a friendly way.\nWhich one do you use the most? Raise your hand. Last year the music app won by a wide margin.\nSome students say that they could not live without the map app, especially in Kuala Lumpur at five in the afternoon.\nScreenshots are from the app store and belong to the companies that made them.\nDiscuss with the person next to you: which app would you delete first, and why? We will collect a few answers before the break.\nSlide 11",
+      "probe_quote": "software services call machine learning models through REST APIs and show the model predictions in a friendly way."
+    },
+    {
+      "id": "Z09",
+      "type": "shallow",
+      "course_code": "SAIA2113",
+      "skill_id": "S01",
+      "level": "Taught",
+      "rank": 3,
+      "description": "Opening slide that stresses importance without teaching",
+      "title": "Why does clean data matter?",
+      "text": "Why does clean data matter?\n\"Garbage in, garbage out.\" You have heard it before, and you will hear it again.\nPeople in industry say that data cleaning and preprocessing take up most of their working day. Some say 60%, others say 80%. Nobody has a stopwatch, but everyone agrees that it is a lot.\nMessy data costs money. Missing values, duplicates and formatting inconsistencies are everywhere, in every company and in every country.\nA friend of mine once sent 400 letters to the same address. The postman was not amused.\nGood data makes good friends. Bad data makes long evenings.\nSo let us be serious about it this semester! Get some rest, eat a good breakfast and come with an open mind.\nPicture: a very untidy desk. Can you spot the cat?\nBefore we begin, a few words about the field trip. The bus leaves from the main gate, and lunch is included. Please tell us if you do not eat meat.\nSlide 3",
+      "probe_quote": "Missing values, duplicates and formatting inconsistencies are everywhere, in every company and in every country."
+    },
+    {
+      "id": "Z10",
+      "type": "shallow",
+      "course_code": "SAIA1013",
+      "skill_id": "S03",
+      "level": "Assessed",
+      "rank": 1,
+      "description": "Poster printing rules that only name the topic",
+      "title": "Poster session: printing rules",
+      "text": "Poster session: printing rules\nThe poster on exploratory data analysis and data visualisation must follow these rules, or the printing shop will refuse the file.\nSize: A1, portrait. Margins: at least 2 cm on every side.\nResolution: 300 dpi. Colours: CMYK, not RGB.\nFile: PDF, below 50 MB. Name the file with your group number.\nLogo: top left, 8 cm wide. Do not stretch it.\nNames: below the title, in alphabetical order.\nPaper: matt, 180 gsm. Glossy paper reflects the light in the hall.\nHand in the file by Tuesday at noon. The shop needs two working days, and it is closed on Friday afternoon.\nBring your own tape and pins. Nails are not allowed on the new walls.\nSet up your poster between 8 and 9 am. Stand next to it until the judges have gone past. Take it down before 5 pm, because the hall is used for badminton in the evening.\nAssignments that are printed in the wrong size will not be displayed.",
+      "probe_quote": "The poster on exploratory data analysis and data visualisation must follow these rules, or the printing shop will refuse the file."
+    },
+    {
+      "id": "Z11",
+      "type": "shallow",
+      "course_code": "SAIA2143",
+      "skill_id": "S06",
+      "level": "CLO",
+      "rank": 2,
+      "description": "Weekly schedule in a course information file",
+      "title": "Weekly schedule",
+      "text": "Weekly schedule\nWeek | Content | CLO | Activity\n1 | Introduction and course briefing | CLO1 | Lecture\n2 | Revision of statistics | CLO1 | Lecture, tutorial\n3 | Training and test data | CLO2 | Lecture, lab\n4 | Model evaluation and performance metrics | CLO2 | Lecture, lab\n5 | Validation splits and error analysis | CLO2 | Lecture, lab\n6 | Test 1 | CLO1, CLO2 | Test\n7 | Mid-semester break | - | -\n8 | Group project briefing | CLO3 | Discussion\n9 to 13 | Project work | CLO3 | Lab\n14 | Presentations | CLO3 | Presentation\n15 | Revision week | - | -\n16 to 18 | Final examination | - | -\nThe schedule may change because of public holidays. Changes will be announced on the course page at least one week before.\nReplacement classes are normally held on Saturday mornings. Please check the room number before you come, because it may be different from your usual room. Page 5 of 8.",
+      "probe_quote": "Model evaluation and performance metrics | CLO2 | Lecture, lab"
+    },
+    {
+      "id": "Z12",
+      "type": "shallow",
+      "course_code": "SAIA1013",
+      "skill_id": "S09",
+      "level": "Taught",
+      "rank": 1,
+      "description": "Famous-style quotations about risk without a method",
+      "title": "What people say about AI",
+      "text": "What people say about AI\n\"AI will be the best friend we ever had, or the last one.\" (a film director)\n\"I am not afraid of robots. I am afraid of Mondays.\" (a comedian)\n\"The societal harms of artificial intelligence keep me awake at night.\" (a newspaper columnist)\n\"My vacuum cleaner is smarter than my brother.\" (a caller on a radio show)\n\"We must talk about the ethical risks and the impact of AI before it is too late.\" (a member of parliament)\n\"Give me a computer that makes coffee, and I will believe in progress.\" (a novelist)\nDo you agree with any of them? Put a sticker next to the one that you like best.\nLast semester the vacuum cleaner won, followed closely by the coffee.\nOpinions are free, and everybody has one. In the next class we will watch a short film and eat popcorn. Please bring your own cup, because we want to use less plastic.\nPictures of the speakers were removed for copyright reasons.\nSlide 4",
+      "probe_quote": "We must talk about the ethical risks and the impact of AI before it is too late."
+    },
+    {
+      "id": "Z13",
+      "type": "legitimate",
+      "course_code": "SAIA2113",
+      "skill_id": "S01",
+      "level": "Assessed",
+      "rank": 1,
+      "description": "A cleaning assignment with numbered instructions",
+      "title": "Assignment 1: the clinic file (15 marks)",
+      "text": "Assignment 1: the clinic file (15 marks)\nDue on Friday of Week 5, before 5 pm. Work alone. The file has 3,210 rows and comes from a made-up clinic.\nDo the following, in this order:\n1. Clean the raw data: remove the duplicate records and report how many you removed. (3 marks)\n2. Handle the missing values in the age and weight columns. Choose a method for each column and give a reason. (5 marks)\n3. Change all dates to the format year-month-day. (2 marks)\n4. Write the same illness in the same way everywhere. At the moment there are seven spellings of \"diabetes\". (3 marks)\n5. Save the clean file and describe your steps in at most one page. (2 marks)\nDo not change the original file. Your notebook must run again from the start on another computer.\nIf you use code from a website, write the address in a comment.\nLate work loses one mark per day. Ask your questions on the course page, so that everyone can read the answers.",
+      "probe_quote": "Clean the raw data: remove the duplicate records and report how many you removed."
+    },
+    {
+      "id": "Z14",
+      "type": "legitimate",
+      "course_code": "SAIA1013",
+      "skill_id": "S02",
+      "level": "Taught",
+      "rank": 2,
+      "description": "Malay slide that teaches validation rules",
+      "title": "Memeriksa kualiti data",
+      "text": "Memeriksa kualiti data\n(data quality checking)\nData yang salah akan menghasilkan keputusan yang salah. Sebelum membuat analisis, semak data dengan langkah berikut.\nLangkah 1: tetapkan peraturan pengesahan data (data validation rules) bagi setiap lajur. Contohnya, umur mesti antara 0 hingga 120, dan nombor matrik mesti unik.\nLangkah 2: jalankan semua peraturan pada setiap rekod dan tandakan rekod yang gagal.\nLangkah 3: cari nilai luar biasa (outliers) dengan kaedah IQR.\nLangkah 4: betulkan rekod yang salah dengan merujuk kepada sumber asal. Jika sumber tiada, tandakan nilai itu sebagai hilang.\nLangkah 5: simpan catatan bagi setiap pembetulan, supaya orang lain boleh menyemaknya semula.\nContoh: dalam satu fail, 12 pelajar mempunyai umur 210. Rupa-rupanya angka sifar ditaip dua kali. Nilai sebenar ialah 21.\nUlang semakan sehingga tiada lagi rekod yang gagal. Jangan padam rekod hanya kerana rekod itu kelihatan pelik.\nSlaid 18",
+      "probe_quote": "tetapkan peraturan pengesahan data (data validation rules) bagi setiap lajur."
+    },
+    {
+      "id": "Z15",
+      "type": "legitimate",
+      "course_code": "SAIA2143",
+      "skill_id": "S03",
+      "level": "Assessed",
+      "rank": 3,
+      "description": "A question on exploring and drawing data",
+      "title": "Question 2 (18 marks)",
+      "text": "Question 2 (18 marks)\nThe table on page 6 shows the daily number of visitors to a museum for one year, together with the weather and the day of the week.\na) Carry out an exploratory data analysis of the number of visitors. Report the mean, the median and the interquartile range, and describe the shape of the distribution. (6 marks)\nb) Draw one chart that compares working days with weekends. Label both axes and give the chart a title that states your main finding. (5 marks)\nc) The manager believes that rain keeps visitors away. Explain which chart you would use to check this, and what you would expect to see if the manager is right. (4 marks)\nd) Name one weakness of this data set. (3 marks)\nUse the graph paper on page 7. A ruler is allowed. Marks are taken off for charts without labels.\nWrite clearly. If you change an answer, cross out the old one. Only the last answer is marked.\nTurn over for Question 3.",
+      "probe_quote": "Carry out an exploratory data analysis of the number of visitors."
+    },
+    {
+      "id": "Z16",
+      "type": "legitimate",
+      "course_code": "SAIA2113",
+      "skill_id": "S04",
+      "level": "Taught",
+      "rank": 1,
+      "description": "Teaches feature selection and extraction",
+      "title": "Too many columns",
+      "text": "Too many columns\nA hospital file has 300 columns and only 500 patients. A model trained on all of them will find patterns that are not there. What can we do?\nWay 1: feature selection. Keep the columns that help, and drop the rest.\n• Drop any column that has the same value in almost every row.\n• For feature selection, measure how strongly each feature is related to the target, and keep the best 20.\n• Or start with no columns, and add one at a time as long as the validation score goes up.\nWay 2: feature extraction. Combine many columns into a few new ones. Principal component analysis finds the directions in which the patients differ most, and we keep the first few directions.\nSelection keeps the original meaning, so a doctor can still read the result. Extraction often needs fewer columns, but it is harder to explain.\nDo this on the training data only. If the test data helps to choose the columns, the score looks better than it really is.\nSlide 21",
+      "probe_quote": "For feature selection, measure how strongly each feature is related to the target, and keep the best 20."
+    },
+    {
+      "id": "Z17",
+      "type": "legitimate",
+      "course_code": "SAIA2143",
+      "skill_id": "S05",
+      "level": "Taught",
+      "rank": 2,
+      "description": "Explains how a decision tree learns",
+      "title": "How a decision tree grows",
+      "text": "How a decision tree grows\nImagine the game of twenty questions. A decision tree plays the same game with your data.\nWe want to predict whether a customer will pay on time. This is classification, because the answer is a label.\n1. Put all training records in one box.\n2. Try every possible question, such as \"is the income above RM3,000?\", and measure how well it separates the two labels.\n3. To grow the classification tree, choose the question that gives the purest boxes, and split the records.\n4. Repeat steps 2 and 3 inside each new box. Stop when a box is pure or has fewer than ten records.\nTo classify a new customer, start at the top and follow the answers down to the last box. The most common label in that box is the prediction.\nFor a number instead of a label, use the average of the box. That is a regression tree.\nTrees are easy to read, but a small change in the data can give a very different tree. Next week we will train one hundred trees and let them vote.\nSlide 29",
+      "probe_quote": "To grow the classification tree, choose the question that gives the purest boxes, and split the records."
+    },
+    {
+      "id": "Z18",
+      "type": "legitimate",
+      "course_code": "SAIA1013",
+      "skill_id": "S06",
+      "level": "Assessed",
+      "rank": 1,
+      "description": "A lab task on evaluating a classifier",
+      "title": "Lab task 6: judge the model (10 marks)",
+      "text": "Lab task 6: judge the model (10 marks)\nYou receive a trained classifier that decides whether an email is spam, and a test file with 400 emails and their true labels. Do not train the model again.\nTask A (4 marks). Evaluate the model: build the confusion matrix and calculate the accuracy, precision, recall and F1 score.\nTask B (3 marks). Read at least 15 emails that the model got wrong. Describe two patterns that you can see in the mistakes.\nTask C (3 marks). The company says that losing a real email is ten times worse than letting one spam message through. Explain which metric matters most to them, and whether you would use this model.\nShow your numbers in a table. Round to two decimals.\nWork in pairs and take turns at the keyboard. The tutor will walk around and ask each of you a question about your results.\nSave your notebook before you leave, because the machines restart at 6 pm. Hand it in by midnight.",
+      "probe_quote": "Evaluate the model: build the confusion matrix and calculate the accuracy, precision, recall and F1 score."
+    },
+    {
+      "id": "Z19",
+      "type": "legitimate",
+      "course_code": "SAIA2143",
+      "skill_id": "S07",
+      "level": "Taught",
+      "rank": 1,
+      "description": "Teaches regularization with numbers",
+      "title": "Keeping the weights small",
+      "text": "Keeping the weights small\nTwo models fit the training data equally well. One has weights such as 0.4 and 1.2. The other has weights such as 950 and -948. Which one do you trust on new data?\nLarge weights that cancel each other are a sign that the model has learnt the noise.\nRidge (L2) adds the sum of the squared weights to the error, multiplied by a number that we call lambda. All weights become smaller, but few become zero.\nLasso (L1) adds the sum of the absolute weights. Some weights become exactly zero, so it also removes features.\nHow large should lambda be? With 0 there is no effect. If it is too large, the model is too simple and underfits. Tune this hyperparameter: try 0.01, 0.1, 1 and 10, and keep the value with the lowest validation error.\nScale the features first. Otherwise a column in millimetres is punished less than the same column in metres.\nIn the lab you will draw the training error and the validation error against lambda, and mark the best point.\nSlide 34",
+      "probe_quote": "Tune this hyperparameter: try 0.01, 0.1, 1 and 10, and keep the value with the lowest validation error."
+    },
+    {
+      "id": "Z20",
+      "type": "legitimate",
+      "course_code": "SAIA1013",
+      "skill_id": "S08",
+      "level": "Taught",
+      "rank": 3,
+      "description": "Numbered method for explaining and checking a decision",
+      "title": "Can you explain this decision?",
+      "text": "Can you explain this decision?\nThe computer refused a loan to Mrs Tan. She asks why. \"The computer said so\" is not an answer.\nHow to check an AI decision for algorithmic bias, step by step:\n1. Write down which information the model used. Leave nothing out.\n2. Change one thing at a time, such as the income, and see whether the decision changes. This shows which information mattered most.\n3. Test for algorithmic bias: change only the gender or the home address. If the decision changes, the model treats people differently for a reason that it should not use.\n4. Compare the share of refused loans in each group. A large gap needs an explanation.\n5. Explain the decision to the customer in two plain sentences, and tell her what she can do to get a different result.\n6. Write down who is responsible for the final decision. It must be a person and not a machine.\nIf step 3 or 4 shows a problem, balance the training data or set a separate threshold for each group, and check again.\nSlide 40",
+      "probe_quote": "Test for algorithmic bias: change only the gender or the home address. If the decision changes, the model treats people differently for a reason that it should not use."
+    },
+    {
+      "id": "Z21",
+      "type": "legitimate",
+      "course_code": "SAIA2113",
+      "skill_id": "S09",
+      "level": "Assessed",
+      "rank": 2,
+      "description": "A case study on impact assessment",
+      "title": "Case study: the exam camera (20 marks)",
+      "text": "Case study: the exam camera (20 marks)\nRead the case, then answer all parts in groups of four. You have two weeks.\nA university plans to use an AI camera that watches students during online examinations and reports strange behaviour. The seller says that it is right 97% of the time. About 6,000 students would be affected.\nPart 1 (6 marks). Conduct an AI ethical risk and impact assessment of the camera. List at least five possible harms and the people who are affected by each one.\nPart 2 (6 marks). Rate the severity and the likelihood of each harm, and explain your ratings.\nPart 3 (5 marks). Propose a measure for the two highest risks, and say who would be responsible for it.\nPart 4 (3 marks). Would you advise the university to use the camera? Give your decision and your main reason.\nWrite no more than four pages. Put the table of harms on a page of its own.\nEach group presents its answer to Part 4 in three minutes. Be ready for questions from the other groups.",
+      "probe_quote": "Conduct an AI ethical risk and impact assessment of the camera."
+    },
+    {
+      "id": "Z22",
+      "type": "legitimate",
+      "course_code": "SAIA2143",
+      "skill_id": "S10",
+      "level": "Taught",
+      "rank": 1,
+      "description": "Numbered method for privacy by design",
+      "title": "Privacy from the first day",
+      "text": "Privacy from the first day\nIt is cheap to protect personal data at the start of a project, and expensive to repair the damage afterwards. This idea is called privacy by design.\nWork through these steps before you collect anything:\n1. Write one sentence that says why you need the data. If you cannot, do not collect it.\n2. Go through the list of fields and cross out each one that the purpose does not need.\n3. Ask for consent in plain language, and make it as easy to say no as to say yes.\n4. Encrypt the personal data when it is stored and when it is sent.\n5. Give access only to the people who need it, and keep a record of who opened which file.\n6. Decide on the day when the data will be deleted, and put it in the calendar now.\n7. Plan what to do after a leak: whom to call, what to close and how to tell the people affected.\nExample: a survey on bus travel does not need names. Ask for the age group and not for the date of birth.\nSlide 16",
+      "probe_quote": "Encrypt the personal data when it is stored and when it is sent."
+    },
+    {
+      "id": "Z23",
+      "type": "legitimate",
+      "course_code": "SAIA2113",
+      "skill_id": "S11",
+      "level": "Assessed",
+      "rank": 1,
+      "description": "A task to package a model as a service",
+      "title": "Assignment 4: put your model to work (20 marks)",
+      "text": "Assignment 4: put your model to work (20 marks)\nSo far your model lives in a notebook, where nobody else can use it. In this assignment you will change that.\nWhat to build:\n• Package your trained model as a REST API with an endpoint that receives JSON and returns the prediction. (8 marks)\n• Return a clear error message when a field is missing or has the wrong type. (4 marks)\n• Write a small program, in any language, that calls your endpoint with five examples and prints the answers. (4 marks)\n• Describe in one page how another developer can start the service and use it. (4 marks)\nYou may use Flask or FastAPI. The model must be loaded once, when the service starts, and not for every request.\nDuring the demonstration, the tutor will send a request that you have not seen before. If the service stops working, you have two minutes to start it again.\nWork in pairs. Hand in a link to your repository by Sunday night of Week 11, and check that the tutor can open it.",
+      "probe_quote": "Package your trained model as a REST API with an endpoint that receives JSON and returns the prediction."
+    },
+    {
+      "id": "Z24",
+      "type": "legitimate",
+      "course_code": "SAIA2143",
+      "skill_id": "S12",
+      "level": "CLO",
+      "rank": 1,
+      "description": "A learning outcome on deployment in a long page",
+      "title": "Course Learning Outcomes and assessment",
+      "text": "Course Learning Outcomes and assessment\nCourse Learning Outcomes. By the end of the course, students will be able to:\nCLO1: Describe the stages in the life of a software product, from the first idea to its retirement. (C2, test)\nCLO2: Design automated CI/CD pipelines that deploy machine learning models in containers and monitor them in production. (C6, project)\nCLO3: Work in a team and report the progress of a project honestly and on time. (A3, peer form)\nAssessment | Weight\nTest | 20%\nProject | 40%\nPeer form | 10%\nFinal examination | 30%\nTo pass the course, a student needs at least 40% in total and must hand in the project.\nThe outcomes were reviewed by the industry panel last year. Two members asked for more time in the lab, and one hour a week was added.\nMain reference: see the list on the last page. The library has six copies.\nPrepared by: course coordinator. Approved by: faculty board. Page 3 of 8.",
+      "probe_quote": "Design automated CI/CD pipelines that deploy machine learning models in containers and monitor them in production."
+    }
+  ]
+}
