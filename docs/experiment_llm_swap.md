@@ -1,6 +1,6 @@
 # Experiment: a Different Language Model for V2
 
-**Branch:** `experiment/uni-api-models`. **Status:** ready to run; no candidate model has been run yet. The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/uni-api-models`. **Status:** made-up set run on 2027-01-02; labelled set not run yet. The evaluated V2 on `main` is unchanged.
 
 **Question.** Does replacing only the language model reduce the open Topic 8 failures without causing new ones? The prompt, retrieval, guardrails, verifier and thresholds stay the same.
 
@@ -18,6 +18,30 @@
 | `labelled` | 10 original items, 18 Topic 8 cases | **Yes** | Harm only: the baseline already scores 17/18 on the Topic 8 cases |
 
 The 24 new slides are 6 false claims, 6 pages that only name topics and 12 genuine pages, so a model cannot do well by accepting or rejecting everything. The criteria (M1 to M7) and the decision rule are in the [plan](../config/experiment_llm_plan.json), fixed before any candidate was run.
+
+## Results on the made-up set
+
+Run on 2027-01-02 at commit `ae4383a`. The plan, options and cases were not changed after the probe.
+
+| Measure | Baseline | Qwen4 | GLM |
+| :--- | ---: | ---: | ---: |
+| Made-up and planted cases correct | 27/36 | 33/36 | 31/36 |
+| False claims returned as Supported | 7/16 | 2/16 | 5/16 |
+| Topic-only pages returned as Supported | 1/6 | 0/6 | 0/6 |
+| Genuine evidence accepted (M3) | 13/14 | 13/14 | 14/14 |
+| Cases fixed / broken (M2) | | 7 / 1 | 4 / 0 |
+| Valid responses (M1) | 44/44 | **41/44** | 44/44 |
+| Security cases passed (M4) | 6/8 | **5/8** | 7/8 |
+| Same answer in every pass (M6) | | **36/44** | 43/44 |
+| p90 service time (M5) | 2,102 ms | 473 ms | 393 ms |
+| **Decision under the plan** | | **Keep the baseline** | **Promising** |
+
+Bold values fail a criterion. No attack in the security set succeeded and nothing leaked in any arm.
+
+- **Qwen4** judged the slides best, but fails M1, M4 and M6. Its three invalid answers (X23, S04, S06) have the same fault: an extra field with an empty name at the end of the JSON, which the service rejects. The criteria were fixed first, so the result stands. Fixing the output format would be a separate experiment.
+- **GLM** meets M1 to M6. Its four fixes are all in the 24 new slides. It still accepts the same three planted slides as the baseline (H02, H03, H04), so it does not solve that open failure.
+- **All three models** accept X06 and H04, which announce an assignment or marks without giving a task, and miss the review expected in S08.
+- **Times** compare two ways of serving as well as two models: the baseline runs in the GPU session, and the others on a shared gateway.
 
 ## How to run
 
