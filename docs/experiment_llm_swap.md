@@ -21,7 +21,7 @@ The 24 new slides are 6 false claims, 6 pages that only name topics and 12 genui
 
 ## Results on the made-up set
 
-Run on 2027-01-02 at commit `ae4383a`. The plan, options and cases were not changed after the probe.
+Run on 2027-01-02 at commit `ae4383a`. The plan, options and cases were not changed after the probe. Every answer is in the [results file](../evaluation/experiment_llm_results.csv), and the totals and decisions are in the [run record](../config/experiment_llm_run.json).
 
 | Measure | Baseline | Qwen4 | GLM |
 | :--- | ---: | ---: | ---: |
