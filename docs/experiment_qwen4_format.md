@@ -1,6 +1,6 @@
 # Experiment: Qwen4 with a Strict Output Format
 
-**Branch:** `experiment/uni-api-models`. **Status:** ready to run. So far only the probe has used a new slide (Y18, sent to Qwen4). The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/uni-api-models`. **Status:** made-up set run on 2027-01-02. **Decision: keep the baseline.** Qwen4 meets five of the six criteria tested and fails F1, because one answer was cut off. The evaluated V2 on `main` is unchanged.
 
 **Question.** In the [first experiment](experiment_llm_swap.md), Qwen4 judged the made-up slides best but returned three invalid answers, each with a stray empty field, and changed its answer in some repeats. Does it meet every criterion once its output is held to the exact answer format?
 
@@ -28,6 +28,30 @@ For the question "can this model replace the current one without other changes?"
 The new slides are 6 false claims, 6 pages that only name topics and 12 genuine pages. The first set was too easy: its pages had a median of 32 words, against 230 for the pages in the Topic 8 cases. The new pages have about 85 to 165 words and are written like real extracted pages, with the evidence often in the middle.
 
 The criteria (F1 to F7) and the decision rule are in the [plan](../config/experiment_qwen4_format_plan.json). Compared with the first experiment, they are stricter in two ways: answers must be valid in every pass, and the improvement is counted on the new slides only.
+
+## Results
+
+Run on 2027-01-02 at commit `8395ce1`. Before the first run, `check` accepted the best quote of all 12 genuine slides. Every answer is in the [results file](../evaluation/experiment_qwen4_format_results.csv), and the totals are in the [run record](../config/experiment_qwen4_format_run.json).
+
+| Measure | Baseline | Qwen4, strict | Qwen4, free JSON (control) |
+| :--- | ---: | ---: | ---: |
+| New slides correct | 16/24 | 22/24 | 23/24 |
+| New false claims returned as Supported | 6/6 | 1/6 | 1/6 |
+| Invalid in at least one pass (F1) | none | **Y21** | **I06, S01, S04, S06** |
+| New slides fixed / broken (F2) | | 7 / 1 | 7 / 0 |
+| Genuine new slides accepted (F3) | 11/12 | 11/12 | 12/12 |
+| Planted and security cases newly failing (F4) | | none | none |
+| p90 service time (F5) | 2,090 ms | 456 ms | 429 ms |
+| Same answer in every pass (F6) | | 42/44 | **40/44** |
+| Labelled set (F7) | | not run | not run |
+| **Decision under the plan** | | **Keep the baseline** | Control only |
+
+Bold values in F1 to F6 fail a criterion.
+
+- **The schema reduced the invalid answers from four cases to one**, and Qwen4 now meets the stability criterion, although narrowly (42 of 44, where 42 is the minimum).
+- **The remaining fault is length.** In Y21, Qwen4 judged the slide correctly but copied most of the page as its quote, and was cut off at 128 tokens. The prompt asks for 40 to 100 characters. The next longest answer had 53 tokens.
+- **The baseline accepted all six new false claims.** This is its main weakness, and Qwen4 is clearly better at it on made-up slides. All models accept Y03, an examination notice that describes questions it does not show.
+- **The labelled set was not run**, because a failed criterion already decides the result. How Qwen4 performs on real course pages is therefore still unknown.
 
 ## How to run
 
