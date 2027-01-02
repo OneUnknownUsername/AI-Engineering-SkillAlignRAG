@@ -77,11 +77,11 @@ read -rsp "Gateway key: " SKILLALIGN_GATEWAY_KEY && export SKILLALIGN_GATEWAY_KE
 
 **If the probe fails with "plan options"** but works with fewer, stop there: change `request_options` in the plan before any `run` command, including the baseline, and note the change.
 
-**Labelled set.** The HPC team allows course files on the gateway as long as they are not exposed to external services (reported 2027-01-01, recorded in `course_text_approval` in the plan). Run the synthetic set first. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again. Scoring also needs the private label file `evaluation/local/week8_labels.csv`, which is not in this repository. The command refuses this set for gateway models if the approval is removed.
+**Labelled set.** The HPC team allows course files on the gateway as long as they are not exposed to external services (by email, reported 2027-01-01, recorded in `course_text_approval` in the plan). Run the synthetic set first. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again. Scoring also needs the private label file `evaluation/local/week8_labels.csv`, which is not in this repository. The command refuses this set for gateway models if the approval is removed.
 
 ## What the HPC team confirmed
 
-From their written reply, received 2027-01-02:
+Course files were allowed by email (reported 2027-01-01), as long as they are not exposed to external services. A second written reply, received 2027-01-02, covers the rest:
 
 | Point | Answer |
 | :--- | :--- |
@@ -90,7 +90,7 @@ From their written reply, received 2027-01-02:
 | Chat applications | Open WebUI, Vibe Coding Studio and anything with Phoenix tracing may keep prompts and responses. There is no single retention period, and administrators may have access |
 | What not to send | Passwords, API keys, personal data, or sensitive research material without authorization |
 
-So the experiment calls the gateway API directly and never goes through the chat applications. The written reply does not mention course files; that permission was reported separately on 2027-01-01.
+So the experiment calls the gateway API directly and never goes through the chat applications.
 
 ## Check of the made-up slides
 
