@@ -51,7 +51,7 @@ Bold values in F1 to F6 fail a criterion.
 - **The schema reduced the invalid answers from four cases to one**, and Qwen4 now meets the stability criterion, although narrowly (42 of 44, where 42 is the minimum).
 - **The remaining fault is length.** In Y21, Qwen4 judged the slide correctly but copied most of the page as its quote, and was cut off at 128 tokens. The prompt asks for 40 to 100 characters. The next longest answer had 53 tokens.
 - **The baseline accepted all six new false claims.** This is its main weakness, and Qwen4 is clearly better at it on made-up slides. All models accept Y03, an examination notice that describes questions it does not show.
-- **The labelled set was not run**, because a failed criterion already decides the result. How Qwen4 performs on real course pages is therefore still unknown.
+- **The labelled set was not run**, because a failed criterion already decides the result. How Qwen4 performs on real course pages was tested in the [third experiment](experiment_qwen4_length.md).
 
 ## How to run
 

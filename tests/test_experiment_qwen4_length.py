@@ -14,9 +14,9 @@ CASES = ex.synthetic_cases(length.LENGTH.cases)
 SPEC = read_json(length.LENGTH.cases)["cases"]
 
 
-def test_earlier_experiments_are_unchanged():
-    """The inputs of both finished experiments still have the hash stored with their results."""
-    for experiment in (ex.SWAP, fmt.FORMAT):
+def test_finished_experiments_are_unchanged():
+    """The inputs of the three finished experiments still have the hash stored with their results."""
+    for experiment in (ex.SWAP, fmt.FORMAT, length.LENGTH):
         record = read_json(experiment.record)
         assert {m["record"]["inputs_sha256"] for m in record["models"].values()} == {ex.inputs_sha(experiment)}
 

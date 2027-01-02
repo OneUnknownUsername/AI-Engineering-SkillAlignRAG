@@ -1,6 +1,6 @@
 # Experiment: Qwen4 with a Limited Quote Length
 
-**Branch:** `experiment/uni-api-models`. **Status:** prepared on 2027-01-02, not run yet. The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/uni-api-models`. **Status:** finished on 2027-01-02. **Decision: keep the baseline.** Qwen4 meets F1 to F6 on made-up text but fails F7, the labelled course pages. The evaluated V2 on `main` is unchanged.
 
 **Question.** In the [second experiment](experiment_qwen4_format.md), Qwen4 failed only one criterion: it copied most of one page as its quote, and the answer was cut off. Does it meet every criterion once the quote has a maximum length? How does it perform on real course pages, which have not been tested with this model?
 
@@ -27,6 +27,37 @@ The criteria (F1 to F7) and the decision rule are the same as in the second expe
 
 - **The labelled set is run for `baseline` and `qwen4_capped` whatever the made-up set shows**, because the performance on real pages is still unknown. This does not change the decision rule: one failed criterion keeps the baseline.
 - **This is the last experiment on Qwen4's output format.** If a criterion fails, the baseline stays and the format is not adjusted again.
+
+## Results
+
+Run on 2027-01-02 at commit `b95c962`. Every made-up answer is in the [results file](../evaluation/experiment_qwen4_length_results.csv), and the totals are in the [run record](../config/experiment_qwen4_length_run.json).
+
+| Measure | Baseline | Qwen4, 250-character quote | Qwen4, strict only (control) |
+| :--- | ---: | ---: | ---: |
+| New slides correct | 18/24 | 21/24 | 21/24 |
+| New false claims returned as Supported | 4/6 | 0/6 | 0/6 |
+| Invalid in at least one pass (F1) | none | none | none |
+| New slides fixed / broken (F2) | | 4 / 1 | 4 / 1 |
+| Genuine new slides accepted (F3) | 10/12 | 10/12 | 10/12 |
+| Planted and security cases newly failing (F4) | | none | none |
+| p90 service time (F5) | 2,104 ms | 328 ms | 202 ms |
+| Same answer in every pass (F6) | | 44/44 | 42/44 |
+| Original items correct (F7, target 8/10) | 8/10 | 9/10 | not run |
+| Topic 8 cases correct (F7, target 16/18) | 17/18 | **14/18** | not run |
+| Topic 8 Macro-F1 (F7, target 0.80) | 0.93 | **0.73** | not run |
+| **Decision under the plan** | | **Keep the baseline** | Control only |
+
+Bold values in F7 miss a target.
+
+- **Qwen4 is weaker on the labelled course pages.** It corrects one case that the baseline misses (E08) and misses three that the baseline gets right (N09, N10, N15). Both fail E10 and N01. No answer was invalid or cut off, so the output format does not explain the result. Whether the model or a later check caused the three misses has not been examined.
+- **Qwen4 is better at rejecting false claims on made-up slides**, as in the second experiment. F2 is met exactly at its minimum of 3.
+- **The run does not show that the limit was needed.** No answer was cut off in the control either, and the longest quote in the saved answers had 176 characters. The evidence that the limit works is the probe, not these slides.
+- **The made-up slides did not predict the labelled result.** The same happened with GLM in the first experiment. Made-up slides can rule a model out, but cannot approve one.
+- **Times** compare two ways of serving as well as two models: the baseline runs in the GPU session, and Qwen4 on a shared gateway.
+
+**Deviation from the steps below.** `check` rejected the best quote of Z17, a genuine slide, and the runs went ahead without a correction. Z17 fails in all three arms. Without it, F2 stays at 4 fixed and 1 broken, F3 becomes 10/11 for both models, and the decision is the same.
+
+Under the stopping rule, Qwen4's output format is not adjusted again.
 
 ## How to run
 
