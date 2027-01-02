@@ -164,8 +164,9 @@ class AuditContext:
     llm: Any
 
 
-def prepare_audit(output: Path, config: AuditConfig) -> tuple[AuditContext, dict]:
-    """Load the course artifacts and models once; return the context and an empty results record."""
+def prepare_audit(output: Path, config: AuditConfig, models: tuple | None = None) -> tuple[AuditContext, dict]:
+    """Load the course artifacts and models once; return the context and an empty results record.
+    `models` is an already loaded (NLI verifier, LLM service) pair, kept by the dashboard between uploads."""
     # Fail early on absent artifacts, before loading multi-GB weights.
     catalog = read_json(output / 'course_catalog_manifest.json')
     skills = read_json(output / 'industry_skills_benchmark.json')
@@ -191,8 +192,9 @@ def prepare_audit(output: Path, config: AuditConfig) -> tuple[AuditContext, dict
     startup = perf_counter()
     retriever = Retriever(output, offline=config.offline)
     # NLI first so the LLM placement reserves its actual occupied GPU memory.
-    verifier = CitationSpanVerifier(lookup, NLIVerifier(config))
-    llm = LLMJudgementService(config)
+    nli = models[0] if models else NLIVerifier(config)
+    verifier = CitationSpanVerifier(lookup, nli)
+    llm = models[1] if models else LLMJudgementService(config)
     version = code_version()
     if version['uncommitted_code_changes']:
         logging.warning('Uncommitted code changes will be recorded in the results: %s', version['changed_paths'])
