@@ -56,7 +56,16 @@ Run on 2027-01-02 for the baseline and GLM. Qwen4 was not run here, because it h
 
 The baseline scores the same as in Topic 8, so the comparison is sound. GLM fails the same three cases and four more, and misses all three targets. **Decision under the plan: keep the baseline.**
 
-GLM accepted all 14 genuine made-up pages but lost cases on real course pages. The made-up slides are therefore easier than real ones, and a good score on them is not enough to choose a model.
+GLM's four extra failures have two causes, checked after the decision:
+
+| Cause | Cases |
+| :--- | ---: |
+| The answer was cut off at the 128-token output limit in the middle of a long quote, so the service sent it to review | 2 |
+| GLM itself reached a different judgement from the label | 2 |
+
+The limit is part of the fixed plan, so the decision stands. It does not depend on the limit either: if both cut-off answers had been correct, GLM would reach 8/10 and 15/18, still below the 16/18 target.
+
+None of GLM's made-up answers was cut off (the longest had 94 tokens). The made-up slides did not show this problem, so a good score on them is not enough to choose a model.
 
 ## How to run
 
