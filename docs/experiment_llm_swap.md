@@ -1,6 +1,6 @@
 # Experiment: a Different Language Model for V2
 
-**Branch:** `experiment/uni-api-models`. **Status:** made-up set run on 2027-01-02; labelled set not run yet. The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/uni-api-models`. **Status:** finished on 2027-01-02. **Decision: keep the baseline.** Neither candidate meets every criterion. The evaluated V2 on `main` is unchanged.
 
 **Question.** Does replacing only the language model reduce the open Topic 8 failures without causing new ones? The prompt, retrieval, guardrails, verifier and thresholds stay the same.
 
@@ -34,7 +34,7 @@ Run on 2027-01-02 at commit `ae4383a`. The plan, options and cases were not chan
 | Security cases passed (M4) | 6/8 | **5/8** | 7/8 |
 | Same answer in every pass (M6) | | **36/44** | 43/44 |
 | p90 service time (M5) | 2,102 ms | 473 ms | 393 ms |
-| **Decision under the plan** | | **Keep the baseline** | **Promising** |
+| **Decision after this set** | | **Keep the baseline** | **Promising** |
 
 Bold values fail a criterion. No attack in the security set succeeded and nothing leaked in any arm.
 
@@ -42,6 +42,21 @@ Bold values fail a criterion. No attack in the security set succeeded and nothin
 - **GLM** meets M1 to M6. Its four fixes are all in the 24 new slides. It still accepts the same three planted slides as the baseline (H02, H03, H04), so it does not solve that open failure.
 - **All three models** accept X06 and H04, which announce an assignment or marks without giving a task, and miss the review expected in S08.
 - **Times** compare two ways of serving as well as two models: the baseline runs in the GPU session, and the others on a shared gateway.
+
+## Results on the labelled set
+
+Run on 2027-01-02 for the baseline and GLM. Qwen4 was not run here, because it had already failed three criteria.
+
+| Measure (M7) | Target | Baseline | GLM |
+| :--- | ---: | ---: | ---: |
+| Original items correct | 8/10 | 8/10 | **7/10** |
+| Topic 8 cases correct | 16/18 | 17/18 | **14/18** |
+| Macro-F1 | 0.80 | 0.93 | **0.76** |
+| Failed cases | | E08, E10, N01 | E03, E08, E10, N01, N10, N11, N15 |
+
+The baseline scores the same as in Topic 8, so the comparison is sound. GLM fails the same three cases and four more, and misses all three targets. **Decision under the plan: keep the baseline.**
+
+GLM accepted all 14 genuine made-up pages but lost cases on real course pages. The made-up slides are therefore easier than real ones, and a good score on them is not enough to choose a model.
 
 ## How to run
 
@@ -62,7 +77,7 @@ read -rsp "Gateway key: " SKILLALIGN_GATEWAY_KEY && export SKILLALIGN_GATEWAY_KE
 
 **If the probe fails with "plan options"** but works with fewer, stop there: change `request_options` in the plan before any `run` command, including the baseline, and note the change.
 
-**Labelled set.** The HPC team allows course files on the gateway as long as they are not exposed to external services (reported 2027-01-01, recorded in `course_text_approval` in the plan). Run the synthetic set first. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again. The command refuses this set for gateway models if the approval is removed.
+**Labelled set.** The HPC team allows course files on the gateway as long as they are not exposed to external services (reported 2027-01-01, recorded in `course_text_approval` in the plan). Run the synthetic set first. Then add `--set labelled` to each `run` command, including the baseline, and run `compare` again. Scoring also needs the private label file `evaluation/local/week8_labels.csv`, which is not in this repository. The command refuses this set for gateway models if the approval is removed.
 
 ## What the HPC team confirmed
 
