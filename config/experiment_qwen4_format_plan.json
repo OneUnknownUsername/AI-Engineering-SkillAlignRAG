@@ -1,6 +1,6 @@
 {
   "version": "experiment-qwen4-format-plan-v1",
-  "status": "Fixed before any model was run on the new slides",
+  "status": "Fixed before the first run. Only the probe, which sends slide Y18 to Qwen4, came earlier",
   "question": "With its output held to the exact answer format, does Qwen4 meet every criterion that it failed or never reached in the first experiment?",
   "changed": "The response format of the Qwen4 requests: a strict JSON schema in place of free JSON mode",
   "unchanged": "Prompt v2_explicit, retrieval, passages, guardrails, verifier, thresholds and the 128-token output limit",

@@ -1,6 +1,6 @@
 # Experiment: Qwen4 with a Strict Output Format
 
-**Branch:** `experiment/uni-api-models`. **Status:** ready to run; no model has seen the new slides. The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/uni-api-models`. **Status:** ready to run. So far only the probe has used a new slide (Y18, sent to Qwen4). The evaluated V2 on `main` is unchanged.
 
 **Question.** In the [first experiment](experiment_llm_swap.md), Qwen4 judged the made-up slides best but returned three invalid answers, each with a stray empty field, and changed its answer in some repeats. Does it meet every criterion once its output is held to the exact answer format?
 
@@ -38,7 +38,7 @@ By hand, in an Open OnDemand GPU session, in the repository folder:
 .venv/bin/python -m src.experiment_qwen4_format probe     # does the gateway apply the schema?
 ```
 
-Stop here if `check` lists a genuine slide that no model could pass, or if `probe` does not end with `Ready to run`. Any correction must come before the first run.
+Stop here if `check` lists a genuine slide whose best quote is rejected, or if `probe` does not end with `Ready to run`. Any correction must come before the first run. On 2027-01-02 the first `check` rejected the best quotes of Y21 and Y24, which did not name the skill clearly, so one sentence in each was reworded. The probe passed.
 
 ```bash
 .venv/bin/python -m src.experiment_qwen4_format run --model baseline

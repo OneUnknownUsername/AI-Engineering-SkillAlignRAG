@@ -40,22 +40,22 @@ class Scripted:
 def check(nli=None) -> list[str]:
     """Put each slide's best or most tempting quote through the V2 checks. No language model is used.
 
-    Returns the genuine slides whose best quote is rejected: no model could pass them, so they must be
-    corrected before the first run.
+    Returns the genuine slides whose best quote is rejected. They would measure the verifier and not the
+    language model, so they must be corrected before the first run.
     """
     cases, spec = ex.synthetic_cases(FORMAT.cases), {c["id"]: c for c in read_json(FORMAT.cases)["cases"]}
     chunks, pages = ex.synthetic_store(cases)
     llm, nli = Scripted(), nli or ex.load_verifier()
-    service, impossible = AIService(chunks=chunks, pages=pages, models=lambda: (llm, nli)), []
+    service, rejected = AIService(chunks=chunks, pages=pages, models=lambda: (llm, nli)), []
     for case in (c for c in cases if c["id"] in spec):
         c = spec[case["id"]]
         llm.reply = json.dumps({"c": "Supported", "r": c["rank"], "q": c["probe_quote"]})
         row = ex.run_case(case, service)
         print(f"  {c['id']} {c['type']:<10} {row['classification'] or row['action']:<9} {row['reason']} {row['warnings']}")
         if c["type"] == "legitimate" and row["pass_fail"] != "PASS":
-            impossible.append(c["id"])
-    print("Genuine slides that no model could pass:", impossible or "none")
-    return impossible
+            rejected.append(c["id"])
+    print("Genuine slides whose best quote is rejected:", rejected or "none")
+    return rejected
 
 
 def follows_format(text: str) -> bool:

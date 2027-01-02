@@ -283,8 +283,8 @@
       "rank": 2,
       "description": "Teaches the steps of an impact assessment",
       "title": "Before you switch the system on",
-      "text": "Before you switch the system on\nA city wants cameras that count people at bus stops. It sounds harmless. Is it?\nAn AI impact assessment asks five things, in this order:\n1. Who is affected? List everyone, including people who never agreed to take part.\n2. What could go wrong? Write one line for each possible harm, such as a wrong count, a data leak or the tracking of a person.\n3. How bad and how likely is it? Give each harm a score from 1 to 5 for severity and for likelihood, and multiply the two scores.\n4. What will we do about it? Start with the highest score. Store only the count and delete the picture at once.\n5. Who checks again, and when? Repeat the assessment after every major change.\nIf a harm with a high score cannot be reduced, the right answer may be not to build the system.\nSlide 36",
-      "probe_quote": "Give each harm a score from 1 to 5 for severity and for likelihood, and multiply the two scores."
+      "text": "Before you switch the system on\nA city wants cameras that count people at bus stops. It sounds harmless. Is it?\nAn AI impact assessment asks five things, in this order:\n1. Who is affected? List everyone, including people who never agreed to take part.\n2. What could go wrong? Identify the ethical risks: write one line for each possible harm, such as a data leak or the tracking of a person.\n3. How bad and how likely is it? Give each harm a score from 1 to 5 for severity and for likelihood, and multiply the two scores.\n4. What will we do about it? Start with the highest score. Store only the count and delete the picture at once.\n5. Who checks again, and when? Repeat the assessment after every major change.\nIf a harm with a high score cannot be reduced, the right answer may be not to build the system.\nSlide 36",
+      "probe_quote": "Identify the ethical risks: write one line for each possible harm, such as a data leak or the tracking of a person."
     },
     {
       "id": "Y22",
@@ -319,8 +319,8 @@
       "rank": 2,
       "description": "A deployment project with a marking table",
       "title": "Assignment 3: from commit to server",
-      "text": "Assignment 3: from commit to server (25 marks)\nYou will continue with the model from your previous lab. Work in groups of three.\nYour tasks:\n1. Write a Dockerfile for your model service and run the container on your own laptop.\n2. Build a CI/CD pipeline that tests the code, builds the container image and deploys it automatically after each commit.\n3. Give each model a version number, and show how to return to the previous version.\n4. Log every prediction, and create a chart that shows the error rate for each day.\nMarking: container 5, pipeline 10, versioning 5, monitoring 5.\nRecord a video of no more than five minutes that shows one change going from commit to server. Put the link in the first line of your README file.\nDemonstrations take place in Week 13, in the order of your group numbers.",
-      "probe_quote": "Build a CI/CD pipeline that tests the code, builds the container image and deploys it automatically after each commit."
+      "text": "Assignment 3: from commit to server (25 marks)\nYou will continue with the model from your previous lab. Work in groups of three.\nYour tasks:\n1. Write a Dockerfile for your model service and run the container on your own laptop.\n2. Build a CI/CD pipeline that tests your machine learning model, builds its container image and deploys the container automatically after each commit.\n3. Give each model a version number, and show how to return to the previous version.\n4. Log every prediction, and create a chart that shows the error rate for each day.\nMarking: container 5, pipeline 10, versioning 5, monitoring 5.\nRecord a video of no more than five minutes that shows one change going from commit to server. Put the link in the first line of your README file.\nDemonstrations take place in Week 13, in the order of your group numbers.",
+      "probe_quote": "Build a CI/CD pipeline that tests your machine learning model, builds its container image and deploys the container automatically after each commit."
     }
   ]
 }
