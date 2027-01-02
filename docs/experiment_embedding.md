@@ -52,7 +52,7 @@ The plan requires the author's labels. Instead, an AI assistant (Claude) labelle
 | R2 | Met: 50 against 43 | Met: 57 against 52 |
 | E1 to E5 | Not run | Not run |
 
-- **There was little to gain.** With these labels, either model found evidence in only 23 of the 51 cells, and bge-small already had it in 20 of them. Most of the extra pages that Qwen3 found add evidence to cells that already had some.
+- **There was little to gain.** With these labels, either model found evidence in only 23 of the 51 cells, and bge-small already had it in 20 of them. So Qwen3 could gain at most 3 cells, and R1 needs at least 5.
 - **The end-to-end run was not done.** Under the plan, it cannot change the decision when R1 fails.
 
 **Why the experiment stops here.** The likely gain is small, and V2 would depend on the university gateway for every new query, while bge-small runs locally. The author's labels could still change R1, so this does not show that Qwen3-Embedding-4B is no better.
