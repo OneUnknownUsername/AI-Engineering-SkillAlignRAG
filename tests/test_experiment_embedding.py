@@ -219,6 +219,26 @@ def test_labels_must_be_complete_and_stay_frozen(project, server):
         em.score(project["plan"])
 
 
+def test_provisional_labels_stay_apart_from_the_official_ones(project, server, capsys):
+    em.probe(project["plan"])
+    em.count(project["plan"])
+    with pytest.raises(SystemExit, match="ai_labels"):
+        em.provisional(project["plan"])
+    empty = (em.FOLDER / "labels.csv").read_bytes()
+    fill(lambda row: "yes" if row["passage"] == "P001" else "no")
+    text = (em.FOLDER / "labels.csv").read_text(encoding="utf-8-sig")
+    (em.FOLDER / "ai_labels.csv").write_text(text.replace("yes,", "yes,borderline: unclear"), encoding="utf-8-sig")
+    (em.FOLDER / "labels.csv").write_bytes(empty)
+    em.provisional(project["plan"])
+    results = read_json(em.FOLDER / "provisional.json")["results"]
+    totals = [max(r["supporting_passages"].values()) for r in results.values()]
+    assert totals == [1, 0] and "PROVISIONAL" in capsys.readouterr().out
+    assert (em.FOLDER / "labels.csv").read_bytes() == empty
+    assert not (em.FOLDER / "frozen.json").exists() and not em.RECORD.exists()
+    with pytest.raises(SystemExit, match="yes or no"):  # the official path does not accept the AI file
+        em.freeze_labels(project["plan"])
+
+
 def test_retrieval_criteria():
     cells = [f"SAIA2143/S{n:02d}/Taught" for n in range(1, 7)]
     top = {"baseline": {c: ["a", "b", "c"] for c in cells}, "candidate": {c: ["a", "b", "x"] for c in cells}}

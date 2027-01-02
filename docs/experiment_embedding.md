@@ -1,6 +1,6 @@
 # Experiment: a Different Embedding Model for V2
 
-**Branch:** `experiment/embedding-model`. **Status:** prepared on 2027-01-02, not run yet. The evaluated V2 on `main` is unchanged.
+**Branch:** `experiment/embedding-model`. **Status:** probe and count finished on 2027-01-02; the author's labels are postponed, so there is no decision yet and the baseline stays. The evaluated V2 on `main` is unchanged.
 
 **Question.** Does Qwen3-Embedding-4B on the university gateway retrieve better evidence in V2 than BAAI/bge-small-en-v1.5?
 
@@ -31,6 +31,12 @@ The [plan](../config/experiment_embedding_plan.json) was fixed before the first 
 **Decision.** Any failed criterion keeps the baseline. If all are met, the model is a candidate for V3 and needs new labels.
 
 **Stopping rule.** One count, one set of labels and one end-to-end run. Nothing is adjusted after the count, and no other embedding model is tried under this plan.
+
+## Result of the count
+
+The gateway lists the model as `Qwen3-Embedding-4B` (2,560 numbers per text). 51 of the 108 cells changed (CLO 1, Taught 32, Assessed 18), and 18 more have the same pages in another order. 229 passages need labels.
+
+**Provisional AI labels.** The author's labelling is postponed. Until then, an AI assistant (Claude) has labelled the same sheet without seeing which model found a passage. It also wrote this experiment, so it is not independent. Its labels are kept in a separate file, `ai_labels.csv`, and the `provisional` command scores them. They do not count under the plan, which requires the author's labels, and they cannot decide R1 or R2. If the author sees the provisional score before labelling, that must be reported with the final result.
 
 ## How to run
 

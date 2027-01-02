@@ -5,6 +5,7 @@
     python -m src.experiment_embedding freeze-labels   check the author's labels and record their hash
     python -m src.experiment_embedding run             V2 end to end with both models (needs the GPU)
     python -m src.experiment_embedding score           apply the criteria to what has been run so far
+    python -m src.experiment_embedding provisional     an early look with AI labels (ai_labels.csv); decides nothing
 
 The criteria and the stopping rules are in config/experiment_embedding_plan.json. V1 and V2 files are not
 modified: the unchanged index builder and retriever are given another embedding model while a command runs.
@@ -311,9 +312,10 @@ def count(plan: dict) -> None:
 
 # Step 3: labels
 
-def read_labels(cases: list[dict]) -> tuple[dict[str, set[str]], str]:
-    """For each changed cell, the chunk IDs labelled as supporting, and the hash of all answers."""
-    with (FOLDER / "labels.csv").open(encoding="utf-8-sig", newline="") as f:
+def read_labels(cases: list[dict], name: str = "labels.csv", flip: frozenset[str] = frozenset()) -> tuple[dict[str, set[str]], str]:
+    """For each changed cell, the chunk IDs labelled as supporting, and the hash of all answers.
+    `flip` reverses the answer of the given passages, to test how much depends on them."""
+    with (FOLDER / name).open(encoding="utf-8-sig", newline="") as f:
         rows = {r["passage"].strip(): r for r in csv.DictReader(f)}
     supporting, answers, errors = {}, {}, []
     for case in cases:
@@ -326,7 +328,7 @@ def read_labels(cases: list[dict]) -> tuple[dict[str, set[str]], str]:
             answer = {"yes": "yes", "y": "yes", "no": "no", "n": "no"}.get(row["supports"].strip().lower())
             if answer is None:
                 errors.append(f"{passage}: supports must be yes or no")
-            elif answer == "yes":
+            elif (answer == "yes") != (passage in flip):
                 supporting[case["cell"]].add(chunk_id)
             answers[f"{case['cell']}/{chunk_id}"] = answer
     if errors:
@@ -472,14 +474,37 @@ def write_record(parts: dict, model: str) -> None:
     print(f"{parts['decision']}\nTotals saved in config/{RECORD.name}")
 
 
+def agreement(top: dict, supporting: dict[str, set[str]], old: dict[str, set[str]]) -> str:
+    """How often the labels repeat the author's older ones, for passages labelled both times."""
+    same = [(c in supporting[cell]) == (c in old[cell]) for cell in supporting if cell in old for c in top["baseline"][cell]]
+    return f"{sum(same)}/{len(same)}"
+
+
+def provisional(plan: dict) -> None:
+    """Retrieval totals with the AI labels. Never touches labels.csv, the frozen hash or the public record."""
+    top, name = load_saved("top3.json", "Run the count first")["top"], "ai_labels.csv"
+    if not (FOLDER / name).exists():
+        raise SystemExit(f"{name} is not in {FOLDER}")
+    cases, old = labelling_cases(plan, top), older_labels()
+    with (FOLDER / name).open(encoding="utf-8-sig", newline="") as f:
+        notes = {r["passage"].strip(): r["note"] for r in csv.DictReader(f)}
+    borderline, results = frozenset(p for p, note in notes.items() if note.startswith("borderline")), {}
+    for label, flip in (("as labelled", frozenset()), ("all borderline labels reversed", borderline)):
+        supporting, _ = read_labels(cases, name, flip)
+        measures, criteria = score_retrieval(top, supporting)
+        results[label] = {**measures, "agreement_with_older_labels": agreement(top, supporting, old),
+                          "criteria": {k: detail for k, (_, detail) in criteria.items()}}
+    save("provisional.json", {"labels": name, "borderline": len(borderline), "results": results})
+    print(json.dumps(results, indent=1))
+    print("PROVISIONAL: AI labels, not the author's. This decides nothing; the baseline stays")
+
+
 def score(plan: dict) -> None:
     saved = load_saved("top3.json", "Run the count first")
     supporting, digest = frozen_labels(plan, saved["top"])
     old = older_labels()
     retrieval, criteria = score_retrieval(saved["top"], supporting)
-    # How often the new labels repeat the older ones, for passages labelled both times.
-    repeated = [(c in supporting[cell]) == (c in old[cell]) for cell in supporting if cell in old for c in saved["top"]["baseline"][cell]]
-    retrieval["agreement_with_older_labels"] = f"{sum(repeated)}/{len(repeated)}"
+    retrieval["agreement_with_older_labels"] = agreement(saved["top"], supporting, old)
     parts = {"count": count_summary(plan, saved["top"]), "labels_sha256": digest, "retrieval": retrieval}
     if (FOLDER / "run.json").exists():
         answers = load_saved("run.json", "")
@@ -498,7 +523,7 @@ def score(plan: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = {"probe": probe, "count": count, "freeze-labels": freeze_labels, "run": run, "score": score}
+    commands = {"probe": probe, "count": count, "freeze-labels": freeze_labels, "run": run, "score": score, "provisional": provisional}
     parser.add_argument("command", choices=tuple(commands))
     commands[parser.parse_args().command](read_json(PLAN))
 
